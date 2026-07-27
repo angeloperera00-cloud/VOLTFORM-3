@@ -518,7 +518,7 @@ struct HelpSupportView: View {
                         .padding(16)
                 }
                 DetailSection(title: "Contact") {
-                    InfoRow(label: "Email", value: "support@voltform.app")
+                    InfoRow(label: "Email", value: "vfitreco@gmail.com")
                 }
             }
             .padding(.horizontal, 20)
