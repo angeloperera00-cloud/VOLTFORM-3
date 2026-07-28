@@ -11,7 +11,7 @@ enum NotificationService {
         guard readyBy > .now else { return }
         let content = UNMutableNotificationContent()
         content.title = "\(muscle.rawValue) is ready to train"
-        content.body = "Your \(muscle.rawValue.lowercased()) has fully recovered. Time to plan your next session."
+        content.body = "Your \(muscle.rawValue.lowercased()) has fully recovered. Time to plan your next session"
         content.sound = .default
 
         let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: readyBy)
