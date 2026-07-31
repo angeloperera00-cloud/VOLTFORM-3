@@ -1,10 +1,6 @@
 import Foundation
 import HealthKit
 
-/// Reads age, height, weight, and biological sex from Apple Health, with the
-/// user's permission, so onboarding can be pre-filled instead of typed in by
-/// hand. Every value is still shown as editable — this only saves time, it
-/// never silently overrides what the person enters.
 enum HealthKitService {
 
     struct ImportedProfile {
