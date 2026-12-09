@@ -206,8 +206,12 @@ HISTORY
   or own plan) with a plan builder (weekdays, day names, library exercises,
   sets x reps), editable from Workout > Program. Daily workout reminder on
   training days only, default 18:00, own toggle and time in App Preferences.
-  44 new strings translated into all 28 languages. Not yet run on a device.
+  44 new strings translated into all 28 languages. Builds in Xcode
+  (9 Dec, commit 4ee533d); not yet run on the simulator or a device.
   (No change to the milestone percentage.)
+- 9 Dec 2026: Twin opens faster: the user's model is preloaded at launch
+  (and when switching male/female), loads are shared, and tap targets are
+  built once per model after the first frame.
 
 
 VERIFY IT YOURSELF

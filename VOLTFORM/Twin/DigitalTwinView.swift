@@ -70,8 +70,7 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
     private let camera = PerspectiveCamera()
     private var body: Entity?
     private var parts: [String: ModelEntity] = [:]
-    private var triangles: [(id: String, a: SIMD3<Float>, b: SIMD3<Float>, c: SIMD3<Float>)] = []
-    private var loadSubscription: AnyCancellable?
+    private var triangles: [HitTriangle] = []
 
     private var yaw: Float = 0
     private var appliedFacing: TwinFacing?
@@ -120,7 +119,6 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
     func tearDown() {
         displayLink?.invalidate()
         displayLink = nil
-        loadSubscription?.cancel()
     }
 
     // MARK: Loading
@@ -133,27 +131,43 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
         triangles = []
         currentTint = [:]
 
-        if let cached = TwinAssetCache.shared.entity(for: model) {
-            install(cached.clone(recursive: true))
-            return
+        // Usually already in memory: the app preloads the user's model at launch.
+        TwinAssetCache.shared.request(model) { [weak self] entity in
+            guard let self, self.loadedModel == model else { return }
+            guard let entity else {
+                self.parent?.onLoadFailed?()
+                return
+            }
+            self.install(entity.clone(recursive: true), model: model)
         }
-        loadSubscription = Entity.loadAsync(named: model.assetName)
-            .receive(on: DispatchQueue.main)
-            .sink(receiveCompletion: { [weak self] completion in
-                if case .failure = completion { self?.parent?.onLoadFailed?() }
-            }, receiveValue: { [weak self] entity in
-                TwinAssetCache.shared.store(entity, for: model)
-                self?.install(entity.clone(recursive: true))
-            })
     }
 
-    private func install(_ entity: Entity) {
+    private func install(_ entity: Entity, model: TwinModel) {
         body = entity
         pivot.addChild(entity)
         collectParts(entity)
-        buildHitTriangles()
         applyColors(animated: false)
         apply(facing: parent?.facing ?? .front, animated: false)
+        // Tap targets are shared per model and built after the first frame,
+        // so they never delay the Twin appearing.
+        if let cached = TwinAssetCache.shared.triangles(for: model) {
+            triangles = cached
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+                guard let self, self.loadedModel == model, self.triangles.isEmpty else { return }
+                self.prepareHitTriangles()
+            }
+        }
+    }
+
+    private func prepareHitTriangles() {
+        guard let model = loadedModel, !parts.isEmpty else { return }
+        if let cached = TwinAssetCache.shared.triangles(for: model) {
+            triangles = cached
+            return
+        }
+        buildHitTriangles()
+        TwinAssetCache.shared.store(triangles: triangles, for: model)
     }
 
     private func collectParts(_ entity: Entity) {
@@ -167,7 +181,8 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
 
     /// Triangles in pivot space (the body's rest frame), for tap hit-testing.
     private func buildHitTriangles() {
-        var result: [(String, SIMD3<Float>, SIMD3<Float>, SIMD3<Float>)] = []
+        var result: [HitTriangle] = []
+        result.reserveCapacity(40_000)
         for (name, entity) in parts {
             guard let mesh = entity.components[ModelComponent.self]?.mesh else { continue }
             let toPivot = entity.transformMatrix(relativeTo: pivot)
@@ -184,13 +199,13 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
                     }
                     var i = 0
                     while i + 2 < indices.count {
-                        result.append((name, world(indices[i]), world(indices[i + 1]), world(indices[i + 2])))
+                        result.append(HitTriangle(id: name, a: world(indices[i]), b: world(indices[i + 1]), c: world(indices[i + 2])))
                         i += 3
                     }
                 }
             }
         }
-        triangles = result.map { (id: $0.0, a: $0.1, b: $0.2, c: $0.3) }
+        triangles = result
     }
 
     // MARK: Colours
@@ -299,6 +314,7 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
 
     @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
         guard let view, let ray = view.ray(through: gesture.location(in: view)) else { return }
+        if triangles.isEmpty { prepareHitTriangles() }
         // Bring the ray into the body's rest frame (undo the pivot rotation).
         let inverse = pivot.transformMatrix(relativeTo: nil).inverse
         let o4 = inverse * SIMD4<Float>(ray.origin, 1)
@@ -349,18 +365,67 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
 
 // MARK: - Asset cache
 
-/// Keeps the most recently loaded body so returning to the Twin tab doesn't
-/// reload the USDZ. Only one body is kept in memory.
+/// A tap target: one triangle of a muscle mesh in the body's rest frame.
+struct HitTriangle {
+    let id: String
+    let a: SIMD3<Float>
+    let b: SIMD3<Float>
+    let c: SIMD3<Float>
+}
+
+/// Loads each body once and keeps the most recent one in memory, so the
+/// Twin tab, the muscle detail sheet and later visits reuse it instead of
+/// reading the USDZ again. `preload` starts loading at app launch. Requests
+/// made while a load is running wait for it instead of starting another.
+/// Main thread only.
 final class TwinAssetCache {
     static let shared = TwinAssetCache()
     private var cached: (model: TwinModel, entity: Entity)?
+    private var hitTriangles: (model: TwinModel, triangles: [HitTriangle])?
+    private var waiting: [TwinModel: [(Entity?) -> Void]] = [:]
+    private var loads: [TwinModel: AnyCancellable] = [:]
 
-    func entity(for model: TwinModel) -> Entity? {
-        cached?.model == model ? cached?.entity : nil
+    /// Starts loading in the background so the Twin is ready when opened.
+    func preload(_ model: TwinModel) {
+        request(model) { _ in }
     }
 
-    func store(_ entity: Entity, for model: TwinModel) {
-        cached = (model, entity)
+    /// Delivers the body on the main queue: immediately when it is in memory,
+    /// otherwise once the single load for that model finishes (nil if it failed).
+    func request(_ model: TwinModel, completion: @escaping (Entity?) -> Void) {
+        if let cached, cached.model == model {
+            completion(cached.entity)
+            return
+        }
+        if waiting[model] != nil {
+            waiting[model]?.append(completion)
+            return
+        }
+        waiting[model] = [completion]
+        loads[model] = Entity.loadAsync(named: model.assetName)
+            .receive(on: DispatchQueue.main)
+            .sink(receiveCompletion: { [weak self] result in
+                if case .failure = result { self?.finish(model, nil) }
+            }, receiveValue: { [weak self] entity in
+                guard let self else { return }
+                if self.hitTriangles?.model != model { self.hitTriangles = nil }
+                self.cached = (model, entity)
+                self.finish(model, entity)
+            })
+    }
+
+    func triangles(for model: TwinModel) -> [HitTriangle]? {
+        hitTriangles?.model == model ? hitTriangles?.triangles : nil
+    }
+
+    func store(triangles: [HitTriangle], for model: TwinModel) {
+        hitTriangles = (model, triangles)
+    }
+
+    private func finish(_ model: TwinModel, _ entity: Entity?) {
+        let callbacks = waiting.removeValue(forKey: model) ?? []
+        loads[model] = nil
+        callbacks.forEach { $0(entity) }
     }
 }
 

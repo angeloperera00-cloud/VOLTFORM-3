@@ -40,6 +40,8 @@ struct MainTabView: View {
     /// schedule from the current recovery estimates.
     private func reconcile() {
         guard let profile = profiles.first else { return }
+        // Start reading the user's Twin now so the Twin tab opens instantly.
+        TwinAssetCache.shared.preload(TwinModel.resolve(stored: profile.twinModelRaw, gender: profile.gender))
         ProfileMigration.runIfNeeded(profile: profile, context: context)
         TwinRecovery.refreshProgress(profile: profile, sessions: sessions)
         NotificationService.reschedule(profile: profile, sessions: sessions, scan: scans.first)

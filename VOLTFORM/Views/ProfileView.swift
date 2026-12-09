@@ -360,6 +360,7 @@ struct PersonalInfoView: View {
                         ForEach(TwinModel.allCases) { model in
                             Button {
                                 profile.twinModelRaw = model.rawValue
+                                TwinAssetCache.shared.preload(model)
                             } label: {
                                 Text(model == .male ? String(localized: "Male model") : String(localized: "Female model"))
                                     .font(.system(size: 13, weight: .semibold))
