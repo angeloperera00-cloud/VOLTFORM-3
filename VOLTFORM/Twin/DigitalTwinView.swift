@@ -75,8 +75,10 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
 
     private var yaw: Float = 0
     private var appliedFacing: TwinFacing?
-    private var distance: Float = 2.6
-    private let target = SIMD3<Float>(0, 0.52, 0)
+    /// Framing: body about 84% of the view height, feet clear of the facing buttons.
+    private static let defaultDistance: Float = 2.4
+    private var distance: Float = TwinCoordinator.defaultDistance
+    private let target = SIMD3<Float>(0, 0.46, 0)
 
     private var currentTint: [String: SIMD4<Float>] = [:]
     private var startTint: [String: SIMD4<Float>] = [:]
@@ -289,7 +291,7 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
     }
 
     @objc private func handleDoubleTap(_ gesture: UITapGestureRecognizer) {
-        distance = 2.6
+        distance = TwinCoordinator.defaultDistance
         updateCamera()
         appliedFacing = nil
         apply(facing: .front, animated: true)
