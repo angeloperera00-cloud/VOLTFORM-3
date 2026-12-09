@@ -4,11 +4,12 @@ VOLTFORM — IMPLEMENTATION PROGRESS
 Updated:   9 Dec 2026
 Baseline:  GitHub angeloperera00-cloud/VOLTFORM-3 @ 3c792ee (1 Aug 2026)
 Status:    NOT COMPLETE
-Progress:  66 / 100
+Progress:  71 / 100
 
-The app now builds in Xcode (9 Dec 2026, iOS Simulator) and the engine tests
-pass on macOS (41/41). It has not been run on a simulator or a device yet, so
-development cannot be marked complete.
+The app builds in Xcode (9 Dec 2026) and the engine tests pass on macOS
+(41/41). It has been launched on the simulator once (the previous Twin loaded
+and showed recovery colours). The realistic male/female Twins added on 9 Dec
+have not been run yet, so development cannot be marked complete.
 
 
 HOW THE PERCENTAGE IS COUNTED
@@ -29,15 +30,15 @@ Each milestone has a weight; all the weights add up to 100.
  3  Preserve earned XP and levels on migration                 6       4
  4  Male + female anatomical segmentation (35 regions)        12      11
  5  Eight anatomical recovery previews                         6       6
- 6  RealityKit Twin + automatic six-colour visualisation      12       6
+ 6  RealityKit Twin + automatic six-colour visualisation      12       8
  7  Blue and grey notifications                                8       5
  8  Localisation, 29 languages                                12       5
  9  Profile without login, Twin model picker, preferences      4       2
 10a Xcode build                                              6       6
-10b Simulator run                                              6       0
+10b Simulator run                                              6       3
 10c On-device QA (QA scenarios, migration on a real store)     6       0
     -------------------------------------------------------------------
-    Total                                                    100      66
+    Total                                                    100      71
 
 
 MILESTONE DETAIL
@@ -83,6 +84,25 @@ MILESTONE DETAIL
 
 4. Segmentation (3DAssets/Pipeline, Blender 5.0.1, headless)
 
+   Current Twins (9 Dec): muscular Tripo male and female, shown in black and
+   white (greyscale skin texture, make_bw_texture.py), male in briefs, female
+   in sports bra and shorts.
+
+     Model             Faces    Regions   Empty   Notes
+     male realistic    80,221     35        0     single mesh
+     female realistic  71,869     35        0     separate shells, labelled
+                                                  via a voxel proxy
+
+   - Region boundaries are refined (faces on boundaries subdivided and
+     relabelled from a smoothed field), so they follow curves instead of the
+     mesh grid.
+   - Clothing takes the colour of the muscle underneath (e.g. glutes on the
+     shorts); the pelvis front stays neutral.
+   - Licence: these models were generated with Tripo. Tripo's free plan does
+     not cover commercial use; confirm the plan used before App Store release.
+
+   Earlier sculpted models (8 Dec, kept for reference):
+
      Model           Faces   Regions   Empty regions   Holes filled
      male            30,306     35            0              28
      female          28,828     35            0              11
@@ -90,12 +110,14 @@ MILESTONE DETAIL
 
    - The 35 regions are the 34 muscle IDs plus "neutral".
    - Each model is exported in a relaxed pose (arms 72° down).
-   - Outputs: VOLTFORM/Twin/TwinMale.usdz (4.4 MB) and TwinFemale.usdz
-     (2.5 MB).
+   - Outputs now: VOLTFORM/Twin/TwinMale.usdz (6.3 MB) and TwinFemale.usdz
+     (6.0 MB), each with its 2048 px black-and-white texture.
    - Each USDZ is Y-up, faces +Z, has one prim per muscle ID, and preserves
      its normals.
    - Recovery colours are applied at runtime; nothing is baked into the
-     textures.
+     textures. The status colour is the material tint, so it multiplies the
+     grey texture (solid colour with muscle detail); strength is
+     DigitalTwinView.tintStrength (1.0).
    - Recommended manual touch-ups (they don't block the app):
        - female collarbone pockets;
        - slight stepping at the groin/thigh boundary;
@@ -104,9 +126,10 @@ MILESTONE DETAIL
 
 5. Previews
    - 8 groups (chest, shoulders, arms, core, back, glutes, thighs, calves).
-   - Rendered from VOLTFORM_Muscle_Master.fbx.
-   - Each preview has a context image plus a mask overlay that is tinted at
-     runtime with the six-colour status.
+   - Rendered from the black-and-white male Twin (9 Dec).
+   - Each preview has a context image plus an overlay of the group's own
+     textured muscles; the app tints the overlay with the six-colour status,
+     matching the 3D Twin.
    - Stored as 16 imagesets in Assets.xcassets.
 
 6. Twin visualisation
@@ -167,7 +190,8 @@ MILESTONE DETAIL
 
 REMAINING WORK (IN ORDER)
 -------------------------
-1. Run on the simulator and a device:
+1. Run the realistic Twins on the simulator and a device (look, lighting,
+   tint strength), then:
    - Twin loading and recolouring;
    - tap-to-detail;
    - previews;
@@ -191,6 +215,9 @@ HISTORY
   (Replaces docs/VOLTFORM_PROGRESS.md.)
 - 9 Dec 2026, 66 / 100: first Xcode build succeeds after disabling string
   catalog symbol generation; engine tests 41/41 on macOS.
+- 9 Dec 2026, 71 / 100: app launched on the simulator. Twins replaced with
+  muscular male and female (Tripo) in black and white with solid recovery
+  colours, re-segmented with smooth boundaries; 8 previews re-rendered.
 
 
 VERIFY IT YOURSELF

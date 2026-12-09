@@ -1,12 +1,17 @@
-"""Render the eight Recovery preview thumbnails from the segmented Muscle Master.
+"""Render the eight Recovery preview thumbnails from a segmented, posed Twin.
 
-Usage: python render_previews.py <muscle_master_relaxed.blend> <out_dir> [--size 512] [--samples 64]
+Usage: python render_previews.py <relaxed.blend> <out_dir> [--size 512] [--samples 64]
+       [--texture <colour skin.jpg> [--overlay-alpha 0.5]]
 
 For each RecoveryGroup two transparent PNGs are rendered with identical
 cameras and premium studio lighting:
   MusclePreview_<group>.png         neutral anatomy (context), grey
   MusclePreviewOverlay_<group>.png  only the group's muscles, light grey,
                                     everything else held out (occlusion kept)
+With --texture the context is the textured body. With --overlay-alpha 1 the
+overlay is the group's textured muscles (solid status colour after
+colorMultiply, matching the black-and-white Twin); below 1 it is a flat white
+wash at that opacity.
 The app tints the overlay with the live status colour (colorMultiply), so
 previews follow recovery in real time without baking colours, and only two
 static images per card are drawn — no live 3D scenes in the list.
@@ -40,6 +45,8 @@ def parse():
     p.add_argument("--size", type=int, default=512)
     p.add_argument("--samples", type=int, default=64)
     p.add_argument("--only")
+    p.add_argument("--texture", help="colour skin texture: realistic context render")
+    p.add_argument("--overlay-alpha", type=float, default=0.5)
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     return p.parse_args(argv)
 
@@ -49,6 +56,39 @@ def region_of(material_name):
         if material_name.endswith(suffix):
             return material_name[: -len(suffix)]
     return material_name
+
+
+def make_textured(name, image):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = image
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.55
+    bsdf.inputs["Metallic"].default_value = 0.0
+    return mat
+
+
+def make_wash(name, alpha):
+    """Flat white at partial opacity: the app's colorMultiply turns it into a status-colour wash."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit = nt.nodes.new("ShaderNodeEmission")
+    emit.inputs["Color"].default_value = (1, 1, 1, 1)
+    emit.inputs["Strength"].default_value = 1.0
+    clear = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    mix.inputs["Fac"].default_value = alpha
+    nt.links.new(clear.outputs[0], mix.inputs[1])
+    nt.links.new(emit.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return mat
 
 
 def make_material(name, color=None, holdout=False):
@@ -144,9 +184,17 @@ def main():
     cam, lights = setup(args.size, args.samples)
 
     original = [m.name for m in obj.data.materials]
-    context_mat = make_material("ctx", color=(0.30, 0.30, 0.31))
-    neutral_mat = make_material("ctx_neutral", color=(0.22, 0.22, 0.23))
-    group_mat = make_material("grp", color=(0.80, 0.80, 0.80))
+    if args.texture:
+        bpy.context.scene.view_settings.exposure = -0.35
+        skin = make_textured("ctx_skin", bpy.data.images.load(args.texture))
+        context_mat = neutral_mat = skin
+        # Alpha 1: the overlay is the textured muscles themselves (solid tint after
+        # colorMultiply, as in the black-and-white Twin); below 1: a white wash.
+        group_mat = skin if args.overlay_alpha >= 1 else make_wash("grp", args.overlay_alpha)
+    else:
+        context_mat = make_material("ctx", color=(0.30, 0.30, 0.31))
+        neutral_mat = make_material("ctx_neutral", color=(0.22, 0.22, 0.23))
+        group_mat = make_material("grp", color=(0.80, 0.80, 0.80))
     hold = make_material("hold", holdout=True)
 
     world = obj.matrix_world

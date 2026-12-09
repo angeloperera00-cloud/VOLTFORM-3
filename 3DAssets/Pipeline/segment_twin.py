@@ -58,6 +58,15 @@ def parse():
                    help="close open holes whose edges lie below this height (body, not eyes/mouth)")
     p.add_argument("--min-island", type=int, default=0,
                    help="delete loose islands with fewer faces than this (stray Tripo shells)")
+    p.add_argument("--refine", type=int, default=0,
+                   help="subdivide faces on region boundaries this many times and relabel them from a "
+                        "smoothed label field, so boundaries become curves instead of mesh-grid stairs")
+    p.add_argument("--refine-sigma", type=float, default=0.006,
+                   help="smoothing radius (model units, height ~1) of the label field used by --refine")
+    p.add_argument("--proxy-voxel", type=float, default=0.0,
+                   help="segment a watertight voxel-remeshed copy (this voxel size) and transfer the "
+                        "labels to the original faces; for models built from separate shells "
+                        "(clothes, torso and legs as loose parts). The original mesh and UVs are kept.")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     return p.parse_args(argv)
 
@@ -321,7 +330,8 @@ def segment(obj, L, crease):
         (leg & (z < Z["ankle_z"] - 0.012)) |                                      # feet
         (leg & rng(z, Z["knee_z"] - 0.022, Z["knee_z"] + 0.012) & (ny < -0.75)) |   # kneecaps
         (leg & rng(z, Z["ankle_z"] + 0.03, Z["knee_z"] - 0.04) & (ny < -0.45) & (lat < -0.15)) |  # tibia shaft
-        ((torso | leg) & frontT & (z > Z["perineum_z"] - 0.03) & (z < hip_line + 0.045) & (ax < 0.075)) |  # pelvis front (pubic V)
+        ((torso | leg) & frontT & (z > Z["perineum_z"] - L.get("pelvis_seed_drop", 0.03)) & (z < hip_line + 0.045)
+         & (ax < L.get("pelvis_seed_ax", 0.075))) |  # pelvis front (pubic V); narrower for models wearing briefs
         (torso & frontT & rng(z, Z["clavicle_z"] + 0.005, Z["neck_z"]) & (ax < 0.035)) |  # neck front
         (torso & rng(z, Z["nipple_z"] - 0.02, Z["armpit_z"] - 0.012) & rng(ax, Z["torso_edge_x"] - 0.02, Z["torso_edge_x"] + 0.01) & (lat > 0.8))  # serratus / armpit
     )
@@ -329,7 +339,8 @@ def segment(obj, L, crease):
         head | (arm & (ax > Z["wrist_x"] - 0.004)) | (leg & (z < Z["ankle_z"] + 0.005)) |
         (leg & rng(z, Z["knee_z"] - 0.04, Z["knee_z"] + 0.03) & (depth_frac < -0.2)) |
         (leg & rng(z, Z["ankle_z"], Z["knee_z"]) & (depth_frac < 0.0) & (medial_frac > -0.1)) |
-        ((torso | leg) & frontT & rng(z, Z["perineum_z"] - 0.05, Z["iliac_z"]) & (ax < 0.07)) |
+        ((torso | leg) & frontT & rng(z, Z["perineum_z"] - L.get("pelvis_zone_drop", 0.05), Z["iliac_z"])
+         & (ax < L.get("pelvis_zone_ax", 0.07))) |
         (torso & frontT & rng(z, Z["clavicle_z"] - 0.01, Z["neck_z"]) & (ax < 0.05)) |
         (torso & rng(z, Z["nipple_z"] - 0.04, Z["armpit_z"]) & rng(ax, hwT * 0.85, Z["torso_edge_x"] + 0.02))
     )
@@ -453,11 +464,127 @@ def assign_materials(obj, owner, texture=None):
     me.update()
 
 
+def segment_via_proxy(obj, L, crease, voxel):
+    """Segment a watertight voxel copy, then give every original face the label
+    of the nearest proxy face. Loose shells (sports bra, shorts, separate legs)
+    then follow the muscle underneath them."""
+    from mathutils import kdtree
+    proxy = obj.copy()
+    proxy.data = obj.data.copy()
+    proxy.name = "proxy"
+    bpy.context.collection.objects.link(proxy)
+    for o in bpy.data.objects:
+        o.select_set(o is proxy)
+    bpy.context.view_layer.objects.active = proxy
+    mod = proxy.modifiers.new("remesh", "REMESH")
+    mod.mode = "VOXEL"
+    mod.voxel_size = voxel
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    if len(proxy.data.polygons) > 140000:
+        dec = proxy.modifiers.new("decimate", "DECIMATE")
+        dec.ratio = 120000 / len(proxy.data.polygons)
+        bpy.ops.object.modifier_apply(modifier=dec.name)
+    owner_p, _, seed_counts = segment(proxy, L, crease)
+
+    me_p = proxy.data
+    Cp = np.zeros((len(me_p.polygons), 3))
+    me_p.polygons.foreach_get("center", Cp.ravel())
+    tree = kdtree.KDTree(len(Cp))
+    for i, c in enumerate(Cp):
+        tree.insert(c, i)
+    tree.balance()
+    me = obj.data
+    C = np.zeros((len(me.polygons), 3))
+    A = np.zeros(len(me.polygons))
+    me.polygons.foreach_get("center", C.ravel())
+    me.polygons.foreach_get("area", A)
+    owner = np.array([owner_p[tree.find(c)[1]] for c in C], dtype=np.int64)
+    seed_counts["_proxy_faces"] = len(Cp)
+    bpy.data.objects.remove(proxy, do_unlink=True)
+    for o in bpy.data.objects:
+        o.select_set(o is obj)
+    bpy.context.view_layer.objects.active = obj
+    return owner, A, seed_counts
+
+
+def refine_boundaries(obj, owner, passes, sigma):
+    """Split faces along region boundaries and relabel them from a Gaussian vote
+    of the original labels. Tripo meshes have grid-aligned faces, so per-face
+    labels show stair-stepped boundaries; the vote turns them into smooth curves.
+    Edge splits interpolate UVs, so the texture is unaffected."""
+    from mathutils import kdtree
+    me = obj.data
+    F0 = len(me.polygons)
+    C0 = np.zeros((F0, 3))
+    A0 = np.zeros(F0)
+    me.polygons.foreach_get("center", C0.ravel())
+    me.polygons.foreach_get("area", A0)
+    tree = kdtree.KDTree(F0)
+    for i, c in enumerate(C0):
+        tree.insert(c, i)
+    tree.balance()
+    side_of = np.zeros(len(LABELS))
+    for i, name in enumerate(LABELS):
+        side_of[i] = 1 if name.endswith("_left") else (-1 if name.endswith("_right") else 0)
+
+    def vote(center, current):
+        hits = tree.find_range(center, 2.5 * sigma)
+        if not hits:
+            return current
+        w = np.zeros(len(LABELS))
+        for _, idx, dist in hits:
+            w[owner[idx]] += A0[idx] * math.exp(-(dist * dist) / (2 * sigma * sigma))
+        if center[0] < -0.004:
+            w[side_of > 0] = -1
+        elif center[0] > 0.004:
+            w[side_of < 0] = -1
+        return int(w.argmax()) if w.max() > 0 else current
+
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    lab_layer = bm.faces.layers.int.new("voltform_label")
+    # Triangulation keeps each source face's material index.
+    for f in bm.faces:
+        f[lab_layer] = f.material_index
+    bm.faces.ensure_lookup_table()
+    for _ in range(passes):
+        boundary_edges = set()
+        for f in bm.faces:
+            for e in f.edges:
+                if any(g[lab_layer] != f[lab_layer] for g in e.link_faces if g is not f):
+                    boundary_edges.update(f.edges)
+                    break
+        if not boundary_edges:
+            break
+        bmesh.ops.subdivide_edges(bm, edges=list(boundary_edges), cuts=1, use_grid_fill=True)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+        bm.faces.ensure_lookup_table()
+        for f in bm.faces:
+            touching = any(g[lab_layer] != f[lab_layer] for e in f.edges for g in e.link_faces)
+            if touching or f.calc_area() < np.median(A0) * 0.6:
+                f[lab_layer] = vote(f.calc_center_median(), f[lab_layer])
+    new_owner = np.array([f[lab_layer] for f in bm.faces], dtype=np.int64)
+    bm.faces.layers.int.remove(lab_layer)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    areas = np.zeros(len(me.polygons))
+    me.polygons.foreach_get("area", areas)
+    return new_owner, areas
+
+
 if __name__ == "__main__":
     args = parse()
     landmarks = json.load(open(args.landmarks))
     obj, removed, filled = load_mesh(args.input, args.min_island, args.fill_holes_below)
-    owner, areas, seed_counts = segment(obj, landmarks, args.crease)
+    if args.proxy_voxel > 0:
+        owner, areas, seed_counts = segment_via_proxy(obj, landmarks, args.crease, args.proxy_voxel)
+    else:
+        owner, areas, seed_counts = segment(obj, landmarks, args.crease)
+    if args.refine > 0:
+        obj.data.polygons.foreach_set("material_index", owner.astype(np.int32))
+        owner, areas = refine_boundaries(obj, owner, args.refine, args.refine_sigma)
     assign_materials(obj, owner, args.texture)
     stats = {"faces": int(len(owner)), "removed_island_faces": removed, "filled_hole_faces": filled,
              "seed_faces": seed_counts, "regions": {}}

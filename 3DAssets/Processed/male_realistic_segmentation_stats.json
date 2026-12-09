@@ -1,0 +1,186 @@
+{
+ "faces": 80131,
+ "removed_island_faces": 0,
+ "filled_hole_faces": 1,
+ "seed_faces": {
+  "neutral": 17833,
+  "chest_left": 106,
+  "chest_right": 84,
+  "deltoid_anterior_left": 27,
+  "deltoid_anterior_right": 27,
+  "deltoid_lateral_left": 22,
+  "deltoid_lateral_right": 19,
+  "deltoid_posterior_left": 26,
+  "deltoid_posterior_right": 36,
+  "biceps_left": 20,
+  "biceps_right": 24,
+  "triceps_left": 71,
+  "triceps_right": 78,
+  "forearms_left": 270,
+  "forearms_right": 207,
+  "obliques_left": 50,
+  "obliques_right": 43,
+  "trapezius_left": 30,
+  "trapezius_right": 30,
+  "latissimus_left": 49,
+  "latissimus_right": 37,
+  "glutes_left": 42,
+  "glutes_right": 30,
+  "quadriceps_left": 141,
+  "quadriceps_right": 142,
+  "hamstrings_left": 78,
+  "hamstrings_right": 82,
+  "adductors_left": 82,
+  "adductors_right": 55,
+  "calves_left": 76,
+  "calves_right": 83,
+  "tibialis_left": 43,
+  "tibialis_right": 37,
+  "abdominals": 130,
+  "lower_back": 27,
+  "_filled_unreachable_faces": 113
+ },
+ "regions": {
+  "neutral": {
+   "faces": 40093,
+   "area_pct": 29.91
+  },
+  "chest_left": {
+   "faces": 2048,
+   "area_pct": 2.88
+  },
+  "chest_right": {
+   "faces": 1976,
+   "area_pct": 2.87
+  },
+  "deltoid_anterior_left": {
+   "faces": 771,
+   "area_pct": 0.79
+  },
+  "deltoid_anterior_right": {
+   "faces": 945,
+   "area_pct": 0.97
+  },
+  "deltoid_lateral_left": {
+   "faces": 365,
+   "area_pct": 0.26
+  },
+  "deltoid_lateral_right": {
+   "faces": 337,
+   "area_pct": 0.25
+  },
+  "deltoid_posterior_left": {
+   "faces": 774,
+   "area_pct": 1.01
+  },
+  "deltoid_posterior_right": {
+   "faces": 758,
+   "area_pct": 1.05
+  },
+  "biceps_left": {
+   "faces": 502,
+   "area_pct": 0.72
+  },
+  "biceps_right": {
+   "faces": 614,
+   "area_pct": 1.01
+  },
+  "triceps_left": {
+   "faces": 1092,
+   "area_pct": 2.07
+  },
+  "triceps_right": {
+   "faces": 951,
+   "area_pct": 1.83
+  },
+  "forearms_left": {
+   "faces": 1640,
+   "area_pct": 3.59
+  },
+  "forearms_right": {
+   "faces": 1504,
+   "area_pct": 3.35
+  },
+  "obliques_left": {
+   "faces": 1227,
+   "area_pct": 1.37
+  },
+  "obliques_right": {
+   "faces": 1169,
+   "area_pct": 1.58
+  },
+  "trapezius_left": {
+   "faces": 1183,
+   "area_pct": 2.4
+  },
+  "trapezius_right": {
+   "faces": 1216,
+   "area_pct": 2.31
+  },
+  "latissimus_left": {
+   "faces": 1373,
+   "area_pct": 3.46
+  },
+  "latissimus_right": {
+   "faces": 1058,
+   "area_pct": 2.78
+  },
+  "glutes_left": {
+   "faces": 1493,
+   "area_pct": 2.76
+  },
+  "glutes_right": {
+   "faces": 1343,
+   "area_pct": 2.42
+  },
+  "quadriceps_left": {
+   "faces": 1990,
+   "area_pct": 4.62
+  },
+  "quadriceps_right": {
+   "faces": 2052,
+   "area_pct": 4.33
+  },
+  "hamstrings_left": {
+   "faces": 1521,
+   "area_pct": 2.73
+  },
+  "hamstrings_right": {
+   "faces": 1452,
+   "area_pct": 2.79
+  },
+  "adductors_left": {
+   "faces": 709,
+   "area_pct": 1.08
+  },
+  "adductors_right": {
+   "faces": 641,
+   "area_pct": 0.94
+  },
+  "calves_left": {
+   "faces": 1467,
+   "area_pct": 2.68
+  },
+  "calves_right": {
+   "faces": 1493,
+   "area_pct": 2.71
+  },
+  "tibialis_left": {
+   "faces": 949,
+   "area_pct": 1.08
+  },
+  "tibialis_right": {
+   "faces": 891,
+   "area_pct": 0.95
+  },
+  "abdominals": {
+   "faces": 1845,
+   "area_pct": 3.51
+  },
+  "lower_back": {
+   "faces": 689,
+   "area_pct": 0.96
+  }
+ },
+ "empty_regions": []
+}
