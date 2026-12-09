@@ -72,7 +72,7 @@ struct WorkoutView: View {
                     if mode == .custom && profile.customPlan.isEmpty { showPlanEditor = true }
                 }
             )) {
-                Text("VOLTFORM plan").tag(PlanMode.voltform)
+                Text("V Fit plan").tag(PlanMode.voltform)
                 Text("My own plan").tag(PlanMode.custom)
             } label: {
                 Text("Plan")
@@ -92,7 +92,7 @@ struct WorkoutView: View {
             Text("Set up your plan")
                 .font(.system(size: 21, weight: .bold))
                 .foregroundStyle(Color.voltTextDark)
-            Text("Add the days you train and the exercises you do. VOLTFORM tracks your recovery for them.")
+            Text("Add the days you train and the exercises you do. V Fit tracks your recovery for them.")
                 .font(.system(size: 13))
                 .foregroundStyle(Color.voltTextMuted)
             PrimaryButton(title: "Set up your plan", icon: "list.bullet.clipboard", style: .lime) {

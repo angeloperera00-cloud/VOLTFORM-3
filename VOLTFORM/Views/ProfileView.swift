@@ -34,7 +34,7 @@ struct ProfileView: View {
                         VStack(spacing: 0) {
                             row("App Preferences", icon: "gearshape") { AppPreferencesView() }
                             row("Help & Support", icon: "questionmark.circle") { HelpSupportView() }
-                            row("About VOLTFORM", icon: "bolt") { AboutView() }
+                            row("About V Fit", icon: "bolt") { AboutView() }
                         }
                         .background(Color.voltCard)
                         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -542,7 +542,7 @@ struct AppPreferencesView: View {
                     }
                     if authorization == .denied {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Notifications are turned off for VOLTFORM in iOS Settings, so nothing can be delivered.")
+                            Text("Notifications are turned off for V Fit in iOS Settings, so nothing can be delivered.")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Color.voltTextMuted)
                             Button("Open Settings") {
@@ -556,7 +556,7 @@ struct AppPreferencesView: View {
                         .padding(16)
                     }
                 }
-                NoteText(text: "The workout reminder arrives on your training days only, with that day's workout. Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when VOLTFORM is closed. Nothing is sent from a server.")
+                NoteText(text: "The workout reminder arrives on your training days only, with that day's workout. Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when V Fit is closed. Nothing is sent from a server.")
                 DetailSection(title: "Units") {
                     ToggleRow(label: "Use metric (kg/cm)", isOn: $useMetric)
                 }
@@ -682,7 +682,7 @@ struct HelpSupportView: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
                 DetailSection(title: "How Recovery Works") {
-                    Text("Every muscle has a base recovery window (36–72 hours). VOLTFORM adjusts it with your fitness level, sleep, soreness, hydration, training volume, and the gap between your current and dream body so your forecast is yours alone.")
+                    Text("Every muscle has a base recovery window (36–72 hours). V Fit adjusts it with your fitness level, sleep, soreness, hydration, training volume, and the gap between your current and dream body so your forecast is yours alone.")
                         .font(.system(size: 13))
                         .foregroundStyle(Color.voltTextDark)
                         .padding(16)
@@ -708,8 +708,8 @@ struct AboutView: View {
                 .font(.system(size: 42, weight: .bold))
                 .foregroundStyle(Color.voltLime)
             HStack(spacing: 0) {
-                Text("VOLT").foregroundStyle(Color.voltTextDark)
-                Text("FORM").foregroundStyle(Color.voltLimeDeep)
+                Text(verbatim: "V ").foregroundStyle(Color.voltTextDark)
+                Text(verbatim: "FIT").foregroundStyle(Color.voltLimeDeep)
             }
             .font(.system(size: 26, weight: .heavy))
             Text("Your body. Your recovery. Your plan.")

@@ -282,9 +282,9 @@
 				INFOPLIST_FILE = VOLTFORM/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "V Fit";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSCameraUsageDescription = "VOLTFORM uses the camera to scan your body and estimate your physique for personalized workout and recovery plans.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "VOLTFORM reads your workout and activity data from Apple Health to track your training progress and personalize your fitness insights.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "VOLTFORM saves your completed workouts to Apple Health so your training is reflected in your health records.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "V Fit uses the camera to scan your body and estimate your physique for personalized workout and recovery plans.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "V Fit reads your workout and activity data from Apple Health to track your training progress and personalize your fitness insights.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "V Fit saves your completed workouts to Apple Health so your training is reflected in your health records.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -317,9 +317,9 @@
 				INFOPLIST_FILE = VOLTFORM/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "V Fit";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_NSCameraUsageDescription = "VOLTFORM uses the camera to scan your body and estimate your physique for personalized workout and recovery plans.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "VOLTFORM reads your workout and activity data from Apple Health to track your training progress and personalize your fitness insights.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "VOLTFORM saves your completed workouts to Apple Health so your training is reflected in your health records.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "V Fit uses the camera to scan your body and estimate your physique for personalized workout and recovery plans.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "V Fit reads your workout and activity data from Apple Health to track your training progress and personalize your fitness insights.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "V Fit saves your completed workouts to Apple Health so your training is reflected in your health records.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

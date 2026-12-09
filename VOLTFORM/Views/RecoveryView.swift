@@ -122,7 +122,7 @@ struct RecoveryView: View {
         case .newUser:
             return (icon: "plus.circle.fill",
                     title: String(localized: "No workouts recorded yet"),
-                    body: String(localized: "Record a workout — including ones done outside VOLTFORM — and each muscle group will get its own recovery estimate."))
+                    body: String(localized: "Record a workout — including ones done outside V Fit — and each muscle group will get its own recovery estimate."))
         case .gentleReturn, .rebuild, .returnToTraining:
             let days = report.readiness.daysSinceLastWorkout ?? 0
             return (icon: "arrow.uturn.up.circle.fill",

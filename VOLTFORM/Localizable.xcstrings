@@ -2671,9 +2671,6 @@
         }
       }
     },
-    "AI": {
-      "extractionState": "manual"
-    },
     "AI CONFIDENCE": {
       "extractionState": "manual"
     },
@@ -2860,7 +2857,7 @@
     "About": {
       "extractionState": "manual"
     },
-    "About VOLTFORM": {
+    "About V Fit": {
       "extractionState": "manual"
     },
     "About you": {
@@ -3388,176 +3385,176 @@
         }
       }
     },
-    "Add the days you train and the exercises you do. VOLTFORM tracks your recovery for them.": {
+    "Add the days you train and the exercises you do. V Fit tracks your recovery for them.": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "أضف الأيام التي تتمرن فيها والتمارين التي تؤديها. يتابع VOLTFORM تعافيك."
+            "value": "أضف الأيام التي تتمرن فيها والتمارين التي تؤديها. يتابع V Fit تعافيك."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "যে দিনগুলোতে প্রশিক্ষণ নেন এবং যে ব্যায়ামগুলো করেন তা যোগ করুন। VOLTFORM আপনার রিকভারি ট্র্যাক করে।"
+            "value": "যে দিনগুলোতে প্রশিক্ষণ নেন এবং যে ব্যায়ামগুলো করেন তা যোগ করুন। V Fit আপনার রিকভারি ট্র্যাক করে।"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tilføj dine træningsdage og øvelser. VOLTFORM følger din restitution."
+            "value": "Tilføj dine træningsdage og øvelser. V Fit følger din restitution."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Füge deine Trainingstage und Übungen hinzu. VOLTFORM verfolgt deine Erholung."
+            "value": "Füge deine Trainingstage und Übungen hinzu. V Fit verfolgt deine Erholung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Añade los días que entrenas y los ejercicios que haces. VOLTFORM controla tu recuperación."
+            "value": "Añade los días que entrenas y los ejercicios que haces. V Fit controla tu recuperación."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Lisää treenipäiväsi ja tekemäsi liikkeet. VOLTFORM seuraa palautumistasi."
+            "value": "Lisää treenipäiväsi ja tekemäsi liikkeet. V Fit seuraa palautumistasi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ajoute tes jours d'entraînement et tes exercices. VOLTFORM suit ta récupération."
+            "value": "Ajoute tes jours d'entraînement et tes exercices. V Fit suit ta récupération."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "अपने ट्रेनिंग के दिन और एक्सरसाइज़ जोड़ें। VOLTFORM आपकी रिकवरी पर नज़र रखता है।"
+            "value": "अपने ट्रेनिंग के दिन और एक्सरसाइज़ जोड़ें। V Fit आपकी रिकवरी पर नज़र रखता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tambahkan hari latihanmu dan gerakan yang kamu lakukan. VOLTFORM melacak pemulihanmu."
+            "value": "Tambahkan hari latihanmu dan gerakan yang kamu lakukan. V Fit melacak pemulihanmu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Aggiungi i giorni in cui ti alleni e gli esercizi che fai. VOLTFORM monitora il recupero per te."
+            "value": "Aggiungi i giorni in cui ti alleni e gli esercizi che fai. V Fit monitora il recupero per te."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "トレーニングする曜日と行う種目を追加してください。VOLTFORMが回復を記録します。"
+            "value": "トレーニングする曜日と行う種目を追加してください。V Fitが回復を記録します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "운동하는 요일과 하는 운동을 추가하세요. VOLTFORM이 회복을 추적합니다."
+            "value": "운동하는 요일과 하는 운동을 추가하세요. V Fit이 회복을 추적합니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tambah hari anda berlatih dan senaman yang anda lakukan. VOLTFORM menjejak pemulihan anda."
+            "value": "Tambah hari anda berlatih dan senaman yang anda lakukan. V Fit menjejak pemulihan anda."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Legg til treningsdagene og øvelsene dine. VOLTFORM følger restitusjonen din."
+            "value": "Legg til treningsdagene og øvelsene dine. V Fit følger restitusjonen din."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Voeg je trainingsdagen en je oefeningen toe. VOLTFORM volgt je herstel."
+            "value": "Voeg je trainingsdagen en je oefeningen toe. V Fit volgt je herstel."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dodaj dni treningowe i ćwiczenia, które wykonujesz. VOLTFORM śledzi Twoją regenerację."
+            "value": "Dodaj dni treningowe i ćwiczenia, które wykonujesz. V Fit śledzi Twoją regenerację."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Adicione os dias em que você treina e os exercícios que faz. O VOLTFORM acompanha sua recuperação."
+            "value": "Adicione os dias em que você treina e os exercícios que faz. O V Fit acompanha sua recuperação."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Adaugă zilele în care te antrenezi și exercițiile pe care le faci. VOLTFORM îți urmărește recuperarea."
+            "value": "Adaugă zilele în care te antrenezi și exercițiile pe care le faci. V Fit îți urmărește recuperarea."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Добавьте дни тренировок и упражнения, которые выполняете. VOLTFORM отслеживает восстановление."
+            "value": "Добавьте дни тренировок и упражнения, которые выполняете. V Fit отслеживает восстановление."
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ඔබ පුහුණු වන දින සහ කරන ව්‍යායාම එක් කරන්න. VOLTFORM ඔබේ ප්‍රකෘතිමත් වීම නිරීක්ෂණය කරයි."
+            "value": "ඔබ පුහුණු වන දින සහ කරන ව්‍යායාම එක් කරන්න. V Fit ඔබේ ප්‍රකෘතිමත් වීම නිරීක්ෂණය කරයි."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Lägg till dina träningsdagar och övningar. VOLTFORM följer din återhämtning."
+            "value": "Lägg till dina träningsdagar och övningar. V Fit följer din återhämtning."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "நீங்கள் பயிற்சி செய்யும் நாட்களையும் பயிற்சிகளையும் சேர்க்கவும். VOLTFORM உங்கள் மீட்பைக் கண்காணிக்கும்."
+            "value": "நீங்கள் பயிற்சி செய்யும் நாட்களையும் பயிற்சிகளையும் சேர்க்கவும். V Fit உங்கள் மீட்பைக் கண்காணிக்கும்."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "เพิ่มวันที่คุณฝึกและท่าที่คุณทำ VOLTFORM จะติดตามการฟื้นตัวให้คุณ"
+            "value": "เพิ่มวันที่คุณฝึกและท่าที่คุณทำ V Fit จะติดตามการฟื้นตัวให้คุณ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Antrenman günlerini ve yaptığın egzersizleri ekle. VOLTFORM toparlanmanı takip eder."
+            "value": "Antrenman günlerini ve yaptığın egzersizleri ekle. V Fit toparlanmanı takip eder."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Додайте дні тренувань і вправи, які виконуєте. VOLTFORM відстежує відновлення."
+            "value": "Додайте дні тренувань і вправи, які виконуєте. V Fit відстежує відновлення."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Thêm những ngày bạn tập và các bài tập bạn thực hiện. VOLTFORM sẽ theo dõi quá trình phục hồi."
+            "value": "Thêm những ngày bạn tập và các bài tập bạn thực hiện. V Fit sẽ theo dõi quá trình phục hồi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "添加你训练的日子和所做的动作。VOLTFORM 会跟踪你的恢复。"
+            "value": "添加你训练的日子和所做的动作。V Fit 会跟踪你的恢复。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "加入你訓練的日子和所做的動作。VOLTFORM 會追蹤你的恢復。"
+            "value": "加入你訓練的日子和所做的動作。V Fit 會追蹤你的恢復。"
           }
         }
       }
@@ -7003,176 +7000,176 @@
     "Close Grip Bench Press": {
       "extractionState": "manual"
     },
-    "Close and reopen VOLTFORM to finish switching language. Your workouts and progress are not affected.": {
+    "Close and reopen V Fit to finish switching language. Your workouts and progress are not affected.": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "أغلق VOLTFORM ثم افتحه مجددًا لإكمال تغيير اللغة. لن تتأثر تمارينك وتقدّمك."
+            "value": "أغلق V Fit ثم افتحه مجددًا لإكمال تغيير اللغة. لن تتأثر تمارينك وتقدّمك."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ভাষা পরিবর্তন শেষ করতে VOLTFORM বন্ধ করে আবার খুলুন। আপনার ওয়ার্কআউট ও অগ্রগতি অপরিবর্তিত থাকবে।"
+            "value": "ভাষা পরিবর্তন শেষ করতে V Fit বন্ধ করে আবার খুলুন। আপনার ওয়ার্কআউট ও অগ্রগতি অপরিবর্তিত থাকবে।"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Luk og åbn VOLTFORM igen for at afslutte sprogskiftet. Dine træninger og fremskridt påvirkes ikke."
+            "value": "Luk og åbn V Fit igen for at afslutte sprogskiftet. Dine træninger og fremskridt påvirkes ikke."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Schließe VOLTFORM und öffne es erneut, um den Sprachwechsel abzuschließen. Deine Workouts und Fortschritte bleiben erhalten."
+            "value": "Schließe V Fit und öffne es erneut, um den Sprachwechsel abzuschließen. Deine Workouts und Fortschritte bleiben erhalten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Cierra y vuelve a abrir VOLTFORM para terminar de cambiar el idioma. Tus entrenamientos y tu progreso no se modifican."
+            "value": "Cierra y vuelve a abrir V Fit para terminar de cambiar el idioma. Tus entrenamientos y tu progreso no se modifican."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sulje ja avaa VOLTFORM uudelleen viimeistelläksesi kielen vaihdon. Treenisi ja edistymisesi säilyvät."
+            "value": "Sulje ja avaa V Fit uudelleen viimeistelläksesi kielen vaihdon. Treenisi ja edistymisesi säilyvät."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ferme puis rouvre VOLTFORM pour terminer le changement de langue. Tes entraînements et ta progression ne sont pas modifiés."
+            "value": "Ferme puis rouvre V Fit pour terminer le changement de langue. Tes entraînements et ta progression ne sont pas modifiés."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "भाषा बदलना पूरा करने के लिए VOLTFORM बंद करके फिर खोलें। आपकी वर्कआउट और प्रगति पर कोई असर नहीं पड़ेगा।"
+            "value": "भाषा बदलना पूरा करने के लिए V Fit बंद करके फिर खोलें। आपकी वर्कआउट और प्रगति पर कोई असर नहीं पड़ेगा।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tutup lalu buka kembali VOLTFORM untuk menyelesaikan penggantian bahasa. Latihan dan progresmu tidak terpengaruh."
+            "value": "Tutup lalu buka kembali V Fit untuk menyelesaikan penggantian bahasa. Latihan dan progresmu tidak terpengaruh."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Chiudi e riapri VOLTFORM per completare il cambio di lingua. I tuoi allenamenti e i tuoi progressi non vengono modificati."
+            "value": "Chiudi e riapri V Fit per completare il cambio di lingua. I tuoi allenamenti e i tuoi progressi non vengono modificati."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "言語の切り替えを完了するには、VOLTFORMを閉じてから再度開いてください。トレーニング記録と進捗は変わりません。"
+            "value": "言語の切り替えを完了するには、V Fitを閉じてから再度開いてください。トレーニング記録と進捗は変わりません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "언어 변경을 마치려면 VOLTFORM을 닫았다가 다시 여세요. 운동 기록과 진행 상황은 바뀌지 않습니다."
+            "value": "언어 변경을 마치려면 V Fit을 닫았다가 다시 여세요. 운동 기록과 진행 상황은 바뀌지 않습니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tutup dan buka semula VOLTFORM untuk selesai menukar bahasa. Senaman dan kemajuan anda tidak terjejas."
+            "value": "Tutup dan buka semula V Fit untuk selesai menukar bahasa. Senaman dan kemajuan anda tidak terjejas."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Lukk og åpne VOLTFORM igjen for å fullføre språkbyttet. Øktene og fremgangen din påvirkes ikke."
+            "value": "Lukk og åpne V Fit igjen for å fullføre språkbyttet. Øktene og fremgangen din påvirkes ikke."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Sluit VOLTFORM en open de app opnieuw om de taalwijziging af te ronden. Je trainingen en voortgang blijven behouden."
+            "value": "Sluit V Fit en open de app opnieuw om de taalwijziging af te ronden. Je trainingen en voortgang blijven behouden."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Zamknij i ponownie otwórz VOLTFORM, aby dokończyć zmianę języka. Twoje treningi i postępy pozostaną bez zmian."
+            "value": "Zamknij i ponownie otwórz V Fit, aby dokończyć zmianę języka. Twoje treningi i postępy pozostaną bez zmian."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Feche e abra o VOLTFORM novamente para concluir a troca de idioma. Seus treinos e seu progresso não são alterados."
+            "value": "Feche e abra o V Fit novamente para concluir a troca de idioma. Seus treinos e seu progresso não são alterados."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Închide și redeschide VOLTFORM pentru a finaliza schimbarea limbii. Antrenamentele și progresul tău nu sunt afectate."
+            "value": "Închide și redeschide V Fit pentru a finaliza schimbarea limbii. Antrenamentele și progresul tău nu sunt afectate."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Закройте и снова откройте VOLTFORM, чтобы завершить смену языка. Ваши тренировки и прогресс не изменятся."
+            "value": "Закройте и снова откройте V Fit, чтобы завершить смену языка. Ваши тренировки и прогресс не изменятся."
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "භාෂාව මාරු කිරීම අවසන් කිරීමට VOLTFORM වසා නැවත විවෘත කරන්න. ඔබේ පුහුණු සහ ප්‍රගතිය වෙනස් නොවේ."
+            "value": "භාෂාව මාරු කිරීම අවසන් කිරීමට V Fit වසා නැවත විවෘත කරන්න. ඔබේ පුහුණු සහ ප්‍රගතිය වෙනස් නොවේ."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Stäng och öppna VOLTFORM igen för att slutföra språkbytet. Dina pass och framsteg påverkas inte."
+            "value": "Stäng och öppna V Fit igen för att slutföra språkbytet. Dina pass och framsteg påverkas inte."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "மொழி மாற்றத்தை முடிக்க VOLTFORM-ஐ மூடி மீண்டும் திறக்கவும். உங்கள் பயிற்சிகளும் முன்னேற்றமும் மாறாது."
+            "value": "மொழி மாற்றத்தை முடிக்க V Fit-ஐ மூடி மீண்டும் திறக்கவும். உங்கள் பயிற்சிகளும் முன்னேற்றமும் மாறாது."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ปิดแล้วเปิด VOLTFORM ใหม่เพื่อเปลี่ยนภาษาให้เสร็จสมบูรณ์ การออกกำลังกายและความคืบหน้าของคุณจะไม่ได้รับผลกระทบ"
+            "value": "ปิดแล้วเปิด V Fit ใหม่เพื่อเปลี่ยนภาษาให้เสร็จสมบูรณ์ การออกกำลังกายและความคืบหน้าของคุณจะไม่ได้รับผลกระทบ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dil değişikliğini tamamlamak için VOLTFORM'u kapatıp yeniden aç. Antrenmanların ve ilerlemen etkilenmez."
+            "value": "Dil değişikliğini tamamlamak için V Fit'i kapatıp yeniden aç. Antrenmanların ve ilerlemen etkilenmez."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Закрийте й знову відкрийте VOLTFORM, щоб завершити зміну мови. Ваші тренування й прогрес не зміняться."
+            "value": "Закрийте й знову відкрийте V Fit, щоб завершити зміну мови. Ваші тренування й прогрес не зміняться."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Đóng rồi mở lại VOLTFORM để hoàn tất việc đổi ngôn ngữ. Các buổi tập và tiến độ của bạn không bị ảnh hưởng."
+            "value": "Đóng rồi mở lại V Fit để hoàn tất việc đổi ngôn ngữ. Các buổi tập và tiến độ của bạn không bị ảnh hưởng."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "关闭并重新打开 VOLTFORM 以完成语言切换。你的训练记录和进度不会受影响。"
+            "value": "关闭并重新打开 V Fit 以完成语言切换。你的训练记录和进度不会受影响。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "關閉並重新開啟 VOLTFORM 以完成語言切換。你的訓練紀錄與進度不會受影響。"
+            "value": "關閉並重新開啟 V Fit 以完成語言切換。你的訓練紀錄與進度不會受影響。"
           }
         }
       }
@@ -8632,179 +8629,179 @@
     "Endomorph": {
       "extractionState": "manual"
     },
-    "Enter VOLTFORM": {
+    "Enter V Fit": {
       "extractionState": "manual"
     },
-    "Enter your routine. VOLTFORM tracks your recovery for it": {
+    "Enter your routine. V Fit tracks your recovery for it": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "أدخل روتينك. يتابع VOLTFORM تعافيك"
+            "value": "أدخل روتينك. يتابع V Fit تعافيك"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "আপনার রুটিন লিখুন। VOLTFORM আপনার রিকভারি ট্র্যাক করে"
+            "value": "আপনার রুটিন লিখুন। V Fit আপনার রিকভারি ট্র্যাক করে"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Indtast din rutine. VOLTFORM følger din restitution"
+            "value": "Indtast din rutine. V Fit følger din restitution"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Gib deine Routine ein. VOLTFORM verfolgt deine Erholung"
+            "value": "Gib deine Routine ein. V Fit verfolgt deine Erholung"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Introduce tu rutina. VOLTFORM controla tu recuperación"
+            "value": "Introduce tu rutina. V Fit controla tu recuperación"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Syötä rutiinisi. VOLTFORM seuraa palautumistasi"
+            "value": "Syötä rutiinisi. V Fit seuraa palautumistasi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Saisis ta routine. VOLTFORM suit ta récupération"
+            "value": "Saisis ta routine. V Fit suit ta récupération"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "अपना रूटीन दर्ज करें। VOLTFORM आपकी रिकवरी पर नज़र रखता है"
+            "value": "अपना रूटीन दर्ज करें। V Fit आपकी रिकवरी पर नज़र रखता है"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Masukkan rutinitasmu. VOLTFORM melacak pemulihanmu"
+            "value": "Masukkan rutinitasmu. V Fit melacak pemulihanmu"
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Inserisci la tua routine. VOLTFORM monitora il tuo recupero"
+            "value": "Inserisci la tua routine. V Fit monitora il tuo recupero"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "あなたのルーティンを入力してください。VOLTFORMが回復を記録します"
+            "value": "あなたのルーティンを入力してください。V Fitが回復を記録します"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "내 루틴을 입력하세요. VOLTFORM이 회복을 추적합니다"
+            "value": "내 루틴을 입력하세요. V Fit이 회복을 추적합니다"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Masukkan rutin anda. VOLTFORM menjejak pemulihan anda"
+            "value": "Masukkan rutin anda. V Fit menjejak pemulihan anda"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Skriv inn rutinen din. VOLTFORM følger restitusjonen din"
+            "value": "Skriv inn rutinen din. V Fit følger restitusjonen din"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Voer je routine in. VOLTFORM volgt je herstel"
+            "value": "Voer je routine in. V Fit volgt je herstel"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Wpisz swoją rutynę. VOLTFORM śledzi Twoją regenerację"
+            "value": "Wpisz swoją rutynę. V Fit śledzi Twoją regenerację"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Informe sua rotina. O VOLTFORM acompanha sua recuperação"
+            "value": "Informe sua rotina. O V Fit acompanha sua recuperação"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Introdu rutina ta. VOLTFORM îți urmărește recuperarea"
+            "value": "Introdu rutina ta. V Fit îți urmărește recuperarea"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Введите свою программу. VOLTFORM отслеживает ваше восстановление"
+            "value": "Введите свою программу. V Fit отслеживает ваше восстановление"
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ඔබේ පුරුද්ද ඇතුළත් කරන්න. VOLTFORM ඔබේ ප්‍රකෘතිමත් වීම නිරීක්ෂණය කරයි"
+            "value": "ඔබේ පුරුද්ද ඇතුළත් කරන්න. V Fit ඔබේ ප්‍රකෘතිමත් වීම නිරීක්ෂණය කරයි"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ange din rutin. VOLTFORM följer din återhämtning"
+            "value": "Ange din rutin. V Fit följer din återhämtning"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "உங்கள் வழக்கத்தை உள்ளிடவும். VOLTFORM உங்கள் மீட்பைக் கண்காணிக்கும்"
+            "value": "உங்கள் வழக்கத்தை உள்ளிடவும். V Fit உங்கள் மீட்பைக் கண்காணிக்கும்"
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ใส่กิจวัตรของคุณ VOLTFORM จะติดตามการฟื้นตัวให้คุณ"
+            "value": "ใส่กิจวัตรของคุณ V Fit จะติดตามการฟื้นตัวให้คุณ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Rutinini gir. VOLTFORM toparlanmanı takip eder"
+            "value": "Rutinini gir. V Fit toparlanmanı takip eder"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Введіть свою програму. VOLTFORM відстежує ваше відновлення"
+            "value": "Введіть свою програму. V Fit відстежує ваше відновлення"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Nhập lịch tập của bạn. VOLTFORM sẽ theo dõi quá trình phục hồi"
+            "value": "Nhập lịch tập của bạn. V Fit sẽ theo dõi quá trình phục hồi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "输入你的训练安排。VOLTFORM 会跟踪你的恢复"
+            "value": "输入你的训练安排。V Fit 会跟踪你的恢复"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "輸入你的訓練安排。VOLTFORM 會追蹤你的恢復"
+            "value": "輸入你的訓練安排。V Fit 會追蹤你的恢復"
           }
         }
       }
@@ -9343,7 +9340,7 @@
     "Estimates are based on your recorded training and modelling assumptions. They aren't medical measurements or clearance to exercise.": {
       "extractionState": "manual"
     },
-    "Every muscle has a base recovery window (36–72 hours). VOLTFORM adjusts it with your fitness level, sleep, soreness, hydration, training volume, and the gap between your current and dream body so your forecast is yours alone.": {
+    "Every muscle has a base recovery window (36–72 hours). V Fit adjusts it with your fitness level, sleep, soreness, hydration, training volume, and the gap between your current and dream body so your forecast is yours alone.": {
       "extractionState": "manual"
     },
     "Every muscle trained twice per week maximum growth stimulus for experienced lifters.": {
@@ -9353,9 +9350,6 @@
       "extractionState": "manual"
     },
     "Experience": {
-      "extractionState": "manual"
-    },
-    "FORM": {
       "extractionState": "manual"
     },
     "Face Pull": {
@@ -9898,176 +9892,176 @@
         }
       }
     },
-    "Follow the VOLTFORM plan": {
+    "Follow the V Fit plan": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "اتباع خطة VOLTFORM"
+            "value": "اتباع خطة V Fit"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM-এর পরিকল্পনা মানুন"
+            "value": "V Fit-এর পরিকল্পনা মানুন"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Følg VOLTFORM-planen"
+            "value": "Følg V Fit-planen"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dem VOLTFORM-Plan folgen"
+            "value": "Dem V-Fit-Plan folgen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Seguir el plan de VOLTFORM"
+            "value": "Seguir el plan de V Fit"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Seuraa VOLTFORM-ohjelmaa"
+            "value": "Seuraa V Fit -ohjelmaa"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Suivre le plan VOLTFORM"
+            "value": "Suivre le plan V Fit"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM की योजना अपनाएँ"
+            "value": "V Fit की योजना अपनाएँ"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ikuti rencana VOLTFORM"
+            "value": "Ikuti rencana V Fit"
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Segui il piano VOLTFORM"
+            "value": "Segui il piano V Fit"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORMのプランに従う"
+            "value": "V Fitのプランに従う"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM 계획 따르기"
+            "value": "V Fit 계획 따르기"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ikut pelan VOLTFORM"
+            "value": "Ikut pelan V Fit"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Følg VOLTFORM-planen"
+            "value": "Følg V Fit-planen"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Het VOLTFORM-schema volgen"
+            "value": "Het V Fit-schema volgen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Korzystaj z planu VOLTFORM"
+            "value": "Korzystaj z planu V Fit"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Seguir o plano do VOLTFORM"
+            "value": "Seguir o plano do V Fit"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Urmează planul VOLTFORM"
+            "value": "Urmează planul V Fit"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Следовать плану VOLTFORM"
+            "value": "Следовать плану V Fit"
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM සැලැස්ම අනුගමනය කරන්න"
+            "value": "V Fit සැලැස්ම අනුගමනය කරන්න"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Följ VOLTFORMs schema"
+            "value": "Följ V Fits schema"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM திட்டத்தைப் பின்பற்று"
+            "value": "V Fit திட்டத்தைப் பின்பற்று"
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ทำตามแผนของ VOLTFORM"
+            "value": "ทำตามแผนของ V Fit"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM planını izle"
+            "value": "V Fit planını izle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Дотримуватися плану VOLTFORM"
+            "value": "Дотримуватися плану V Fit"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Theo kế hoạch của VOLTFORM"
+            "value": "Theo kế hoạch của V Fit"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "遵循 VOLTFORM 计划"
+            "value": "遵循 V Fit 计划"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "遵循 VOLTFORM 計畫"
+            "value": "遵循 V Fit 計畫"
           }
         }
       }
@@ -16474,7 +16468,7 @@
     "Notifications": {
       "extractionState": "manual"
     },
-    "Notifications are turned off for VOLTFORM in iOS Settings, so nothing can be delivered.": {
+    "Notifications are turned off for V Fit in iOS Settings, so nothing can be delivered.": {
       "extractionState": "manual"
     },
     "Obliques": {
@@ -19351,181 +19345,181 @@
         }
       }
     },
-    "Record a workout — including ones done outside VOLTFORM — and each muscle group will get its own recovery estimate.": {
+    "Record a workout — including ones done outside V Fit — and each muscle group will get its own recovery estimate.": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "سجّل تمرينًا — بما في ذلك ما تمارسه خارج VOLTFORM — وستحصل كل مجموعة عضلية على تقدير تعافٍ خاص بها."
+            "value": "سجّل تمرينًا — بما في ذلك ما تمارسه خارج V Fit — وستحصل كل مجموعة عضلية على تقدير تعافٍ خاص بها."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "একটি ওয়ার্কআউট রেকর্ড করুন — VOLTFORM-এর বাইরে করা ওয়ার্কআউটও — তাহলে প্রতিটি পেশি গ্রুপ নিজের রিকভারি অনুমান পাবে।"
+            "value": "একটি ওয়ার্কআউট রেকর্ড করুন — V Fit-এর বাইরে করা ওয়ার্কআউটও — তাহলে প্রতিটি পেশি গ্রুপ নিজের রিকভারি অনুমান পাবে।"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registrer en træning – også dem, du laver uden for VOLTFORM – så får hver muskelgruppe sit eget restitutionsskøn."
+            "value": "Registrer en træning – også dem, du laver uden for V Fit – så får hver muskelgruppe sit eget restitutionsskøn."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Erfasse ein Workout – auch solche außerhalb von VOLTFORM – und jede Muskelgruppe erhält ihre eigene Erholungsschätzung."
+            "value": "Erfasse ein Workout – auch solche außerhalb von V Fit – und jede Muskelgruppe erhält ihre eigene Erholungsschätzung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registra un entrenamiento — incluidos los que hagas fuera de VOLTFORM — y cada grupo muscular tendrá su propia estimación de recuperación."
+            "value": "Registra un entrenamiento — incluidos los que hagas fuera de V Fit — y cada grupo muscular tendrá su propia estimación de recuperación."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kirjaa treeni – myös VOLTFORMin ulkopuolella tehdyt – niin jokainen lihasryhmä saa oman palautumisarvionsa."
+            "value": "Kirjaa treeni – myös V Fitin ulkopuolella tehdyt – niin jokainen lihasryhmä saa oman palautumisarvionsa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Enregistre un entraînement — y compris ceux faits en dehors de VOLTFORM — et chaque groupe musculaire aura sa propre estimation de récupération."
+            "value": "Enregistre un entraînement — y compris ceux faits en dehors de V Fit — et chaque groupe musculaire aura sa propre estimation de récupération."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "एक वर्कआउट दर्ज करें — VOLTFORM के बाहर किए गए वर्कआउट भी — और हर मांसपेशी समूह को उसका अपना रिकवरी अनुमान मिलेगा।"
+            "value": "एक वर्कआउट दर्ज करें — V Fit के बाहर किए गए वर्कआउट भी — और हर मांसपेशी समूह को उसका अपना रिकवरी अनुमान मिलेगा।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Catat latihan — termasuk yang dilakukan di luar VOLTFORM — dan setiap kelompok otot akan mendapatkan perkiraan pemulihannya sendiri."
+            "value": "Catat latihan — termasuk yang dilakukan di luar V Fit — dan setiap kelompok otot akan mendapatkan perkiraan pemulihannya sendiri."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registra un allenamento — anche quelli fatti fuori da VOLTFORM — e ogni gruppo muscolare avrà la sua stima di recupero."
+            "value": "Registra un allenamento — anche quelli fatti fuori da V Fit — e ogni gruppo muscolare avrà la sua stima di recupero."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "トレーニングを記録すると（VOLTFORM以外で行ったものも含む）、筋肉グループごとに回復の推定が表示されます。"
+            "value": "トレーニングを記録すると（V Fit以外で行ったものも含む）、筋肉グループごとに回復の推定が表示されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "운동을 기록하면(VOLTFORM 밖에서 한 운동 포함) 각 근육 그룹마다 회복 예측이 표시됩니다."
+            "value": "운동을 기록하면(V Fit 밖에서 한 운동 포함) 각 근육 그룹마다 회복 예측이 표시됩니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Rekodkan senaman — termasuk yang dilakukan di luar VOLTFORM — dan setiap kumpulan otot akan mendapat anggaran pemulihannya sendiri."
+            "value": "Rekodkan senaman — termasuk yang dilakukan di luar V Fit — dan setiap kumpulan otot akan mendapat anggaran pemulihannya sendiri."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registrer en økt – også de du gjør utenfor VOLTFORM – så får hver muskelgruppe sitt eget restitusjonsanslag."
+            "value": "Registrer en økt – også de du gjør utenfor V Fit – så får hver muskelgruppe sitt eget restitusjonsanslag."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registreer een training — ook trainingen buiten VOLTFORM — en elke spiergroep krijgt een eigen herstelschatting."
+            "value": "Registreer een training — ook trainingen buiten V Fit — en elke spiergroep krijgt een eigen herstelschatting."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Zapisz trening — także ten wykonany poza VOLTFORM — a każda grupa mięśni otrzyma własną prognozę regeneracji."
+            "value": "Zapisz trening — także ten wykonany poza V Fit — a każda grupa mięśni otrzyma własną prognozę regeneracji."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registre um treino — inclusive os feitos fora do VOLTFORM — e cada grupo muscular terá sua própria estimativa de recuperação."
+            "value": "Registre um treino — inclusive os feitos fora do V Fit — e cada grupo muscular terá sua própria estimativa de recuperação."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Înregistrează un antrenament — inclusiv cele făcute în afara VOLTFORM — și fiecare grupă musculară își va primi propria estimare de recuperare."
+            "value": "Înregistrează un antrenament — inclusiv cele făcute în afara V Fit — și fiecare grupă musculară își va primi propria estimare de recuperare."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Запишите тренировку — в том числе выполненную вне VOLTFORM, — и каждая группа мышц получит свою оценку восстановления."
+            "value": "Запишите тренировку — в том числе выполненную вне V Fit, — и каждая группа мышц получит свою оценку восстановления."
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "පුහුණුවක් වාර්තා කරන්න — VOLTFORM වලින් පිටත කළ ඒවා ද ඇතුළුව — එවිට සෑම මාංශ පේශි කණ්ඩායමකටම තමන්ගේම ප්‍රකෘතිමත් වීමේ ඇස්තමේන්තුවක් ලැබේ."
+            "value": "පුහුණුවක් වාර්තා කරන්න — V Fit වලින් පිටත කළ ඒවා ද ඇතුළුව — එවිට සෑම මාංශ පේශි කණ්ඩායමකටම තමන්ගේම ප්‍රකෘතිමත් වීමේ ඇස්තමේන්තුවක් ලැබේ."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Registrera ett pass – även sådana du gjort utanför VOLTFORM – så får varje muskelgrupp en egen återhämtningsberäkning."
+            "value": "Registrera ett pass – även sådana du gjort utanför V Fit – så får varje muskelgrupp en egen återhämtningsberäkning."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ஒரு பயிற்சியைப் பதிவு செய்யவும் — VOLTFORM-க்கு வெளியே செய்தவை உட்பட — ஒவ்வொரு தசைக் குழுவுக்கும் தனி மீட்பு மதிப்பீடு கிடைக்கும்."
+            "value": "ஒரு பயிற்சியைப் பதிவு செய்யவும் — V Fit-க்கு வெளியே செய்தவை உட்பட — ஒவ்வொரு தசைக் குழுவுக்கும் தனி மீட்பு மதிப்பீடு கிடைக்கும்."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "บันทึกการออกกำลังกาย — รวมถึงที่ทำนอก VOLTFORM — แล้วกล้ามเนื้อแต่ละกลุ่มจะได้ค่าประมาณการฟื้นตัวของตัวเอง"
+            "value": "บันทึกการออกกำลังกาย — รวมถึงที่ทำนอก V Fit — แล้วกล้ามเนื้อแต่ละกลุ่มจะได้ค่าประมาณการฟื้นตัวของตัวเอง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Bir antrenman kaydet — VOLTFORM dışında yaptıkların dahil — ve her kas grubu kendi toparlanma tahminini alsın."
+            "value": "Bir antrenman kaydet — V Fit dışında yaptıkların dahil — ve her kas grubu kendi toparlanma tahminini alsın."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Запишіть тренування — зокрема виконане поза VOLTFORM, — і кожна група м'язів отримає власну оцінку відновлення."
+            "value": "Запишіть тренування — зокрема виконане поза V Fit, — і кожна група м'язів отримає власну оцінку відновлення."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ghi một buổi tập — kể cả buổi tập ngoài VOLTFORM — và mỗi nhóm cơ sẽ có ước tính phục hồi riêng."
+            "value": "Ghi một buổi tập — kể cả buổi tập ngoài V Fit — và mỗi nhóm cơ sẽ có ước tính phục hồi riêng."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "记录一次训练（包括在 VOLTFORM 以外完成的训练），每个肌群都会得到各自的恢复预测。"
+            "value": "记录一次训练（包括在 V Fit 以外完成的训练），每个肌群都会得到各自的恢复预测。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "記錄一次訓練（包含在 VOLTFORM 以外完成的訓練），每個肌群都會有各自的恢復預測。"
+            "value": "記錄一次訓練（包含在 V Fit 以外完成的訓練），每個肌群都會有各自的恢復預測。"
           }
         }
       }
     },
-    "Record at least 3 workouts in 4 weeks — including ones done outside VOLTFORM — to see how your training is distributed.": {
+    "Record at least 3 workouts in 4 weeks — including ones done outside V Fit — to see how your training is distributed.": {
       "extractionState": "manual"
     },
     "Recovered": {
@@ -24193,181 +24187,181 @@
     "Take a front-facing body scan photo to estimate your shoulder and hip alignment. Until then, the illustration below explains what's checked.": {
       "extractionState": "manual"
     },
-    "The workout reminder arrives on your training days only, with that day's workout. Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when VOLTFORM is closed. Nothing is sent from a server.": {
+    "The workout reminder arrives on your training days only, with that day's workout. Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when V Fit is closed. Nothing is sent from a server.": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "يصل التذكير في أيام التمرين فقط، مع تمرين ذلك اليوم. تُجدول التنبيهات مسبقًا على iPhone وتُجمَّع، لذا تصل حتى عندما يكون VOLTFORM مغلقًا. لا يُرسل أي شيء من خادم."
+            "value": "يصل التذكير في أيام التمرين فقط، مع تمرين ذلك اليوم. تُجدول التنبيهات مسبقًا على iPhone وتُجمَّع، لذا تصل حتى عندما يكون V Fit مغلقًا. لا يُرسل أي شيء من خادم."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "রিমাইন্ডার শুধু প্রশিক্ষণের দিনগুলোতে, সেই দিনের ওয়ার্কআউটসহ আসে। অ্যালার্টগুলো আগে থেকেই আপনার iPhone-এ নির্ধারিত ও একত্রিত থাকে, তাই VOLTFORM বন্ধ থাকলেও পৌঁছায়। কোনো সার্ভার থেকে কিছু পাঠানো হয় না।"
+            "value": "রিমাইন্ডার শুধু প্রশিক্ষণের দিনগুলোতে, সেই দিনের ওয়ার্কআউটসহ আসে। অ্যালার্টগুলো আগে থেকেই আপনার iPhone-এ নির্ধারিত ও একত্রিত থাকে, তাই V Fit বন্ধ থাকলেও পৌঁছায়। কোনো সার্ভার থেকে কিছু পাঠানো হয় না।"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Påmindelsen kommer kun på træningsdage, med dagens træning. Notifikationer planlægges på forhånd på din iPhone og samles, så de når frem, selv når VOLTFORM er lukket. Intet sendes fra en server."
+            "value": "Påmindelsen kommer kun på træningsdage, med dagens træning. Notifikationer planlægges på forhånd på din iPhone og samles, så de når frem, selv når V Fit er lukket. Intet sendes fra en server."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Die Erinnerung kommt nur an Trainingstagen, mit dem Training des Tages. Hinweise werden im Voraus auf deinem iPhone geplant und gebündelt, damit sie auch bei geschlossener VOLTFORM-App ankommen. Es wird nichts von einem Server gesendet."
+            "value": "Die Erinnerung kommt nur an Trainingstagen, mit dem Training des Tages. Hinweise werden im Voraus auf deinem iPhone geplant und gebündelt, damit sie auch bei geschlossener V-Fit-App ankommen. Es wird nichts von einem Server gesendet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "El recordatorio solo llega los días de entrenamiento, con el entrenamiento de ese día. Los avisos se programan con antelación en tu iPhone y se agrupan, así que llegan aunque VOLTFORM esté cerrada. No se envía nada desde ningún servidor."
+            "value": "El recordatorio solo llega los días de entrenamiento, con el entrenamiento de ese día. Los avisos se programan con antelación en tu iPhone y se agrupan, así que llegan aunque V Fit esté cerrada. No se envía nada desde ningún servidor."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Muistutus tulee vain treenipäivinä ja kertoo päivän treenin. Ilmoitukset ajastetaan etukäteen iPhonellesi ja ryhmitellään, joten ne tulevat perille, vaikka VOLTFORM olisi suljettu. Mitään ei lähetetä palvelimelta."
+            "value": "Muistutus tulee vain treenipäivinä ja kertoo päivän treenin. Ilmoitukset ajastetaan etukäteen iPhonellesi ja ryhmitellään, joten ne tulevat perille, vaikka V Fit olisi suljettu. Mitään ei lähetetä palvelimelta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Le rappel n'arrive que les jours d'entraînement, avec la séance du jour. Les alertes sont programmées à l'avance sur ton iPhone et regroupées, elles arrivent donc même quand VOLTFORM est fermée. Rien n'est envoyé depuis un serveur."
+            "value": "Le rappel n'arrive que les jours d'entraînement, avec la séance du jour. Les alertes sont programmées à l'avance sur ton iPhone et regroupées, elles arrivent donc même quand V Fit est fermée. Rien n'est envoyé depuis un serveur."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "रिमाइंडर सिर्फ़ ट्रेनिंग के दिनों में, उस दिन के वर्कआउट के साथ आता है। अलर्ट आपके iPhone पर पहले से शेड्यूल और समूहित होते हैं, इसलिए VOLTFORM बंद होने पर भी पहुँचते हैं। किसी सर्वर से कुछ नहीं भेजा जाता।"
+            "value": "रिमाइंडर सिर्फ़ ट्रेनिंग के दिनों में, उस दिन के वर्कआउट के साथ आता है। अलर्ट आपके iPhone पर पहले से शेड्यूल और समूहित होते हैं, इसलिए V Fit बंद होने पर भी पहुँचते हैं। किसी सर्वर से कुछ नहीं भेजा जाता।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pengingat hanya datang di hari latihan, beserta latihan hari itu. Notifikasi dijadwalkan lebih dulu di iPhone-mu dan dikelompokkan, jadi tetap masuk meski VOLTFORM ditutup. Tidak ada yang dikirim dari server."
+            "value": "Pengingat hanya datang di hari latihan, beserta latihan hari itu. Notifikasi dijadwalkan lebih dulu di iPhone-mu dan dikelompokkan, jadi tetap masuk meski V Fit ditutup. Tidak ada yang dikirim dari server."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Il promemoria arriva solo nei giorni di allenamento, con l'allenamento del giorno. Gli avvisi vengono programmati in anticipo sul tuo iPhone e raggruppati, quindi arrivano anche quando VOLTFORM è chiusa. Nulla viene inviato da un server."
+            "value": "Il promemoria arriva solo nei giorni di allenamento, con l'allenamento del giorno. Gli avvisi vengono programmati in anticipo sul tuo iPhone e raggruppati, quindi arrivano anche quando V Fit è chiusa. Nulla viene inviato da un server."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "通知はトレーニング日にのみ、その日のワークアウトとともに届きます。通知はiPhone上で事前に予約・グループ化されるため、VOLTFORMを閉じていても届きます。サーバーから送信されることはありません。"
+            "value": "通知はトレーニング日にのみ、その日のワークアウトとともに届きます。通知はiPhone上で事前に予約・グループ化されるため、V Fitを閉じていても届きます。サーバーから送信されることはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "알림은 운동하는 날에만 그날의 운동과 함께 옵니다. 알림은 iPhone에서 미리 예약되고 묶여 있어 VOLTFORM이 닫혀 있어도 도착합니다. 서버에서 보내는 것은 없습니다."
+            "value": "알림은 운동하는 날에만 그날의 운동과 함께 옵니다. 알림은 iPhone에서 미리 예약되고 묶여 있어 V Fit이 닫혀 있어도 도착합니다. 서버에서 보내는 것은 없습니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Peringatan hanya tiba pada hari latihan, bersama latihan hari itu. Makluman dijadualkan lebih awal pada iPhone anda dan dikumpulkan, jadi ia tetap tiba walaupun VOLTFORM ditutup. Tiada apa-apa dihantar dari pelayan."
+            "value": "Peringatan hanya tiba pada hari latihan, bersama latihan hari itu. Makluman dijadualkan lebih awal pada iPhone anda dan dikumpulkan, jadi ia tetap tiba walaupun V Fit ditutup. Tiada apa-apa dihantar dari pelayan."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Påminnelsen kommer bare på treningsdager, med dagens økt. Varsler planlegges på forhånd på iPhonen din og grupperes, så de kommer frem selv når VOLTFORM er lukket. Ingenting sendes fra en server."
+            "value": "Påminnelsen kommer bare på treningsdager, med dagens økt. Varsler planlegges på forhånd på iPhonen din og grupperes, så de kommer frem selv når V Fit er lukket. Ingenting sendes fra en server."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "De herinnering komt alleen op trainingsdagen, met de training van die dag. Meldingen worden vooraf op je iPhone ingepland en gegroepeerd, zodat ze ook aankomen als VOLTFORM gesloten is. Er wordt niets via een server verstuurd."
+            "value": "De herinnering komt alleen op trainingsdagen, met de training van die dag. Meldingen worden vooraf op je iPhone ingepland en gegroepeerd, zodat ze ook aankomen als V Fit gesloten is. Er wordt niets via een server verstuurd."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Przypomnienie przychodzi tylko w dni treningowe i podaje trening na dany dzień. Powiadomienia są planowane z wyprzedzeniem na Twoim iPhonie i grupowane, więc docierają nawet przy zamkniętej aplikacji VOLTFORM. Nic nie jest wysyłane z serwera."
+            "value": "Przypomnienie przychodzi tylko w dni treningowe i podaje trening na dany dzień. Powiadomienia są planowane z wyprzedzeniem na Twoim iPhonie i grupowane, więc docierają nawet przy zamkniętej aplikacji V Fit. Nic nie jest wysyłane z serwera."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "O lembrete chega apenas nos dias de treino, com o treino do dia. Os alertas são agendados com antecedência no seu iPhone e agrupados, por isso chegam mesmo com o VOLTFORM fechado. Nada é enviado por um servidor."
+            "value": "O lembrete chega apenas nos dias de treino, com o treino do dia. Os alertas são agendados com antecedência no seu iPhone e agrupados, por isso chegam mesmo com o V Fit fechado. Nada é enviado por um servidor."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Mementoul vine doar în zilele de antrenament, cu antrenamentul zilei. Alertele sunt programate din timp pe iPhone-ul tău și grupate, astfel încât ajung chiar și când VOLTFORM este închisă. Nimic nu este trimis de pe un server."
+            "value": "Mementoul vine doar în zilele de antrenament, cu antrenamentul zilei. Alertele sunt programate din timp pe iPhone-ul tău și grupate, astfel încât ajung chiar și când V Fit este închisă. Nimic nu este trimis de pe un server."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Напоминание приходит только в дни тренировок и сообщает тренировку дня. Уведомления заранее планируются на вашем iPhone и группируются, поэтому приходят, даже когда VOLTFORM закрыт. С сервера ничего не отправляется."
+            "value": "Напоминание приходит только в дни тренировок и сообщает тренировку дня. Уведомления заранее планируются на вашем iPhone и группируются, поэтому приходят, даже когда V Fit закрыт. С сервера ничего не отправляется."
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "සිහිකැඳවීම පැමිණෙන්නේ පුහුණු දිනවල පමණි, එදින පුහුණුව සමඟ. ඇඟවීම් ඔබේ iPhone හි කලින්ම සැලසුම් කර සමූහගත කර ඇති බැවින් VOLTFORM වසා තිබුණද ලැබේ. කිසිම සේවාදායකයකින් කිසිවක් එවනු නොලැබේ."
+            "value": "සිහිකැඳවීම පැමිණෙන්නේ පුහුණු දිනවල පමණි, එදින පුහුණුව සමඟ. ඇඟවීම් ඔබේ iPhone හි කලින්ම සැලසුම් කර සමූහගත කර ඇති බැවින් V Fit වසා තිබුණද ලැබේ. කිසිම සේවාදායකයකින් කිසිවක් එවනු නොලැබේ."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Påminnelsen kommer bara på träningsdagar, med dagens pass. Aviseringar schemaläggs i förväg på din iPhone och grupperas, så de kommer fram även när VOLTFORM är stängd. Inget skickas från någon server."
+            "value": "Påminnelsen kommer bara på träningsdagar, med dagens pass. Aviseringar schemaläggs i förväg på din iPhone och grupperas, så de kommer fram även när V Fit är stängd. Inget skickas från någon server."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "நினைவூட்டல் பயிற்சி நாட்களில் மட்டும், அன்றைய பயிற்சியுடன் வரும். எச்சரிக்கைகள் உங்கள் iPhone-இல் முன்கூட்டியே திட்டமிடப்பட்டு குழுவாக்கப்படுவதால், VOLTFORM மூடியிருந்தாலும் வந்து சேரும். எந்தச் சேவையகத்திலிருந்தும் எதுவும் அனுப்பப்படுவதில்லை."
+            "value": "நினைவூட்டல் பயிற்சி நாட்களில் மட்டும், அன்றைய பயிற்சியுடன் வரும். எச்சரிக்கைகள் உங்கள் iPhone-இல் முன்கூட்டியே திட்டமிடப்பட்டு குழுவாக்கப்படுவதால், V Fit மூடியிருந்தாலும் வந்து சேரும். எந்தச் சேவையகத்திலிருந்தும் எதுவும் அனுப்பப்படுவதில்லை."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "การเตือนจะมาเฉพาะวันที่ฝึก พร้อมการฝึกของวันนั้น การแจ้งเตือนถูกตั้งเวลาไว้ล่วงหน้าบน iPhone และจัดกลุ่มไว้ จึงมาถึงแม้ปิด VOLTFORM อยู่ ไม่มีการส่งสิ่งใดจากเซิร์ฟเวอร์"
+            "value": "การเตือนจะมาเฉพาะวันที่ฝึก พร้อมการฝึกของวันนั้น การแจ้งเตือนถูกตั้งเวลาไว้ล่วงหน้าบน iPhone และจัดกลุ่มไว้ จึงมาถึงแม้ปิด V Fit อยู่ ไม่มีการส่งสิ่งใดจากเซิร์ฟเวอร์"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Hatırlatıcı yalnızca antrenman günlerinde, o günün antrenmanıyla gelir. Bildirimler iPhone'unda önceden planlanır ve gruplanır; böylece VOLTFORM kapalıyken bile ulaşır. Hiçbir şey bir sunucudan gönderilmez."
+            "value": "Hatırlatıcı yalnızca antrenman günlerinde, o günün antrenmanıyla gelir. Bildirimler iPhone'unda önceden planlanır ve gruplanır; böylece V Fit kapalıyken bile ulaşır. Hiçbir şey bir sunucudan gönderilmez."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Нагадування надходить лише в дні тренувань і повідомляє тренування дня. Сповіщення заздалегідь плануються на вашому iPhone і групуються, тож надходять, навіть коли VOLTFORM закрито. З сервера нічого не надсилається."
+            "value": "Нагадування надходить лише в дні тренувань і повідомляє тренування дня. Сповіщення заздалегідь плануються на вашому iPhone і групуються, тож надходять, навіть коли V Fit закрито. З сервера нічого не надсилається."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Lời nhắc chỉ đến vào những ngày tập, kèm buổi tập của ngày hôm đó. Thông báo được lên lịch trước trên iPhone và gộp nhóm, nên vẫn đến khi VOLTFORM đang đóng. Không có gì được gửi từ máy chủ."
+            "value": "Lời nhắc chỉ đến vào những ngày tập, kèm buổi tập của ngày hôm đó. Thông báo được lên lịch trước trên iPhone và gộp nhóm, nên vẫn đến khi V Fit đang đóng. Không có gì được gửi từ máy chủ."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "提醒只在训练日发送，并附上当天的训练。通知会提前在你的 iPhone 上安排并归组，因此即使 VOLTFORM 已关闭也能收到。不会从服务器发送任何内容。"
+            "value": "提醒只在训练日发送，并附上当天的训练。通知会提前在你的 iPhone 上安排并归组，因此即使 V Fit 已关闭也能收到。不会从服务器发送任何内容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "提醒只會在訓練日送出，並附上當天的訓練。通知會事先在你的 iPhone 上排程並分組，所以即使 VOLTFORM 已關閉也能收到。不會從伺服器傳送任何內容。"
+            "value": "提醒只會在訓練日送出，並附上當天的訓練。通知會事先在你的 iPhone 上排程並分組，所以即使 V Fit 已關閉也能收到。不會從伺服器傳送任何內容。"
           }
         }
       }
     },
-    "There isn't enough recorded training to estimate this group yet. Log a workout that trains it — including one done outside VOLTFORM.": {
+    "There isn't enough recorded training to estimate this group yet. Log a workout that trains it — including one done outside V Fit.": {
       "extractionState": "manual"
     },
     "Thighs": {
@@ -25093,176 +25087,176 @@
     "Trains each muscle 2× per week with enough recovery between sessions.": {
       "extractionState": "manual"
     },
-    "Translations other than English were prepared without a professional review and may contain mistakes. You can also choose VOLTFORM's language in iOS Settings.": {
+    "Translations other than English were prepared without a professional review and may contain mistakes. You can also choose V Fit's language in iOS Settings.": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "أُعدّت الترجمات إلى اللغات غير الإنجليزية دون مراجعة احترافية وقد تحتوي على أخطاء. يمكنك أيضًا اختيار لغة VOLTFORM من إعدادات iOS."
+            "value": "أُعدّت الترجمات إلى اللغات غير الإنجليزية دون مراجعة احترافية وقد تحتوي على أخطاء. يمكنك أيضًا اختيار لغة V Fit من إعدادات iOS."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ইংরেজি ছাড়া অন্য ভাষার অনুবাদগুলো পেশাদার পর্যালোচনা ছাড়া তৈরি এবং এতে ভুল থাকতে পারে। আপনি iOS সেটিংসেও VOLTFORM-এর ভাষা বেছে নিতে পারেন।"
+            "value": "ইংরেজি ছাড়া অন্য ভাষার অনুবাদগুলো পেশাদার পর্যালোচনা ছাড়া তৈরি এবং এতে ভুল থাকতে পারে। আপনি iOS সেটিংসেও V Fit-এর ভাষা বেছে নিতে পারেন।"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Oversættelser til andre sprog end engelsk er lavet uden professionel gennemgang og kan indeholde fejl. Du kan også vælge sprog for VOLTFORM i iOS-indstillingerne."
+            "value": "Oversættelser til andre sprog end engelsk er lavet uden professionel gennemgang og kan indeholde fejl. Du kan også vælge sprog for V Fit i iOS-indstillingerne."
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Übersetzungen außer Englisch wurden ohne professionelle Prüfung erstellt und können Fehler enthalten. Du kannst die Sprache von VOLTFORM auch in den iOS-Einstellungen wählen."
+            "value": "Übersetzungen außer Englisch wurden ohne professionelle Prüfung erstellt und können Fehler enthalten. Du kannst die Sprache von V Fit auch in den iOS-Einstellungen wählen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Las traducciones distintas del inglés se prepararon sin revisión profesional y pueden contener errores. También puedes elegir el idioma de VOLTFORM en los Ajustes de iOS."
+            "value": "Las traducciones distintas del inglés se prepararon sin revisión profesional y pueden contener errores. También puedes elegir el idioma de V Fit en los Ajustes de iOS."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Muut kuin englanninkieliset käännökset on tehty ilman ammattimaista tarkistusta ja ne voivat sisältää virheitä. Voit valita VOLTFORMin kielen myös iOS-asetuksista."
+            "value": "Muut kuin englanninkieliset käännökset on tehty ilman ammattimaista tarkistusta ja ne voivat sisältää virheitä. Voit valita V Fitin kielen myös iOS-asetuksista."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Les traductions autres que l'anglais ont été préparées sans relecture professionnelle et peuvent contenir des erreurs. Tu peux aussi choisir la langue de VOLTFORM dans les Réglages iOS."
+            "value": "Les traductions autres que l'anglais ont été préparées sans relecture professionnelle et peuvent contenir des erreurs. Tu peux aussi choisir la langue de V Fit dans les Réglages iOS."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "अंग्रेज़ी के अलावा अन्य भाषाओं के अनुवाद पेशेवर समीक्षा के बिना तैयार किए गए हैं और उनमें गलतियाँ हो सकती हैं। आप iOS सेटिंग्स में भी VOLTFORM की भाषा चुन सकते हैं।"
+            "value": "अंग्रेज़ी के अलावा अन्य भाषाओं के अनुवाद पेशेवर समीक्षा के बिना तैयार किए गए हैं और उनमें गलतियाँ हो सकती हैं। आप iOS सेटिंग्स में भी V Fit की भाषा चुन सकते हैं।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Terjemahan selain bahasa Inggris disiapkan tanpa tinjauan profesional dan mungkin mengandung kesalahan. Kamu juga dapat memilih bahasa VOLTFORM di Pengaturan iOS."
+            "value": "Terjemahan selain bahasa Inggris disiapkan tanpa tinjauan profesional dan mungkin mengandung kesalahan. Kamu juga dapat memilih bahasa V Fit di Pengaturan iOS."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Le traduzioni diverse dall'inglese sono state preparate senza una revisione professionale e potrebbero contenere errori. Puoi scegliere la lingua di VOLTFORM anche nelle Impostazioni di iOS."
+            "value": "Le traduzioni diverse dall'inglese sono state preparate senza una revisione professionale e potrebbero contenere errori. Puoi scegliere la lingua di V Fit anche nelle Impostazioni di iOS."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "英語以外の翻訳は専門家によるレビューを受けておらず、誤りを含む可能性があります。VOLTFORMの言語はiOSの設定からも選べます。"
+            "value": "英語以外の翻訳は専門家によるレビューを受けておらず、誤りを含む可能性があります。V Fitの言語はiOSの設定からも選べます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "영어 외의 번역은 전문 검토 없이 준비되어 오류가 있을 수 있습니다. VOLTFORM의 언어는 iOS 설정에서도 선택할 수 있습니다."
+            "value": "영어 외의 번역은 전문 검토 없이 준비되어 오류가 있을 수 있습니다. V Fit의 언어는 iOS 설정에서도 선택할 수 있습니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Terjemahan selain bahasa Inggeris disediakan tanpa semakan profesional dan mungkin mengandungi kesilapan. Anda juga boleh memilih bahasa VOLTFORM dalam Tetapan iOS."
+            "value": "Terjemahan selain bahasa Inggeris disediakan tanpa semakan profesional dan mungkin mengandungi kesilapan. Anda juga boleh memilih bahasa V Fit dalam Tetapan iOS."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Oversettelser til andre språk enn engelsk er laget uten profesjonell gjennomgang og kan inneholde feil. Du kan også velge språk for VOLTFORM i iOS-innstillingene."
+            "value": "Oversettelser til andre språk enn engelsk er laget uten profesjonell gjennomgang og kan inneholde feil. Du kan også velge språk for V Fit i iOS-innstillingene."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Vertalingen anders dan Engels zijn gemaakt zonder professionele controle en kunnen fouten bevatten. Je kunt de taal van VOLTFORM ook kiezen in de iOS-instellingen."
+            "value": "Vertalingen anders dan Engels zijn gemaakt zonder professionele controle en kunnen fouten bevatten. Je kunt de taal van V Fit ook kiezen in de iOS-instellingen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Tłumaczenia na języki inne niż angielski przygotowano bez profesjonalnej weryfikacji i mogą zawierać błędy. Język VOLTFORM możesz też wybrać w Ustawieniach iOS."
+            "value": "Tłumaczenia na języki inne niż angielski przygotowano bez profesjonalnej weryfikacji i mogą zawierać błędy. Język V Fit możesz też wybrać w Ustawieniach iOS."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "As traduções diferentes do inglês foram preparadas sem revisão profissional e podem conter erros. Você também pode escolher o idioma do VOLTFORM nos Ajustes do iOS."
+            "value": "As traduções diferentes do inglês foram preparadas sem revisão profissional e podem conter erros. Você também pode escolher o idioma do V Fit nos Ajustes do iOS."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Traducerile în alte limbi decât engleza au fost pregătite fără o verificare profesională și pot conține greșeli. Poți alege limba VOLTFORM și din Configurări iOS."
+            "value": "Traducerile în alte limbi decât engleza au fost pregătite fără o verificare profesională și pot conține greșeli. Poți alege limba V Fit și din Configurări iOS."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Переводы на языки, кроме английского, подготовлены без профессиональной проверки и могут содержать ошибки. Язык VOLTFORM также можно выбрать в настройках iOS."
+            "value": "Переводы на языки, кроме английского, подготовлены без профессиональной проверки и могут содержать ошибки. Язык V Fit также можно выбрать в настройках iOS."
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ඉංග්‍රීසි හැර අනෙකුත් භාෂා පරිවර්තන වෘත්තීය සමාලෝචනයකින් තොරව සකස් කර ඇති අතර වැරදි තිබිය හැක. ඔබට iOS සැකසීම්වලින්ද VOLTFORM හි භාෂාව තෝරාගත හැක."
+            "value": "ඉංග්‍රීසි හැර අනෙකුත් භාෂා පරිවර්තන වෘත්තීය සමාලෝචනයකින් තොරව සකස් කර ඇති අතර වැරදි තිබිය හැක. ඔබට iOS සැකසීම්වලින්ද V Fit හි භාෂාව තෝරාගත හැක."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Översättningar till andra språk än engelska har tagits fram utan professionell granskning och kan innehålla fel. Du kan också välja språk för VOLTFORM i iOS-inställningarna."
+            "value": "Översättningar till andra språk än engelska har tagits fram utan professionell granskning och kan innehålla fel. Du kan också välja språk för V Fit i iOS-inställningarna."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ஆங்கிலம் அல்லாத மொழிபெயர்ப்புகள் தொழில்முறை மதிப்பாய்வு இல்லாமல் தயாரிக்கப்பட்டவை, அவற்றில் பிழைகள் இருக்கலாம். iOS அமைப்புகளிலும் VOLTFORM-இன் மொழியைத் தேர்வு செய்யலாம்."
+            "value": "ஆங்கிலம் அல்லாத மொழிபெயர்ப்புகள் தொழில்முறை மதிப்பாய்வு இல்லாமல் தயாரிக்கப்பட்டவை, அவற்றில் பிழைகள் இருக்கலாம். iOS அமைப்புகளிலும் V Fit-இன் மொழியைத் தேர்வு செய்யலாம்."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "คำแปลภาษาอื่นนอกจากภาษาอังกฤษจัดทำขึ้นโดยไม่ผ่านการตรวจทานจากมืออาชีพและอาจมีข้อผิดพลาด คุณสามารถเลือกภาษาของ VOLTFORM ในการตั้งค่า iOS ได้เช่นกัน"
+            "value": "คำแปลภาษาอื่นนอกจากภาษาอังกฤษจัดทำขึ้นโดยไม่ผ่านการตรวจทานจากมืออาชีพและอาจมีข้อผิดพลาด คุณสามารถเลือกภาษาของ V Fit ในการตั้งค่า iOS ได้เช่นกัน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "İngilizce dışındaki çeviriler profesyonel bir inceleme olmadan hazırlandı ve hata içerebilir. VOLTFORM'un dilini iOS Ayarları'ndan da seçebilirsin."
+            "value": "İngilizce dışındaki çeviriler profesyonel bir inceleme olmadan hazırlandı ve hata içerebilir. V Fit'in dilini iOS Ayarları'ndan da seçebilirsin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Переклади іншими мовами, крім англійської, підготовлено без професійної перевірки, і вони можуть містити помилки. Мову VOLTFORM також можна вибрати в Параметрах iOS."
+            "value": "Переклади іншими мовами, крім англійської, підготовлено без професійної перевірки, і вони можуть містити помилки. Мову V Fit також можна вибрати в Параметрах iOS."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Các bản dịch ngoài tiếng Anh được chuẩn bị mà không qua kiểm duyệt chuyên nghiệp và có thể có lỗi. Bạn cũng có thể chọn ngôn ngữ của VOLTFORM trong Cài đặt iOS."
+            "value": "Các bản dịch ngoài tiếng Anh được chuẩn bị mà không qua kiểm duyệt chuyên nghiệp và có thể có lỗi. Bạn cũng có thể chọn ngôn ngữ của V Fit trong Cài đặt iOS."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "英语以外的翻译未经专业审校，可能存在错误。你也可以在 iOS 设置中选择 VOLTFORM 的语言。"
+            "value": "英语以外的翻译未经专业审校，可能存在错误。你也可以在 iOS 设置中选择 V Fit 的语言。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "英文以外的翻譯未經專業審閱，可能有錯誤。你也可以在 iOS 設定中選擇 VOLTFORM 的語言。"
+            "value": "英文以外的翻譯未經專業審閱，可能有錯誤。你也可以在 iOS 設定中選擇 V Fit 的語言。"
           }
         }
       }
@@ -26167,179 +26161,176 @@
     "Used to estimate your body composition and recovery": {
       "extractionState": "manual"
     },
-    "VOLT": {
-      "extractionState": "manual"
-    },
-    "VOLTFORM plan": {
+    "V Fit plan": {
       "comment": "Machine-prepared translation — needs review by a native speaker.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "خطة VOLTFORM"
+            "value": "خطة V Fit"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM পরিকল্পনা"
+            "value": "V Fit পরিকল্পনা"
           }
         },
         "da": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM-plan"
+            "value": "V Fit-plan"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM-Plan"
+            "value": "V-Fit-Plan"
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Plan de VOLTFORM"
+            "value": "Plan de V Fit"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM-ohjelma"
+            "value": "V Fit -ohjelma"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Plan VOLTFORM"
+            "value": "Plan V Fit"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM योजना"
+            "value": "V Fit योजना"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Rencana VOLTFORM"
+            "value": "Rencana V Fit"
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Piano VOLTFORM"
+            "value": "Piano V Fit"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORMのプラン"
+            "value": "V Fitのプラン"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM 계획"
+            "value": "V Fit 계획"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pelan VOLTFORM"
+            "value": "Pelan V Fit"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM-plan"
+            "value": "V Fit-plan"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM-schema"
+            "value": "V Fit-schema"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Plan VOLTFORM"
+            "value": "Plan V Fit"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Plano do VOLTFORM"
+            "value": "Plano do V Fit"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Planul VOLTFORM"
+            "value": "Planul V Fit"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "План VOLTFORM"
+            "value": "План V Fit"
           }
         },
         "si": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM සැලැස්ම"
+            "value": "V Fit සැලැස්ම"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORMs schema"
+            "value": "V Fits schema"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM திட்டம்"
+            "value": "V Fit திட்டம்"
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "แผนของ VOLTFORM"
+            "value": "แผนของ V Fit"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM planı"
+            "value": "V Fit planı"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "План VOLTFORM"
+            "value": "План V Fit"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kế hoạch VOLTFORM"
+            "value": "Kế hoạch V Fit"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM 计划"
+            "value": "V Fit 计划"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "VOLTFORM 計畫"
+            "value": "V Fit 計畫"
           }
         }
       }

@@ -204,7 +204,7 @@ private struct PlanChoiceStep: View {
 
             VStack(spacing: 12) {
                 OptionCard(
-                    title: "Follow the VOLTFORM plan",
+                    title: "Follow the V Fit plan",
                     subtitle: "A weekly plan built from your goal, level and recovery",
                     icon: "sparkles",
                     isSelected: manager.planMode == .voltform
@@ -213,7 +213,7 @@ private struct PlanChoiceStep: View {
                 }
                 OptionCard(
                     title: "I have my own plan",
-                    subtitle: "Enter your routine. VOLTFORM tracks your recovery for it",
+                    subtitle: "Enter your routine. V Fit tracks your recovery for it",
                     icon: "list.bullet.clipboard",
                     isSelected: manager.planMode == .custom
                 ) {
@@ -1119,7 +1119,7 @@ private struct AllSetStep: View {
 
             Spacer()
 
-            PrimaryButton(title: "Enter VOLTFORM", icon: "bolt.fill", style: .lime) {
+            PrimaryButton(title: "Enter V Fit", icon: "bolt.fill", style: .lime) {
                 if let profile = profiles.first {
                     profile.onboardingComplete = true
                     try? context.save()

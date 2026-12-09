@@ -127,7 +127,7 @@ struct LanguageSettingsView: View {
                 }
 
                 if manager.needsRelaunch {
-                    Text("Close and reopen VOLTFORM to finish switching language. Your workouts and progress are not affected.")
+                    Text("Close and reopen V Fit to finish switching language. Your workouts and progress are not affected.")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(Color.voltOnLime)
                         .padding(14)
@@ -152,7 +152,7 @@ struct LanguageSettingsView: View {
                 .background(Color.voltCard)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
 
-                Text("Translations other than English were prepared without a professional review and may contain mistakes. You can also choose VOLTFORM's language in iOS Settings.")
+                Text("Translations other than English were prepared without a professional review and may contain mistakes. You can also choose V Fit's language in iOS Settings.")
                     .font(.system(size: 11))
                     .foregroundStyle(Color.voltTextMuted)
                 Button(String(localized: "Open iOS Settings")) {

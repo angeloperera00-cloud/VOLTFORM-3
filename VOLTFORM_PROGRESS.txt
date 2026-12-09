@@ -212,6 +212,10 @@ HISTORY
 - 9 Dec 2026: Twin opens faster: the user's model is preloaded at launch
   (and when switching male/female), loads are shared, and tap targets are
   built once per model after the first frame.
+- 9 Dec 2026: app name shown as "V Fit" everywhere users see it (splash and
+  About wordmarks, all text, camera and Apple Health permission prompts, all
+  28 translations). Internal identifiers (bundle id, voltform:// links,
+  settings keys, type names) are unchanged so saved data and links keep working.
 
 
 VERIFY IT YOURSELF

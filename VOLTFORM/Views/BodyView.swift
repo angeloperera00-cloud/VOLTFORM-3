@@ -424,7 +424,7 @@ struct BodyView: View {
                 Text("Not enough training data yet")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
-                Text("Record at least 3 workouts in 4 weeks — including ones done outside VOLTFORM — to see how your training is distributed.")
+                Text("Record at least 3 workouts in 4 weeks — including ones done outside V Fit — to see how your training is distributed.")
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.5))
                     .multilineTextAlignment(.center)

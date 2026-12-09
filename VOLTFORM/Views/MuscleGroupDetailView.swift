@@ -161,7 +161,7 @@ struct MuscleGroupDetailView: View {
     private func summaryText(_ state: AggregateRecoveryState, report: TwinRecoveryReport) -> String {
         switch state.status {
         case .insufficientData:
-            return String(localized: "There isn't enough recorded training to estimate this group yet. Log a workout that trains it — including one done outside VOLTFORM.")
+            return String(localized: "There isn't enough recorded training to estimate this group yet. Log a workout that trains it — including one done outside V Fit.")
         case .inactive:
             if let days = state.daysSinceTrained {
                 return String(localized: "No recorded training for \(Int(days)) days. This reflects recorded activity only — not injury or muscle loss.")

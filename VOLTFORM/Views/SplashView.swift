@@ -23,9 +23,9 @@ struct SplashView: View {
                 .animation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true), value: glow)
 
                 HStack(spacing: 0) {
-                    Text("VOLT")
+                    Text(verbatim: "V ")
                         .foregroundStyle(.white)
-                    Text("AI")
+                    Text(verbatim: "FIT")
                         .foregroundStyle(Color.voltLime)
                 }
                 .font(.system(size: 40, weight: .heavy))
