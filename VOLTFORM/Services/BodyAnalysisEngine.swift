@@ -1,6 +1,9 @@
 import Foundation
 
-// Analysis engine driven by the body scan + profile data.
+// Estimates driven by the profile's own height, weight, sex and training
+// level (BMI-based body-fat and lean-mass estimates, labelled "Est." in the
+// UI). It does not invent per-muscle scores, symmetry, posture or a
+// "metabolic age".
 // The interface is designed so a real Vision/CoreML pipeline can replace the
 // internals later: feed it frames, return the same BodyScanResult shape.
 enum BodyAnalysisEngine {
@@ -50,62 +53,22 @@ enum BodyAnalysisEngine {
         var muscleMass = profile.weightKg * (1 - bodyFat / 100) * (profile.gender == .male ? 0.62 : 0.55)
         if profile.fitnessLevel == .advanced { muscleMass *= 1.05 }
 
-        // --- Metabolic age ---
-        var metabolicAge = profile.age
-        switch profile.fitnessLevel {
-        case .beginner: metabolicAge += 2
-        case .intermediate: metabolicAge -= 2
-        case .advanced: metabolicAge -= 4
-        }
-        if lowFat { metabolicAge -= 1 } else if highFat { metabolicAge += 3 }
-        metabolicAge = max(18, metabolicAge)
-
-        // --- Per-muscle development distribution (0-100) ---
-        // Baseline shifts with body type; per muscle noise creates the
-        // individual imbalances the program engine trains against.
-        let baseline: Int
-        switch bodyType {
-        case .muscular: baseline = 78
-        case .athletic: baseline = 68
-        case .mesomorph: baseline = 62
-        case .lean: baseline = 56
-        case .endomorph: baseline = 52
-        case .overweight: baseline = 46
-        case .skinnyFat: baseline = 42
-        case .ectomorph: baseline = 40
-        }
-
-        var distribution: [MuscleGroup: Int] = [:]
-        for muscle in MuscleGroup.allCases {
-            var score = baseline + Int.random(in: -9...9)
-            // Common real-world biases: mirror muscles ahead of posterior chain.
-            if muscle == .chest || muscle == .arms { score += Int.random(in: 0...5) }
-            if muscle == .legs || muscle == .back { score -= Int.random(in: 0...6) }
-            if bodyType == .skinnyFat && muscle == .core { score -= 5 }
-            distribution[muscle] = max(20, min(96, score))
-        }
-
-        let sorted = distribution.sorted { $0.value < $1.value }
-        let weakest = sorted.prefix(2).map(\.key)
-        let strongest = sorted.suffix(2).map(\.key).reversed()
-
-        // Big spread between best and worst muscle = imbalance → worse symmetry.
-        let spread = (sorted.last?.value ?? 60) - (sorted.first?.value ?? 60)
-        let symmetryScore = max(70, min(96, 96 - spread))
-        let postureScore = Int.random(in: 80...94)
-
+        // No invented measurements: metabolic age, per-muscle development,
+        // symmetry and posture cannot be derived from height and weight, so
+        // they are left unavailable (0 / empty). Posture is filled in only
+        // from a real Vision body-pose measurement of the user's photo.
         return BodyScanResult(
             date: .now,
             bodyType: bodyType,
             bodyFatPercent: (bodyFat * 10).rounded() / 10,
             muscleMassKg: (muscleMass * 10).rounded() / 10,
-            metabolicAge: metabolicAge,
-            postureScore: postureScore,
-            symmetryScore: symmetryScore,
-            strongest: Array(strongest),
-            weakest: Array(weakest),
-            suggestedFocus: Array(weakest),
-            muscleDistribution: distribution
+            metabolicAge: 0,
+            postureScore: 0,
+            symmetryScore: 0,
+            strongest: [],
+            weakest: [],
+            suggestedFocus: [],
+            muscleDistribution: [:]
         )
     }
 }

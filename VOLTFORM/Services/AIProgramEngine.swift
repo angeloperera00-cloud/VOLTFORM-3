@@ -242,23 +242,12 @@ enum AIProgramEngine {
         }
     }
 
-    /// Extra sets for lagging muscles, one less for dominant ones — driven by
-    /// the scan's per-muscle distribution.
-    static func setAdjustment(for muscle: MuscleGroup, scan: BodyScanResult?) -> Int {
-        guard let distribution = scan?.muscleDistribution, !distribution.isEmpty else { return 0 }
-        guard let score = distribution[muscle] else { return 0 }
-        let average = distribution.values.reduce(0, +) / distribution.count
-        if score <= average - 8 { return 1 }
-        if score >= average + 12 { return -1 }
-        return 0
-    }
-
     // MARK: Exercise pools
 
     private static func exercises(for focus: String, goal: FitnessGoal, scan: BodyScanResult?, level: FitnessLevel) -> [PlannedExercise] {
         let r = repRanges(for: goal)
         func e(_ name: String, _ muscle: MuscleGroup, _ baseSets: Int, _ reps: String) -> PlannedExercise {
-            let sets = max(2, baseSets + setAdjustment(for: muscle, scan: scan) + (level == .advanced ? 1 : 0))
+            let sets = max(2, baseSets + (level == .advanced ? 1 : 0))
             return PlannedExercise(name: name, muscle: muscle, sets: min(sets, 5), repRange: reps)
         }
 
@@ -537,9 +526,10 @@ enum AIProgramEngine {
         }
 
         var notes: [String] = [split.rationale, cardio.note, core.note]
-        if let scan {
-            let weak = scan.weakest.map(\.rawValue).joined(separator: " and ")
-            notes.append("Your scan shows \(weak) lagging the plan adds extra sets there until the gap closes.")
+        let lagging = undertrainedGroups(sessions: sessions)
+        if !lagging.isEmpty {
+            let names = ListFormatter.localizedString(byJoining: lagging.sorted { $0.rawValue < $1.rawValue }.map(\.localizedName))
+            notes.append("\(names): little recorded training in the last 4 weeks, so the plan adds a set there.")
         }
         notes.append(contentsOf: adaptationNotes(recoveries: recoveries, sessions: sessions))
 
@@ -548,16 +538,25 @@ enum AIProgramEngine {
 
     // MARK: Adaptation — learns from history, recovery and new scans
 
-    /// Deloads chronically under-recovered muscles; the scan-driven set
-    /// adjustments already re-target weak points every time a new scan lands.
+    /// Deloads chronically under-recovered muscles and adds a set for muscle
+    /// groups with little recorded training in the last 4 weeks. Both come
+    /// from the user's own workout history — never from scan estimates.
     static func adapt(_ lifts: [PlannedWorkout], recoveries: [MuscleRecovery], sessions: [WorkoutSession]) -> [PlannedWorkout] {
         let overtrained = Set(recoveries.filter(\.warning).map(\.muscle))
-        guard !overtrained.isEmpty else { return lifts }
+        let lagging = undertrainedGroups(sessions: sessions)
+        guard !overtrained.isEmpty || !lagging.isEmpty else { return lifts }
 
         return lifts.map { lift in
             let adjusted = lift.exercises.map { exercise -> PlannedExercise in
-                guard overtrained.contains(exercise.muscle) else { return exercise }
-                return PlannedExercise(name: exercise.name, muscle: exercise.muscle, sets: max(2, exercise.sets - 1), repRange: exercise.repRange)
+                var sets = exercise.sets
+                if overtrained.contains(exercise.muscle) {
+                    sets = max(2, sets - 1)
+                } else if let definition = ExerciseDatabase.definition(named: exercise.name),
+                          definition.primaryRegions.contains(where: { lagging.contains($0.recoveryGroup) }) {
+                    sets = min(5, sets + 1)
+                }
+                guard sets != exercise.sets else { return exercise }
+                return PlannedExercise(name: exercise.name, muscle: exercise.muscle, sets: sets, repRange: exercise.repRange)
             }
             return PlannedWorkout(
                 name: lift.name, muscles: lift.muscles, durationMinutes: lift.durationMinutes,
@@ -565,6 +564,14 @@ enum AIProgramEngine {
                 cardioFinisherMinutes: lift.cardioFinisherMinutes, cardioType: lift.cardioType
             )
         }
+    }
+
+    /// Recovery groups with ≤ 1 recorded session in the last 28 days, once
+    /// there are at least 3 workouts to judge from.
+    static func undertrainedGroups(sessions: [WorkoutSession]) -> Set<RecoveryGroup> {
+        let records = sessions.compactMap(TwinRecovery.record(from:))
+        let report = MuscleBalanceEngine.analyze(records: records, now: .now)
+        return report.hasEnoughData ? Set(report.leastTrained) : []
     }
 
     static func adaptationNotes(recoveries: [MuscleRecovery], sessions: [WorkoutSession]) -> [String] {
@@ -625,10 +632,33 @@ enum AIProgramEngine {
             scheduled = workout
         }
 
+        let chosen: PlannedWorkout
         if let scheduled, score(scheduled) >= 55 {
-            return scheduled
+            chosen = scheduled
+        } else {
+            chosen = lifts.max(by: { score($0) < score($1) }) ?? lifts[0]
         }
-        return lifts.max(by: { score($0) < score($1) }) ?? lifts[0]
+        return easedForReturn(chosen, sessions: sessions)
+    }
+
+    /// After 14+ days without a recorded workout, cap sets per exercise
+    /// instead of jumping straight back to full volume. Recovery from old
+    /// workouts isn't the same as being conditioned for hard training.
+    static func easedForReturn(_ workout: PlannedWorkout, sessions: [WorkoutSession]) -> PlannedWorkout {
+        let lastWorkout = sessions.filter(\.isCompleted).map { $0.endDate ?? $0.startDate }.max()
+        let readiness = TrainingReadinessEngine.assess(lastWorkout: lastWorkout, now: .now, thresholds: ActivityThresholds())
+        guard readiness.recommendsGradualReturn, let cap = readiness.suggestedMaxSetsPerExercise else { return workout }
+
+        let exercises = workout.exercises.map {
+            PlannedExercise(name: $0.name, muscle: $0.muscle, sets: min($0.sets, cap), repRange: $0.repRange)
+        }
+        let totalSets = exercises.reduce(0) { $0 + $1.sets }
+        return PlannedWorkout(
+            name: workout.name, muscles: workout.muscles,
+            durationMinutes: min(workout.durationMinutes, 12 + totalSets * 3),
+            exercises: exercises, tag: "Easing back in", restSeconds: workout.restSeconds,
+            cardioFinisherMinutes: 0, cardioType: nil
+        )
     }
 
     /// Today's full plan entry (lift / cardio / rest) for the Home screen.

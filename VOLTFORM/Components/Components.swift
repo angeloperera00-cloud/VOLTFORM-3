@@ -14,7 +14,7 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 17, weight: .semibold))
                 if let icon {
                     Image(systemName: icon)
@@ -54,11 +54,11 @@ struct OptionCard: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(isSelected ? Color.voltOnLime : Color.voltTextDark)
                     if let subtitle {
-                        Text(subtitle)
+                        Text(LocalizedStringKey(subtitle))
                             .font(.system(size: 13))
                             .foregroundStyle(Color.voltTextMuted)
                     }
@@ -103,7 +103,7 @@ struct MetricCard: View {
                     .frame(width: 28, height: 28)
                     .background(Color.voltLime.opacity(0.9))
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(dark ? Color.white.opacity(0.6) : Color.voltTextMuted)
                     .lineLimit(1)
@@ -377,7 +377,7 @@ struct BottomTabBar: View {
             VStack(spacing: 4) {
                 Image(systemName: selected == tab ? tab.selectedIcon : tab.icon)
                     .font(.system(size: 20, weight: .medium))
-                Text(tab.rawValue)
+                Text(LocalizedStringKey(tab.rawValue))
                     .font(.system(size: 10, weight: .medium))
                 Capsule()
                     .fill(selected == tab ? Color.voltLime : Color.clear)
@@ -518,24 +518,85 @@ struct MuscleRecoveryFigure: View {
     }
 }
 
-/// Small legend explaining the color coding used by MuscleRecoveryFigure.
+/// Legend for the six recovery states, with text so colour is never the
+/// only signal.
 struct MuscleRecoveryLegend: View {
+    private let columns = [GridItem(.flexible(), alignment: .leading),
+                           GridItem(.flexible(), alignment: .leading),
+                           GridItem(.flexible(), alignment: .leading)]
+
     var body: some View {
-        HStack(spacing: 14) {
-            legendItem(color: .voltLimeDeep, label: "Ready")
-            legendItem(color: .voltWarning, label: "Recovering")
-            legendItem(color: .voltDanger, label: "Needs rest")
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 8) {
+            ForEach(MuscleStatus.allCases, id: \.self) { status in
+                HStack(spacing: 6) {
+                    Circle().fill(status.color).frame(width: 8, height: 8)
+                    Text(status.shortLabel)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.6))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Wrapping row of capsule chips.
+struct FlowChips: View {
+    let items: [String]
+    let color: Color
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 8, alignment: .leading)], alignment: .leading, spacing: 8) {
+            ForEach(items, id: \.self) { item in
+                Text(item)
+                    .font(.system(size: 13, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(color.opacity(0.16))
+                    .foregroundStyle(color)
+                    .clipShape(Capsule())
+            }
         }
     }
+}
 
-    private func legendItem(color: Color, label: String) -> some View {
-        HStack(spacing: 6) {
-            Circle().fill(color).frame(width: 8, height: 8)
-            Text(label)
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(.white.opacity(0.6))
-                .lineLimit(1)
-                .fixedSize()
+/// Live per-group status for the Twin overview, from the shared report.
+struct TwinGroupStatusCard: View {
+    let report: TwinRecoveryReport
+
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+
+    var body: some View {
+        DarkWorkoutCard {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Muscle Status")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
+                    ForEach(RecoveryGroup.allCases) { group in
+                        let state = report.group(group)
+                        HStack(spacing: 8) {
+                            Circle().fill(state.status.color).frame(width: 10, height: 10)
+                            Text(group.localizedName)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(.white.opacity(0.85))
+                            Spacer(minLength: 4)
+                            Text(state.percentage.map { "\(Int($0.rounded()))%" } ?? state.status.shortLabel)
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(state.status.color)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                Divider().overlay(Color.white.opacity(0.08))
+                MuscleRecoveryLegend()
+            }
         }
     }
 }

@@ -60,7 +60,7 @@ struct HomeView: View {
     private var header: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(greeting) 👋")
+                Text(profile.map { $0.hasPreferredName ? "\(greeting), \($0.firstName) 👋" : "\(greeting) 👋" } ?? "\(greeting) 👋")
                     .font(.system(size: 24, weight: .bold))
                     .foregroundStyle(Color.voltTextDark)
                 Text("Let's check your body today")
@@ -91,7 +91,7 @@ struct HomeView: View {
     private func liftCard(workout: PlannedWorkout, label: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Color.voltTextMuted)
                 Spacer()
@@ -105,7 +105,7 @@ struct HomeView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(workout.name)
+                Text(LocalizedStringKey(workout.name))
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(Color.voltTextDark)
                 Text("\(workout.durationMinutes) min · \(workout.exercises.count) Exercises")
@@ -148,7 +148,7 @@ struct HomeView: View {
     private func cardioCard(type: CardioType, minutes: Int, label: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Color.voltTextMuted)
                 Spacer()
@@ -162,7 +162,7 @@ struct HomeView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(type.rawValue)
+                Text(LocalizedStringKey(type.rawValue))
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(Color.voltTextDark)
                 Text("\(minutes) min · Zone 2 effort")
@@ -196,7 +196,7 @@ struct HomeView: View {
     private func restCard(label: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Color.voltTextMuted)
                 Spacer()
@@ -239,8 +239,8 @@ struct HomeView: View {
     }
 
     private func overviewGrid(profile: UserProfile) -> some View {
-        let recoveries = RecoveryEngine.allRecoveries(profile: profile, sessions: sessions, scan: scans.first)
-        let overall = RecoveryEngine.overallRecovery(recoveries)
+        let report = TwinRecovery.report(profile: profile, sessions: sessions)
+        let overall = report.overallPercentage
         let sleepAvg = RecoveryEngine.sleepThreeDayAverage(checkIns: checkIns, fallback: profile.sleepAverage.hours)
 
         let sleepImpact = recoveryImpact(profile.sleepAverage.recoveryMultiplier)
@@ -263,9 +263,10 @@ struct HomeView: View {
                     MetricCard(
                         icon: "bolt.heart",
                         title: "Recovery",
-                        value: "\(Int(overall.rounded()))%",
-                        caption: recoveryLimiterCaption(profile: profile),
-                        captionColor: overall >= 70 ? .voltLimeDeep : (overall >= 45 ? .voltWarning : .voltDanger)
+                        value: overall.map { "\(Int($0.rounded()))%" } ?? "—",
+                        caption: recoveryCaption(profile: profile, report: report),
+                        captionColor: overall.map { MuscleStatus.forPercentage($0).color }
+                            ?? (report.hasAnyTrainingData ? MuscleStatus.inactive.color : MuscleStatus.insufficientData.color)
                     )
                 }
                 .buttonStyle(.plain)
@@ -296,6 +297,20 @@ struct HomeView: View {
         if percent > 0 { return ("Slows recovery \(percent)%", .voltWarning) }
         if percent < 0 { return ("Speeds recovery \(-percent)%", .voltLimeDeep) }
         return ("Optimal for recovery", .voltLimeDeep)
+    }
+
+    /// Explains the Recovery tile: what's missing when there's no estimate,
+    /// gentle-return guidance after a break, otherwise the limiting factor.
+    private func recoveryCaption(profile: UserProfile, report: TwinRecoveryReport) -> String {
+        if report.overallPercentage == nil {
+            return report.hasAnyTrainingData
+                ? String(localized: "No recent training recorded")
+                : String(localized: "Log a workout to start")
+        }
+        if report.readiness.recommendsGradualReturn {
+            return String(localized: "Ease back in gradually")
+        }
+        return recoveryLimiterCaption(profile: profile)
     }
 
     /// Names whichever factor is currently doing the most damage to
@@ -514,7 +529,7 @@ private struct SorenessAdjustSheet: View {
                         soreness = level
                     } label: {
                         HStack {
-                            Text(level.rawValue)
+                            Text(LocalizedStringKey(level.rawValue))
                                 .font(.system(size: 15, weight: .semibold))
                             Spacer()
                             if soreness == level {

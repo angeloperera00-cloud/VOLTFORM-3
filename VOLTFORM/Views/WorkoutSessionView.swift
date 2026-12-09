@@ -118,7 +118,7 @@ struct WorkoutSessionView: View {
             Spacer()
 
             VStack(spacing: 2) {
-                Text(session.name)
+                Text(LocalizedStringKey(session.name))
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(.white)
                 Text("Exercise \(min(exerciseIndex + 1, orderedExercises.count)) of \(orderedExercises.count)")
@@ -150,7 +150,7 @@ struct WorkoutSessionView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(exercise.name)
+                        Text(LocalizedStringKey(exercise.name))
                             .font(.system(size: 22, weight: .bold))
                             .foregroundStyle(.white)
                         Text("\(exercise.muscle.rawValue) · \(exercise.repRange)")
@@ -207,7 +207,7 @@ struct WorkoutSessionView: View {
     private func stepper(title: String, value: String, down: @escaping () -> Void, up: @escaping () -> Void) -> some View {
         DarkWorkoutCard {
             VStack(spacing: 10) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.white.opacity(0.5))
                 Text(value)
@@ -341,21 +341,17 @@ struct WorkoutSessionView: View {
         session.durationMinutes = max(1, Int(Date.now.timeIntervalSince(session.startDate) / 60))
         session.isCompleted = true
 
-        if let profile = profiles.first {
-            let gained = 50 + Int(session.totalVolumeKg / 10)
-            profile.xp += gained
-            profile.level = 1 + profile.xp / 2500
+        try? context.save()
 
-            // Schedule "muscle ready" notifications from the personalized forecast.
-            for muscle in session.muscles {
-                let needed = RecoveryEngine.neededHours(for: muscle, profile: profile, session: session, scan: scans.first)
-                let readyBy = (session.endDate ?? .now).addingTimeInterval(needed * 3600)
-                NotificationService.scheduleMuscleReadyReminder(muscle: muscle, readyBy: readyBy)
-                context.insert(RecoverySnapshot(date: .now, muscle: muscle, percentage: 0))
-            }
+        if let profile = profiles.first {
+            // XP and notifications are both derived from the full history, so
+            // this workout is counted exactly once and stale alerts are replaced.
+            let history = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
+            TwinRecovery.refreshProgress(profile: profile, sessions: history)
+            NotificationService.reschedule(profile: profile, sessions: history)
+            try? context.save()
         }
 
-        try? context.save()
         showCompleted = true
     }
 }

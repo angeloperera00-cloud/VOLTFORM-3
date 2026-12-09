@@ -60,7 +60,7 @@ struct AddWorkoutView: View {
                                         VStack(spacing: 6) {
                                             Image(systemName: muscle.icon)
                                                 .font(.system(size: 17))
-                                            Text(muscle.rawValue)
+                                            Text(LocalizedStringKey(muscle.rawValue))
                                                 .font(.system(size: 11, weight: .semibold))
                                         }
                                         .frame(maxWidth: .infinity)
@@ -130,7 +130,7 @@ struct AddWorkoutView: View {
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.7))
             content()
@@ -156,16 +156,15 @@ struct AddWorkoutView: View {
             log.session = session
         }
 
+        try? context.save()
+
         if let profile = profiles.first {
-            profile.xp += 40
-            profile.level = 1 + profile.xp / 2500
-            for muscle in muscles {
-                let needed = RecoveryEngine.neededHours(for: muscle, profile: profile, session: session, scan: scans.first)
-                NotificationService.scheduleMuscleReadyReminder(muscle: muscle, readyBy: end.addingTimeInterval(needed * 3600))
-            }
+            let history = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
+            TwinRecovery.refreshProgress(profile: profile, sessions: history)
+            NotificationService.reschedule(profile: profile, sessions: history)
+            try? context.save()
         }
 
-        try? context.save()
         dismiss()
     }
 }

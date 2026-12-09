@@ -10,6 +10,7 @@ struct RecoveryView: View {
 
     @State private var now = Date()
     @State private var showCheckIn = false
+    @State private var selectedGroup: RecoveryGroup?
 
     private var profile: UserProfile? { profiles.first }
 
@@ -34,9 +35,13 @@ struct RecoveryView: View {
                 }
 
                 if let profile {
-                    let recoveries = RecoveryEngine.allRecoveries(profile: profile, sessions: sessions, at: now, scan: scans.first)
+                    let report = TwinRecovery.report(profile: profile, sessions: sessions, at: now)
 
-                    overviewCard(profile: profile, recoveries: recoveries)
+                    overviewCard(profile: profile, report: report)
+
+                    if let guidance = guidanceText(for: report) {
+                        guidanceCard(guidance)
+                    }
 
                     Text("Muscle Recovery Forecast")
                         .font(.system(size: 17, weight: .bold))
@@ -44,10 +49,18 @@ struct RecoveryView: View {
                         .padding(.top, 4)
 
                     VStack(spacing: 12) {
-                        ForEach(recoveries) { recovery in
-                            MuscleRecoveryCard(recovery: recovery)
+                        ForEach(RecoveryGroup.allCases) { group in
+                            Button { selectedGroup = group } label: {
+                                MuscleRecoveryCard(group: group, state: report.group(group))
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
+
+                    Text("Recovery percentages are estimates based on your recorded training. They are not medical measurements or clearance to exercise.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.voltTextMuted)
+                        .padding(.top, 4)
                 }
             }
             .padding(.horizontal, 20)
@@ -62,15 +75,37 @@ struct RecoveryView: View {
             }
             .presentationDetents([.medium])
         }
+        .sheet(item: $selectedGroup) { group in
+            MuscleGroupDetailView(group: group)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+        }
     }
 
-    private func overviewCard(profile: UserProfile, recoveries: [MuscleRecovery]) -> some View {
-        let overall = RecoveryEngine.overallRecovery(recoveries)
+    private func overviewCard(profile: UserProfile, report: TwinRecoveryReport) -> some View {
+        let overall = report.overallPercentage
         let sleepAvg = RecoveryEngine.sleepThreeDayAverage(checkIns: checkIns, fallback: profile.sleepAverage.hours)
 
         return VStack(spacing: 16) {
             HStack(spacing: 20) {
-                RecoveryRing(percentage: overall, size: 104, caption: overall >= 70 ? "Good" : (overall >= 45 ? "Average" : "Low"))
+                if let overall {
+                    RecoveryRing(percentage: overall, size: 104, caption: MuscleStatus.forPercentage(overall).shortLabel,
+                                 tint: MuscleStatus.forPercentage(overall).color)
+                } else {
+                    ZStack {
+                        Circle().stroke(Color.voltSoftGray, lineWidth: 10)
+                        VStack(spacing: 2) {
+                            Text("—")
+                                .font(.system(size: 26, weight: .bold))
+                                .foregroundStyle(Color.voltTextDark)
+                            Text(report.hasAnyTrainingData ? MuscleStatus.inactive.shortLabel : MuscleStatus.insufficientData.shortLabel)
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(Color.voltTextMuted)
+                        }
+                    }
+                    .frame(width: 104, height: 104)
+                    .accessibilityElement(children: .combine)
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     overviewRow(icon: "moon.fill", label: "Sleep", value: VoltFormat.hoursMinutes(sleepAvg), delta: "3-day avg", deltaColor: .voltTextMuted)
                     overviewRow(icon: "drop.fill", label: "Hydration", value: profile.hydration.rawValue, delta: profile.hydration == .good ? "+3%" : (profile.hydration == .low ? "+6% slower" : "—"), deltaColor: profile.hydration == .good ? .voltLimeDeep : .voltWarning)
@@ -81,6 +116,42 @@ struct RecoveryView: View {
         .voltCard()
     }
 
+    /// Grey: how to get an estimate. Long break: gradual return. Otherwise nothing.
+    private func guidanceText(for report: TwinRecoveryReport) -> (icon: String, title: String, body: String)? {
+        switch report.readiness.level {
+        case .newUser:
+            return (icon: "plus.circle.fill",
+                    title: String(localized: "No workouts recorded yet"),
+                    body: String(localized: "Record a workout — including ones done outside VOLTFORM — and each muscle group will get its own recovery estimate."))
+        case .gentleReturn, .rebuild, .returnToTraining:
+            let days = report.readiness.daysSinceLastWorkout ?? 0
+            return (icon: "arrow.uturn.up.circle.fill",
+                    title: String(localized: "\(days) days since your last recorded workout"),
+                    body: String(localized: "Recovery from past workouts and current conditioning are different things. Start with lighter sessions and fewer sets, and build back up gradually. Trained elsewhere? Log it so your Twin stays accurate."))
+        case .regular:
+            return nil
+        }
+    }
+
+    private func guidanceCard(_ guidance: (icon: String, title: String, body: String)) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: guidance.icon)
+                .font(.system(size: 18))
+                .foregroundStyle(Color.voltLime)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(guidance.title)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.voltTextDark)
+                Text(guidance.body)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.voltTextMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .voltCard()
+        .accessibilityElement(children: .combine)
+    }
+
     private func overviewRow(icon: String, label: String, value: String, delta: String, deltaColor: Color) -> some View {
         HStack(spacing: 8) {
             Image(systemName: icon)
@@ -89,7 +160,7 @@ struct RecoveryView: View {
                 .frame(width: 24, height: 24)
                 .background(Color.voltSoftGray)
                 .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.system(size: 13))
                 .foregroundStyle(Color.voltTextMuted)
             Spacer()
@@ -168,6 +239,9 @@ struct RecoveryCheckInSheet: View {
                 if let profile = profiles.first {
                     profile.soreness = soreness
                     profile.hydration = hydration
+                    // Same bucket the Home sleep sheet writes, so every screen
+                    // feeds the recovery engine the same sleep value.
+                    profile.sleepAverage = SleepAverage.bucket(forHours: sleepHours)
                 }
                 try? context.save()
                 onSave()

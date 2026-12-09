@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "MusclePreviewOverlay_arms.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

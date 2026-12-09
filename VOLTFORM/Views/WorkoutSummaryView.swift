@@ -21,7 +21,7 @@ struct WorkoutSummaryView: View {
                 // Muscle chips
                 HStack(spacing: 8) {
                     ForEach(session.muscles) { muscle in
-                        Text(muscle.rawValue)
+                        Text(LocalizedStringKey(muscle.rawValue))
                             .font(.system(size: 12, weight: .semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)

@@ -1,0 +1,22 @@
+{
+ "_note": "Reviewed against renders of female.gymtwin-2.fbx (T-pose, height 1.0, +x = model's left, -y = front).",
+ "neck_z": 0.86,
+ "shoulder_top_z": 0.832,
+ "clavicle_z": 0.818,
+ "armpit_z": 0.762,
+ "nipple_z": 0.7,
+ "navel_z": 0.61,
+ "iliac_z": 0.585,
+ "perineum_z": 0.475,
+ "glute_fold_z": 0.47,
+ "knee_z": 0.29,
+ "ankle_z": 0.065,
+ "torso_edge_x": 0.11,
+ "delt_end_x": 0.165,
+ "elbow_x": 0.235,
+ "wrist_x": 0.36,
+ "pivot_dx": 0.025,
+ "blend_in": 0.045,
+ "blend_out": 0.075,
+ "pivot_below_top": 0.03
+}

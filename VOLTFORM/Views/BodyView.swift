@@ -7,14 +7,17 @@ struct BodyView: View {
     @Query(sort: \WorkoutSession.startDate, order: .reverse) private var sessions: [WorkoutSession]
 
     @State private var tab = 0
+    @State private var facing: TwinFacing = .front
+    @State private var selectedMuscle: MuscleID?
+    @State private var detailGroup: RecoveryGroup?
+    @State private var twinLoadFailed = false
 
     private var profile: UserProfile? { profiles.first }
     private var latestScan: BodyScanResult? { scans.first }
 
-    private var recoveryByMuscle: [MuscleGroup: Double] {
-        guard let profile else { return [:] }
-        let recoveries = RecoveryEngine.allRecoveries(profile: profile, sessions: sessions, scan: latestScan)
-        return Dictionary(uniqueKeysWithValues: recoveries.map { ($0.muscle, $0.percentage) })
+    private var report: TwinRecoveryReport? {
+        guard let profile else { return nil }
+        return TwinRecovery.report(profile: profile, sessions: sessions)
     }
 
     var body: some View {
@@ -43,6 +46,16 @@ struct BodyView: View {
             .padding(.top, 12)
             .padding(.bottom, 20)
         }
+        .sheet(item: $detailGroup) { group in
+            MuscleGroupDetailView(group: group)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+        }
+    }
+
+    private var twinModel: TwinModel {
+        guard let profile else { return .male }
+        return TwinModel.resolve(stored: profile.twinModelRaw, gender: profile.gender)
     }
 
     // MARK: Overview
@@ -51,37 +64,131 @@ struct BodyView: View {
         VStack(spacing: 26) {
             HStack(alignment: .top, spacing: 14) {
                 VStack(spacing: 8) {
-                    ZStack {
+                    ZStack(alignment: .bottom) {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .fill(Color.voltDarkCard)
-                        AnatomicalBodyFigureView()
-                            .padding(9)
-                            .scaleEffect(1.04)
+                        if twinLoadFailed {
+                            AnatomicalBodyFigureView()
+                                .padding(9)
+                                .scaleEffect(1.04)
+                        } else {
+                            DigitalTwinView(
+                                model: twinModel,
+                                colors: report?.twinColors() ?? [:],
+                                facing: facing,
+                                selected: selectedMuscle,
+                                onSelect: { selectedMuscle = $0 },
+                                onLoadFailed: { twinLoadFailed = true }
+                            )
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(Text("3D Digital Twin coloured by estimated muscle recovery"))
+                            .accessibilityHint(Text("Drag to rotate, pinch to zoom, tap a muscle for details. The muscle list below has the same information."))
+                            facingControls
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: 355)
                     .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-
-                    MuscleRecoveryLegend()
                 }
 
+                // Only values with a real source: the latest scan (estimates,
+                // labelled as such) and recorded training. "—" otherwise.
                 VStack(spacing: 10) {
-                    bodyStatRow(title: "Body Type", value: latestScan?.bodyType.rawValue ?? profile?.currentBodyType.rawValue ?? "Athletic")
-                    bodyStatRow(title: "Body Fat", value: latestScan.map { String(format: "%.0f%%", $0.bodyFatPercent) } ?? "16%")
-                    bodyStatRow(title: "Muscle Mass", value: latestScan.map { String(format: "%.1f kg", $0.muscleMassKg) } ?? "38.6 kg")
-                    bodyStatRow(title: "Metabolic Age", value: "\(latestScan?.metabolicAge ?? 22)")
-                    bodyStatRow(title: "Symmetry", value: "\(latestScan?.symmetryScore ?? 88)/100")
+                    bodyStatRow(title: String(localized: "Body Type"), value: latestScan?.bodyType.rawValue ?? "—")
+                    bodyStatRow(title: String(localized: "Est. Body Fat"), value: latestScan.map { String(format: "%.0f%%", $0.bodyFatPercent) } ?? "—")
+                    bodyStatRow(title: String(localized: "Est. Lean Mass"), value: latestScan.map { String(format: "%.1f kg", $0.muscleMassKg) } ?? "—")
+                    bodyStatRow(title: String(localized: "Workouts (7d)"), value: "\(workoutsThisWeek)")
+                    bodyStatRow(title: String(localized: "Groups ready"), value: groupsReadyText)
                 }
                 .frame(width: 128)
             }
 
-            dreamProgressCard
+            if let report, let selectedMuscle, let state = report.state(for: selectedMuscle) {
+                selectedMuscleCard(selectedMuscle, state: state)
+            }
+
+            if let report {
+                TwinGroupStatusCard(report: report)
+            }
+
+            weeklyActivityCard
         }
+    }
+
+    private var facingControls: some View {
+        HStack(spacing: 6) {
+            ForEach([TwinFacing.front, .back, .left], id: \.self) { option in
+                Button {
+                    facing = option
+                } label: {
+                    Text(facingLabel(option))
+                        .font(.system(size: 11, weight: .semibold))
+                        .padding(.horizontal, 10)
+                        .frame(minHeight: 30)
+                        .background(facing == option ? Color.voltLime : Color.white.opacity(0.08))
+                        .foregroundStyle(facing == option ? Color.voltOnLime : .white.opacity(0.8))
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(facing == option ? .isSelected : [])
+            }
+        }
+        .padding(.bottom, 10)
+    }
+
+    private func facingLabel(_ facing: TwinFacing) -> String {
+        switch facing {
+        case .front: return String(localized: "facing.front", defaultValue: "Front")
+        case .back: return String(localized: "facing.back", defaultValue: "Back")
+        case .left, .right: return String(localized: "facing.side", defaultValue: "Side")
+        }
+    }
+
+    private func selectedMuscleCard(_ id: MuscleID, state: MuscleRecoveryState) -> some View {
+        DarkWorkoutCard {
+            HStack(spacing: 12) {
+                Circle().fill(state.status.color).frame(width: 12, height: 12)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(id.localizedName)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text(state.percentage.map { "\(Int($0.rounded()))% · \(state.status.label)" } ?? state.status.label)
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(state.status.color)
+                }
+                Spacer()
+                Button {
+                    detailGroup = id.region.recoveryGroup
+                } label: {
+                    Text("Details")
+                        .font(.system(size: 12, weight: .semibold))
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 32)
+                        .background(Color.voltLime)
+                        .foregroundStyle(Color.voltOnLime)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var completedSessions: [WorkoutSession] { sessions.filter(\.isCompleted) }
+
+    private var workoutsThisWeek: Int {
+        let start = Date.now.addingTimeInterval(-7 * 86400)
+        return completedSessions.filter { ($0.endDate ?? $0.startDate) >= start }.count
+    }
+
+    private var groupsReadyText: String {
+        guard let report, report.hasAnyTrainingData else { return "—" }
+        return "\(report.groups(with: .recovered).count)/\(RecoveryGroup.allCases.count)"
     }
 
     private func bodyStatRow(title: String, value: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(.white.opacity(0.5))
             Text(value)
@@ -94,139 +201,236 @@ struct BodyView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    private var dreamProgressCard: some View {
-        let progress = dreamProgress
+    /// Real weekly activity against the user's own training-days target.
+    private var weeklyActivityCard: some View {
+        let target = max(1, profile?.trainingDaysPerWeek ?? 3)
+        let done = workoutsThisWeek
+        let trainedGroups = report.map { report in
+            RecoveryGroup.allCases.filter { (report.group($0).daysSinceTrained ?? .infinity) < 7 }.count
+        } ?? 0
+
         return DarkWorkoutCard {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("Progress")
+                    Text("Last 7 days")
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(.white)
                     Spacer()
-                    Text("\(Int(progress))%")
+                    Text("\(done) / \(target)")
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(Color.voltLime)
                 }
-                Text("You're making great progress toward \(profile?.dreamBody.rawValue ?? "Athletic"). Keep it up!")
+                Text(done == 0
+                     ? String(localized: "No workouts recorded in the last 7 days. Trained elsewhere? Log it to keep your Twin accurate.")
+                     : String(localized: "\(done) of your \(target) planned sessions · \(trainedGroups) of 8 muscle groups trained"))
                     .font(.system(size: 12))
                     .foregroundStyle(.white.opacity(0.5))
+                    .fixedSize(horizontal: false, vertical: true)
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         Capsule().fill(Color.white.opacity(0.1))
                         Capsule()
                             .fill(Color.voltLime)
-                            .frame(width: geo.size.width * CGFloat(progress / 100))
+                            .frame(width: geo.size.width * CGFloat(min(1, Double(done) / Double(target))))
                     }
                 }
                 .frame(height: 8)
             }
         }
-    }
-
-    private var dreamProgress: Double {
-        guard let profile else { return 28 }
-        let currentType = scans.first?.bodyType ?? profile.currentBodyType
-        if currentType == profile.dreamBody { return 86 }
-        let base = 22.0
-        let scanBoost = Double(min(scans.count, 6)) * 2
-        return min(95, base + scanBoost + Double(profile.level))
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Muscle Balance
+    //
+    // Built only from recorded workouts: how training volume has been spread
+    // across muscle groups. It describes training distribution, never the
+    // body's actual size or symmetry.
+
+    private var balanceReport: TrainingBalanceReport {
+        MuscleBalanceEngine.analyze(records: sessions.compactMap(TwinRecovery.record(from:)), now: .now)
+    }
 
     private var balanceTab: some View {
-        VStack(spacing: 14) {
-            if let scan = latestScan {
-                DarkWorkoutCard {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Symmetry Score")
-                            .font(.system(size: 13))
-                            .foregroundStyle(.white.opacity(0.5))
-                        HStack(alignment: .lastTextBaseline, spacing: 4) {
-                            Text("\(scan.symmetryScore)")
-                                .font(.system(size: 34, weight: .bold))
-                                .foregroundStyle(Color.voltLime)
-                            Text("/ 100")
-                                .font(.system(size: 14))
-                                .foregroundStyle(.white.opacity(0.4))
-                        }
-                    }
+        let report = balanceReport
+        return VStack(spacing: 14) {
+            DarkWorkoutCard {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Training balance · last \(report.windowDays) days")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text("Based on the volume you've recorded — not a measurement of muscle size or body symmetry.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.white.opacity(0.5))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                distributionCard(scan: scan)
-                balanceRow(title: "Strongest", muscles: scan.strongest, color: .voltLime)
-                balanceRow(title: "Needs focus", muscles: scan.weakest, color: .voltGold)
-                DarkWorkoutCard {
-                    HStack(spacing: 10) {
-                        Image(systemName: "lightbulb.fill")
-                            .foregroundStyle(Color.voltLime)
-                        Text("Your plan adds an extra set to \(scan.weakest.map(\.rawValue).joined(separator: " and ")) exercises to close the gap")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(.white.opacity(0.8))
-                    }
+            }
+            if report.hasEnoughData {
+                distributionCard(report)
+                comparisonsCard(report)
+                if !report.sideComparisons.isEmpty { sidesCard(report) }
+                balanceRow(title: String(localized: "Most trained"), groups: report.mostTrained, color: .voltLime)
+                if !report.leastTrained.isEmpty {
+                    balanceRow(title: String(localized: "Little recorded activity"), groups: report.leastTrained, color: MuscleStatus.inactive.color)
+                    suggestionsCard(report)
                 }
             } else {
-                noScanPlaceholder
+                emptyBalanceCard(workouts: report.workouts)
             }
         }
     }
 
-    private func distributionCard(scan: BodyScanResult) -> some View {
-        DarkWorkoutCard {
+    private func distributionCard(_ report: TrainingBalanceReport) -> some View {
+        let maxSets = max(1, report.setsByGroup.values.max() ?? 1)
+        return DarkWorkoutCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Muscle Development")
+                Text("Volume by muscle group")
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.5))
-                ForEach(MuscleGroup.allCases) { muscle in
-                    let score = scan.muscleDistribution[muscle] ?? 60
+                ForEach(RecoveryGroup.allCases) { group in
+                    let sets = report.setsByGroup[group] ?? 0
                     HStack(spacing: 10) {
-                        Text(muscle.rawValue)
+                        Text(group.localizedName)
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(.white.opacity(0.75))
-                            .frame(width: 72, alignment: .leading)
+                            .frame(width: 76, alignment: .leading)
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.white.opacity(0.08))
                                 Capsule()
-                                    .fill(score >= 65 ? Color.voltLime : (score >= 50 ? Color.voltGold : Color.voltDanger))
-                                    .frame(width: geo.size.width * CGFloat(score) / 100)
+                                    .fill(Color.voltLime)
+                                    .frame(width: geo.size.width * CGFloat(sets / maxSets))
                             }
                         }
                         .frame(height: 8)
-                        Text("\(score)")
+                        Text("\(Int(sets.rounded()))")
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(.white.opacity(0.7))
-                            .frame(width: 26, alignment: .trailing)
+                            .frame(width: 30, alignment: .trailing)
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(Text("\(group.localizedName), \(Int(sets.rounded())) effective sets, \(report.sessionsByGroup[group] ?? 0) sessions"))
                 }
-                Text("Estimated from your latest scan the AI program adds sets where bars are low")
+                Text("Effective sets: completed sets weighted by how much each exercise involves the muscle (modelling assumptions).")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.white.opacity(0.4))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func comparisonsCard(_ report: TrainingBalanceReport) -> some View {
+        DarkWorkoutCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Training distribution")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white.opacity(0.5))
+                ForEach(report.comparisons, id: \.kind) { comparison in
+                    let names = comparisonNames(comparison.kind)
+                    HStack(alignment: .firstTextBaseline) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(names.0) vs \(names.1)")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(.white)
+                            Text("\(Int(comparison.firstSets.rounded())) · \(Int(comparison.secondSets.rounded())) sets")
+                                .font(.system(size: 11))
+                                .foregroundStyle(.white.opacity(0.45))
+                        }
+                        Spacer()
+                        Text(assessmentText(comparison.assessment, names: names))
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(comparison.assessment == .balanced ? Color.voltLime : (comparison.assessment == .notEnoughData ? .white.opacity(0.45) : Color.voltGold))
+                            .multilineTextAlignment(.trailing)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+    }
+
+    private func comparisonNames(_ kind: BalanceComparisonKind) -> (String, String) {
+        switch kind {
+        case .upperLower: return (String(localized: "Upper body"), String(localized: "Lower body"))
+        case .chestBack: return (String(localized: "Chest"), String(localized: "Back"))
+        case .frontRearDelts: return (String(localized: "Front delts"), String(localized: "Rear delts"))
+        case .quadsHamstrings: return (String(localized: "Quads"), String(localized: "Hamstrings"))
+        case .armsShoulders: return (String(localized: "Arms"), String(localized: "Shoulders"))
+        case .coreMajor: return (String(localized: "Core"), String(localized: "Major groups"))
+        }
+    }
+
+    private func assessmentText(_ assessment: BalanceAssessment, names: (String, String)) -> String {
+        switch assessment {
+        case .balanced: return String(localized: "Balanced")
+        case .firstHeavier: return String(localized: "More \(names.0)")
+        case .secondHeavier: return String(localized: "More \(names.1)")
+        case .notEnoughData: return String(localized: "Not enough data")
+        }
+    }
+
+    private func sidesCard(_ report: TrainingBalanceReport) -> some View {
+        DarkWorkoutCard {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Left / right (single-arm and single-leg work)")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white.opacity(0.5))
+                ForEach(report.sideComparisons, id: \.region) { side in
+                    Text(String(localized: "\(side.region.localizedName): more recorded volume on the \(side.heavierSide == .left ? String(localized: "left") : String(localized: "right"))"))
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.85))
+                }
+            }
+        }
+    }
+
+    private func balanceRow(title: String, groups: [RecoveryGroup], color: Color) -> some View {
+        DarkWorkoutCard {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(LocalizedStringKey(title))
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white.opacity(0.5))
+                FlowChips(items: groups.map(\.localizedName), color: color)
+            }
+        }
+    }
+
+    private func suggestionsCard(_ report: TrainingBalanceReport) -> some View {
+        DarkWorkoutCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Image(systemName: "lightbulb.fill")
+                        .foregroundStyle(Color.voltLime)
+                    Text("Ideas to round out your training")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+                ForEach(MuscleBalanceEngine.suggestions(for: report), id: \.group) { item in
+                    Text("\(item.group.localizedName): \(item.exercise.name)")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+                Text("Your plan adds a set for these groups until they've been trained more often.")
                     .font(.system(size: 11))
                     .foregroundStyle(.white.opacity(0.4))
             }
         }
     }
 
-    private func balanceRow(title: String, muscles: [MuscleGroup], color: Color) -> some View {
+    private func emptyBalanceCard(workouts: Int) -> some View {
         DarkWorkoutCard {
-            VStack(alignment: .leading, spacing: 10) {
-                Text(title)
+            VStack(spacing: 10) {
+                Image(systemName: "chart.bar.xaxis")
+                    .font(.system(size: 28))
+                    .foregroundStyle(Color.voltLime)
+                Text("Not enough training data yet")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text("Record at least 3 workouts in 4 weeks — including ones done outside VOLTFORM — to see how your training is distributed.")
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.5))
-                HStack(spacing: 8) {
-                    ForEach(muscles) { muscle in
-                        HStack(spacing: 6) {
-                            Image(systemName: muscle.icon)
-                                .font(.system(size: 12))
-                            Text(muscle.rawValue)
-                                .font(.system(size: 13, weight: .semibold))
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(color.opacity(0.16))
-                        .foregroundStyle(color)
-                        .clipShape(Capsule())
-                    }
-                }
+                    .multilineTextAlignment(.center)
             }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
         }
     }
 
@@ -234,23 +438,44 @@ struct BodyView: View {
 
     @State private var figureSide = 0
 
+    // Posture values are shown only when they were measured by Vision body-
+    // pose detection on the user's own photo. The figure is a generic
+    // illustration, labelled as such. Nothing here is a medical assessment.
     private var postureTab: some View {
         VStack(spacing: 14) {
-            if let scan = latestScan {
-                postureScoreCard(scan: scan)
-                postureFigureCard
-                if let entry = PostureStore.latest {
-                    aiConfidenceCard(entry: entry)
-                }
+            if PostureStore.entries.isEmpty {
+                postureUnmeasuredCard
             } else {
-                noScanPlaceholder
+                postureScoreCard
+            }
+            postureFigureCard
+            if let entry = PostureStore.latest {
+                aiConfidenceCard(entry: entry)
+            }
+            Text("Posture values are estimated from your photo with on-device body-pose detection. They're for general guidance only — not a medical or clinical posture assessment.")
+                .font(.system(size: 11))
+                .foregroundStyle(.white.opacity(0.4))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var postureUnmeasuredCard: some View {
+        DarkWorkoutCard {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("No posture measurement yet")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Text("Take a front-facing body scan photo to estimate your shoulder and hip alignment. Until then, the illustration below explains what's checked.")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white.opacity(0.55))
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
-    private func postureScoreCard(scan: BodyScanResult) -> some View {
+    private var postureScoreCard: some View {
         let entries = PostureStore.entries
-        let today = entries.last?.score ?? scan.postureScore
+        let today = entries.last?.score ?? 0
         let lastWeek = lastWeekScore(entries: entries)
         let best = max(entries.map(\.score).max() ?? today, today)
         let delta = lastWeek.map { today - $0 }
@@ -258,7 +483,7 @@ struct BodyView: View {
         return DarkWorkoutCard {
             HStack(alignment: .top, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("POSTURE SCORE")
+                    Text("ALIGNMENT ESTIMATE")
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.5))
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
@@ -303,7 +528,7 @@ struct BodyView: View {
 
     private func postureStatLine(_ title: String, _ value: Int, highlight: Bool = false) -> some View {
         HStack {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(.white.opacity(0.5))
             Spacer()
@@ -346,7 +571,7 @@ struct BodyView: View {
                                 figureSide = index
                             }
                         } label: {
-                            Text(label)
+                            Text(LocalizedStringKey(label))
                                 .font(.system(size: 12, weight: .semibold))
                                 .padding(.horizontal, 14)
                                 .padding(.vertical, 7)
@@ -359,6 +584,9 @@ struct BodyView: View {
                     Spacer()
                 }
 
+                Text("Illustration — not a picture of your body")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.45))
                 PostureFigure(side: figureSide)
                     .frame(height: 300)
                     .frame(maxWidth: .infinity)
@@ -431,7 +659,7 @@ struct BodyView: View {
 
     private func insightRow(title: String, value: String, flagged: Bool) -> some View {
         HStack {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(.white)
             Spacer()

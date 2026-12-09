@@ -1,0 +1,201 @@
+VOLTFORM — IMPLEMENTATION PROGRESS
+==================================
+
+Updated:   9 Dec 2026
+Baseline:  GitHub angeloperera00-cloud/VOLTFORM-3 @ 3c792ee (1 Aug 2026)
+Status:    NOT COMPLETE
+Progress:  66 / 100
+
+The app now builds in Xcode (9 Dec 2026, iOS Simulator) and the engine tests
+pass on macOS (41/41). It has not been run on a simulator or a device yet, so
+development cannot be marked complete.
+
+
+HOW THE PERCENTAGE IS COUNTED
+-----------------------------
+Each milestone has a weight; all the weights add up to 100.
+  - Full credit: the milestone is implemented AND verified by the strongest
+    check available here (unit tests, asset inspection, visual review).
+  - Half credit: the milestone is implemented and compiles, but its runtime
+    behaviour (SwiftUI, SwiftData, RealityKit, UserNotifications) has not been
+    exercised on a simulator or device yet.
+  - No credit: the milestone is not started or not verified at all.
+
+ #  Milestone                                              Weight  Credit
+ 1  Remove fabricated data (random balance, symmetry,         8       7
+    posture; seeded XP; device name)
+ 2  Recovery / activity / XP / balance engines,              14      14
+    49-exercise database, QA scenario tests
+ 3  Preserve earned XP and levels on migration                 6       4
+ 4  Male + female anatomical segmentation (35 regions)        12      11
+ 5  Eight anatomical recovery previews                         6       6
+ 6  RealityKit Twin + automatic six-colour visualisation      12       6
+ 7  Blue and grey notifications                                8       5
+ 8  Localisation, 29 languages                                12       5
+ 9  Profile without login, Twin model picker, preferences      4       2
+10a Xcode build                                              6       6
+10b Simulator run                                              6       0
+10c On-device QA (QA scenarios, migration on a real store)     6       0
+    -------------------------------------------------------------------
+    Total                                                    100      66
+
+
+MILESTONE DETAIL
+----------------
+1. Fabricated data removed
+   - 0 occurrences of .random / randomElement / shuffled() in VOLTFORM/
+     (grep-verified).
+   - BodyAnalysisEngine no longer produces muscle distribution, symmetry,
+     posture score, metabolic age or strongest/weakest muscles.
+   - It keeps BMI-based body-fat and lean-mass estimates, which are labelled
+     as estimates in the UI.
+   - Muscle Balance is now computed from recorded training only
+     (MuscleBalanceEngine, last 28 days, needs at least 3 workouts).
+   - Posture shows only values measured from a body-scan photo. With no
+     measurement, it shows a "not measured" card.
+   - ProfileMigration v2 zeroes the fabricated scan fields that are already
+     stored. A posture score is kept if a measured entry exists.
+   - The device name is never read. The name is optional and falls back to
+     "Athlete".
+   - Not verified: the migration has not been run against a real on-device
+     store.
+
+2. Engines
+   - EngineTests: 41/41 tests pass (Swift 5.10 on Linux; Xcode toolchain on
+     macOS, 9 Dec).
+   - Covered: recovery, inactivity thresholds (7/14/30/60/90), return to
+     training, XP, legacy XP, notification planning, training balance, and
+     soreness storage.
+
+3. XP and level preservation
+   - On first launch after the update, XP is re-derived from recorded
+     workouts.
+   - Workouts recorded before the cutover date earn XP under the ORIGINAL
+     rules: 50 + volume/10, or 40 for a manual log.
+   - Workouts after the cutover use the new capped rules.
+   - Level = 1 + XP / 2500, which is unchanged from the baseline, so every
+     earned level is kept.
+   - NOT preserved: the 28,450 XP / level 12 that the baseline gave every new
+     install. It was seeded, not earned.
+   - Also not preserved: XP for workouts the user later deleted.
+   - Tested: LegacyXPTests.
+   - Not verified: the result on a real existing store.
+
+4. Segmentation (3DAssets/Pipeline, Blender 5.0.1, headless)
+
+     Model           Faces   Regions   Empty regions   Holes filled
+     male            30,306     35            0              28
+     female          28,828     35            0              11
+     muscle master   30,431     35            0              22
+
+   - The 35 regions are the 34 muscle IDs plus "neutral".
+   - Each model is exported in a relaxed pose (arms 72° down).
+   - Outputs: VOLTFORM/Twin/TwinMale.usdz (4.4 MB) and TwinFemale.usdz
+     (2.5 MB).
+   - Each USDZ is Y-up, faces +Z, has one prim per muscle ID, and preserves
+     its normals.
+   - Recovery colours are applied at runtime; nothing is baked into the
+     textures.
+   - Recommended manual touch-ups (they don't block the app):
+       - female collarbone pockets;
+       - slight stepping at the groin/thigh boundary;
+       - a corrective sculpt for the shoulder deformation in the relaxed pose;
+       - the tibialis region includes part of the medial shin.
+
+5. Previews
+   - 8 groups (chest, shoulders, arms, core, back, glutes, thighs, calves).
+   - Rendered from VOLTFORM_Muscle_Master.fbx.
+   - Each preview has a context image plus a mask overlay that is tinted at
+     runtime with the six-colour status.
+   - Stored as 16 imagesets in Assets.xcassets.
+
+6. Twin visualisation
+   - DigitalTwinView (ARView, non-AR) recolours each muscle from
+     TwinRecoveryReport.
+   - Interaction: drag to rotate, pinch to zoom, tap a muscle for its detail
+     sheet.
+   - Colour changes are animated and respect Reduce Motion.
+   - Used in Twin Overview and in the muscle-group detail sheet.
+   - Six colours: green 80-100, yellow 60-79, orange 30-59, red 0-29,
+     blue inactive, grey insufficient data.
+   - Recovery cards and Home use the same report.
+   - If the 3D asset fails to load, the 2D body figure is shown instead.
+   - Compiles. RealityKit entity naming inside USDZ still needs checking at
+     runtime.
+
+7. Notifications
+   - Ready, blue-inactivity and grey first-workout alerts.
+   - Quiet hours (default 22:00-08:00), deduplication, per-category toggles,
+     a permission-denied state, localised content, and deep links to
+     Recovery, Twin and Workout.
+   - The planner is unit-tested.
+   - Scheduling, delivery and deep links have not been tested.
+
+8. Localisation
+   - Infrastructure is done:
+       - Localizable.xcstrings (461 keys);
+       - Automatic (device language) option plus a manual picker under
+         Profile > App Preferences > Language;
+       - CFBundleLocalizations and knownRegions for all 29 languages;
+       - format-specifier validation.
+   - Translated: the 116 core keys (recovery, Twin, notifications, tabs,
+     language and profile basics) into all 28 non-English languages, with
+     0 specifier errors.
+   - Not translated: 345 remaining keys (onboarding, exercise and programme
+     names, workout flow, settings copy). They fall back to English.
+   - Every translation is machine-prepared and marked needs_review. None has
+     been reviewed by a native speaker.
+   - Runtime language switching has not been tested.
+
+9. Profile and preferences
+   - No login is required.
+   - Male/female Twin model picker.
+   - Language row, notification categories and quiet-hour settings.
+   - Compiles; not run yet.
+
+10. Build and run
+   - a. Done (9 Dec): xcodebuild, generic iOS Simulator destination,
+        BUILD SUCCEEDED.
+        Fix needed for Xcode 26: STRING_CATALOG_GENERATE_SYMBOLS = NO
+        (project-level, Debug and Release). Nothing in the app uses generated
+        string symbols, and several catalog keys (e.g. "%lld", "Today" vs
+        "today") cannot become Swift names.
+   - b. Pending: run on the simulator.
+   - c. Pending: QA scenarios on a device, including installing over an
+        existing 1.4 (6) install to check the XP migration.
+
+
+REMAINING WORK (IN ORDER)
+-------------------------
+1. Run on the simulator and a device:
+   - Twin loading and recolouring;
+   - tap-to-detail;
+   - previews;
+   - the migration on an existing store;
+   - notification delivery and deep links;
+   - language switching (including Arabic RTL).
+2. Translate the 345 long-tail keys into 28 languages. Then have native
+   speakers review all languages.
+3. Optional manual 3D touch-ups (see milestone 4).
+
+
+HISTORY
+-------
+- 8 Dec 2026, 25 / 100: engines and tests, profile without login, recovery
+  cards, notification planner, audit of fabricated data.
+- 8 Dec 2026, 60 / 100: all three FBX files segmented; male and female USDZ
+  Twins; 8 previews; RealityKit six-colour Twin; random measurements removed;
+  training-based Muscle Balance; XP preserved via legacy rules; blue/grey
+  notifications with quiet hours and deep links; language picker; core-tier
+  translations into 28 languages.
+  (Replaces docs/VOLTFORM_PROGRESS.md.)
+- 9 Dec 2026, 66 / 100: first Xcode build succeeds after disabling string
+  catalog symbol generation; engine tests 41/41 on macOS.
+
+
+VERIFY IT YOURSELF
+------------------
+  cd EngineTests && swift test
+  python3 Localization/apply_translations.py     (specifier check)
+  python3 Localization/build_catalog.py          (rebuilds the catalog and
+                                                  Localization/coverage.json)

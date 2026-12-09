@@ -98,6 +98,34 @@
 			knownRegions = (
 				en,
 				Base,
+				it,
+				es,
+				fr,
+				de,
+				"pt-BR",
+				nl,
+				sv,
+				nb,
+				da,
+				fi,
+				pl,
+				ro,
+				ru,
+				uk,
+				tr,
+				ar,
+				hi,
+				bn,
+				ta,
+				si,
+				ja,
+				ko,
+				"zh-Hans",
+				"zh-Hant",
+				th,
+				vi,
+				id,
+				ms,
 			);
 			mainGroup = A10000020000000000000002;
 			minimizedProjectReferenceProxies = 1;
@@ -183,7 +211,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -235,7 +263,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_VERSION = 5.0;
 				VALIDATE_PRODUCT = YES;

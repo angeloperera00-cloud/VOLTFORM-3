@@ -72,7 +72,7 @@ struct WorkoutView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(type.rawValue)
+                    Text(LocalizedStringKey(type.rawValue))
                         .font(.system(size: 21, weight: .bold))
                         .foregroundStyle(Color.voltTextDark)
                     Text("\(minutes) min · Zone 2 effort")
@@ -118,7 +118,7 @@ struct WorkoutView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(workout.name)
+                        Text(LocalizedStringKey(workout.name))
                             .font(.system(size: 21, weight: .bold))
                             .foregroundStyle(Color.voltTextDark)
                         Text("\(workout.durationMinutes) min · \(workout.exercises.count) Exercises · \(workout.muscles.map(\.rawValue).joined(separator: " · "))")
@@ -286,7 +286,7 @@ struct WorkoutView: View {
                     .background(Color.voltLime)
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(workout.name)
+                    Text(LocalizedStringKey(workout.name))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Color.voltTextDark)
                     Text(workout.muscles.map(\.rawValue).joined(separator: " · "))
@@ -305,7 +305,7 @@ struct WorkoutView: View {
                     .background(Color.voltSoftGray)
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(type.rawValue)
+                    Text(LocalizedStringKey(type.rawValue))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Color.voltTextDark)
                     Text("Cardio")
@@ -342,7 +342,7 @@ struct WorkoutView: View {
                     .frame(width: 26, height: 26)
                     .background(Color.voltLime.opacity(0.9))
                     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(Color.voltTextMuted)
             }
@@ -380,7 +380,7 @@ struct WorkoutView: View {
                         .background(Color.voltLime)
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(session.name)
+                        Text(LocalizedStringKey(session.name))
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(Color.voltTextDark)
                         Text("\(session.startDate.formatted(.dateTime.weekday(.wide).day().month())) · \(session.durationMinutes) min · \(session.totalCompletedSets) sets")

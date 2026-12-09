@@ -3,6 +3,10 @@ import SwiftData
 
 @main
 struct VOLTFORMApp: App {
+    init() {
+        NotificationRouter.shared.activate()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

@@ -5,6 +5,9 @@ import Observation
 final class OnboardingStateManager {
     var step: Int = 1
 
+    /// Optional — left empty, the app calls the user "Athlete".
+    var name: String = ""
+
     var goal: FitnessGoal? = nil
     var level: FitnessLevel? = nil
     var trainingDays: Int? = nil
@@ -33,7 +36,7 @@ final class OnboardingStateManager {
 
     func buildProfile() -> UserProfile {
         UserProfile(
-            name: DeviceIdentity.suggestedUserName,
+            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
             age: Int(age) ?? 24,
             heightCm: Double(height) ?? 180,
             weightKg: Double(weight) ?? 82,

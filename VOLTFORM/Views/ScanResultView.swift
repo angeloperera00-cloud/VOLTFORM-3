@@ -29,7 +29,7 @@ struct ScanResultView: View {
                                 Text("Estimated body type")
                                     .font(.system(size: 12))
                                     .foregroundStyle(.white.opacity(0.5))
-                                Text(scan.bodyType.rawValue)
+                                Text(LocalizedStringKey(scan.bodyType.rawValue))
                                     .font(.system(size: 24, weight: .bold))
                                     .foregroundStyle(Color.voltLime)
                             }
@@ -37,36 +37,23 @@ struct ScanResultView: View {
                         }
                     }
 
+                    // Only values with a real source: the Vision posture
+                    // measurement of this photo (if one was made) and
+                    // BMI-based estimates from the user's own height/weight.
                     HStack(spacing: 12) {
-                        MetricCard(icon: "arrow.left.arrow.right", title: "Symmetry", value: "\(scan.symmetryScore)/100", dark: true)
-                        MetricCard(icon: "figure.stand", title: "Posture", value: "\(scan.postureScore)/100", dark: true)
+                        MetricCard(icon: "figure.stand", title: "Alignment est.",
+                                   value: PostureStore.latest.map { "\($0.score)/100" } ?? "—", dark: true)
+                        MetricCard(icon: "percent", title: "Est. Body Fat", value: String(format: "%.0f%%", scan.bodyFatPercent), dark: true)
                     }
                     HStack(spacing: 12) {
-                        MetricCard(icon: "percent", title: "Est. Body Fat", value: String(format: "%.0f%%", scan.bodyFatPercent), dark: true)
                         MetricCard(icon: "figure.strengthtraining.traditional", title: "Est. Lean Mass", value: String(format: "%.1f kg", scan.muscleMassKg), dark: true)
+                        MetricCard(icon: "scalemass", title: "Estimated from", value: "BMI", dark: true)
                     }
 
-                    DarkWorkoutCard {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("Suggested focus")
-                                .font(.system(size: 13))
-                                .foregroundStyle(.white.opacity(0.5))
-                            HStack(spacing: 8) {
-                                ForEach(scan.suggestedFocus) { muscle in
-                                    Text(muscle.rawValue)
-                                        .font(.system(size: 13, weight: .semibold))
-                                        .padding(.horizontal, 12)
-                                        .padding(.vertical, 6)
-                                        .background(Color.voltLime)
-                                        .foregroundStyle(Color.voltOnLime)
-                                        .clipShape(Capsule())
-                                }
-                            }
-                            Text("Your workout plan now adds volume to these muscles.")
-                                .font(.system(size: 12))
-                                .foregroundStyle(.white.opacity(0.45))
-                        }
-                    }
+                    Text("Body-fat and lean-mass values are population estimates from your height, weight and sex (BMI-based), not measurements from the photo.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.white.opacity(0.45))
+                        .fixedSize(horizontal: false, vertical: true)
 
                     if scans.count > 1 {
                         scanHistory
@@ -94,7 +81,7 @@ struct ScanResultView: View {
                             .font(.system(size: 13))
                             .foregroundStyle(.white.opacity(0.6))
                         Spacer()
-                        Text(item.bodyType.rawValue)
+                        Text(LocalizedStringKey(item.bodyType.rawValue))
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.voltLime)
                         Text(String(format: "%.0f%% BF", item.bodyFatPercent))

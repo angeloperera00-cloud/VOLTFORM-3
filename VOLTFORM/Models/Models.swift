@@ -24,9 +24,12 @@ final class UserProfile {
     var xp: Int
     var level: Int
     var createdAt: Date
+    /// "male" / "female" Digital Twin, or "" to follow `gender`. Declared with
+    /// a default so existing stores migrate without losing data.
+    var twinModelRaw: String = ""
 
     init(
-        name: String = DeviceIdentity.suggestedUserName,
+        name: String = "",
         age: Int = 24,
         heightCm: Double = 180,
         weightKg: Double = 82,
@@ -55,8 +58,8 @@ final class UserProfile {
         self.currentBodyTypeRaw = currentBodyType.rawValue
         self.onboardingComplete = false
         self.hasSeededSampleData = false
-        self.xp = 28450
-        self.level = 12
+        self.xp = 0
+        self.level = 1
         self.createdAt = .now
     }
 
@@ -93,8 +96,28 @@ final class UserProfile {
         set { currentBodyTypeRaw = newValue.rawValue }
     }
 
+    /// The name the user chose, if any. Never derived from the device.
+    var preferredName: String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var hasPreferredName: Bool { !preferredName.isEmpty }
+
+    /// What to call the user: their chosen name, or the localized "Athlete".
+    var displayName: String {
+        hasPreferredName ? preferredName : String(localized: "Athlete")
+    }
+
     var firstName: String {
-        name.split(separator: " ").first.map(String.init) ?? name
+        displayName.split(separator: " ").first.map(String.init) ?? displayName
+    }
+
+    /// Up to two initials from the display name (Unicode-safe, so names in
+    /// any script work).
+    var initials: String {
+        let words = displayName.split(whereSeparator: { $0.isWhitespace })
+        let letters = words.prefix(2).compactMap(\.first).map { String($0).uppercased() }
+        return letters.isEmpty ? "A" : letters.joined()
     }
 }
 

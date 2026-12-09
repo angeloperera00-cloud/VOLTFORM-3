@@ -54,7 +54,8 @@ private struct StepHeader: View {
                     .buttonStyle(.plain)
                 }
                 Spacer()
-                Text("\(manager.step) of 7")
+                // Steps 2–8 carry this header, so show them as 1–7.
+                Text("\(manager.step - 1) of 7")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Color.voltTextMuted)
             }
@@ -66,16 +67,16 @@ private struct StepHeader: View {
                     Capsule().fill(Color.voltSoftGray)
                     Capsule()
                         .fill(Color.voltLime)
-                        .frame(width: geo.size.width * CGFloat(manager.step) / 7)
+                        .frame(width: geo.size.width * CGFloat(manager.step - 1) / 7)
                 }
             }
             .frame(height: 6)
             .padding(.bottom, 20)
 
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 28, weight: .bold))
                 .foregroundStyle(Color.voltTextDark)
-            Text(subtitle)
+            Text(LocalizedStringKey(subtitle))
                 .font(.system(size: 15))
                 .foregroundStyle(Color.voltTextMuted)
         }
@@ -228,6 +229,22 @@ private struct AboutYouStep: View {
         VStack(alignment: .leading, spacing: 0) {
             StepHeader(manager: manager, title: "About you", subtitle: "Used to estimate your body composition and recovery")
 
+            VStack(alignment: .leading, spacing: 8) {
+                Text("What should we call you?")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Color.voltTextDark)
+                TextField("", text: $manager.name, prompt: Text("Your name (optional)").foregroundStyle(Color.voltTextMuted))
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(Color.voltTextDark)
+                    .textContentType(.givenName)
+                    .autocorrectionDisabled()
+                    .submitLabel(.done)
+                    .padding(16)
+                    .background(Color.voltCard)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+            .padding(.top, 20)
+
             Button {
                 importFromHealth()
             } label: {
@@ -272,7 +289,7 @@ private struct AboutYouStep: View {
                         Button {
                             manager.gender = gender
                         } label: {
-                            Text(gender.rawValue)
+                            Text(LocalizedStringKey(gender.rawValue))
                                 .font(.system(size: 14, weight: .semibold))
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 46)
@@ -326,7 +343,7 @@ private struct AboutYouStep: View {
             activeField = field
         } label: {
             HStack {
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(Color.voltTextDark)
                 Spacer()
@@ -499,10 +516,10 @@ private struct DreamBodyCard: View {
                     .animation(.easeInOut(duration: 0.2), value: isSelected)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Color.voltTextDark)
-                    Text(subtitle)
+                    Text(LocalizedStringKey(subtitle))
                         .font(.system(size: 13))
                         .foregroundStyle(Color.voltTextMuted)
                         .multilineTextAlignment(.leading)
@@ -571,7 +588,7 @@ private struct RecoverySetupStep: View {
 
     private func pickerSection<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Color.voltTextDark)
             HStack(spacing: 8) { content() }
@@ -580,7 +597,7 @@ private struct RecoverySetupStep: View {
 
     private func chip(_ text: String, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(text)
+            Text(LocalizedStringKey(text))
                 .font(.system(size: 13, weight: .semibold))
                 .padding(.horizontal, 14)
                 .frame(height: 42)

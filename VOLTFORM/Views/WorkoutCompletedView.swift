@@ -30,7 +30,7 @@ struct WorkoutCompletedView: View {
                     .foregroundStyle(.white)
                     .padding(.top, 26)
 
-                Text(session.name)
+                Text(LocalizedStringKey(session.name))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(Color.voltLime)
                     .padding(.top, 6)
@@ -68,7 +68,7 @@ struct WorkoutCompletedView: View {
                 Text(value)
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.white)
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .font(.system(size: 12))
                     .foregroundStyle(.white.opacity(0.5))
             }

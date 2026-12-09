@@ -1,5 +1,7 @@
 import SwiftUI
 import SwiftData
+import UIKit
+import UserNotifications
 
 struct ProfileView: View {
     @Query private var profiles: [UserProfile]
@@ -66,14 +68,14 @@ struct ProfileView: View {
         HStack(spacing: 16) {
             ZStack {
                 Circle().fill(Color.voltLime)
-                Text(String(profile.firstName.prefix(1)))
+                Text(profile.initials)
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(Color.voltOnLime)
             }
             .frame(width: 64, height: 64)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(profile.name)
+                Text(profile.displayName)
                     .font(.system(size: 19, weight: .bold))
                     .foregroundStyle(Color.voltTextDark)
                 HStack(spacing: 6) {
@@ -101,7 +103,7 @@ struct ProfileView: View {
                     .frame(width: 36, height: 36)
                     .background(Color.voltSoftGray)
                     .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(Color.voltTextDark)
                 Spacer()
@@ -137,7 +139,7 @@ private struct DetailHeader: View {
             }
             .buttonStyle(.plain)
             Spacer()
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(Color.voltTextDark)
             Spacer()
@@ -155,7 +157,7 @@ private struct DetailSection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title.uppercased())
+            Text(String(localized: String.LocalizationValue(title)).uppercased())
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(Color.voltTextMuted)
                 .padding(.leading, 4)
@@ -179,7 +181,7 @@ private struct SelectableRow: View {
         VStack(spacing: 0) {
             Button(action: action) {
                 HStack {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(Color.voltTextDark)
                     Spacer()
@@ -210,7 +212,7 @@ private struct StepperRow: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text(label)
+                Text(LocalizedStringKey(label))
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(Color.voltTextDark)
                 Spacer()
@@ -253,7 +255,7 @@ private struct InfoRow: View {
 
     var body: some View {
         HStack {
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(Color.voltTextDark)
             Spacer()
@@ -272,7 +274,7 @@ private struct ToggleRow: View {
 
     var body: some View {
         Toggle(isOn: $isOn) {
-            Text(label)
+            Text(LocalizedStringKey(label))
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(Color.voltTextDark)
         }
@@ -286,7 +288,7 @@ private struct NoteText: View {
     let text: String
 
     var body: some View {
-        Text(text)
+        Text(LocalizedStringKey(text))
             .font(.system(size: 12))
             .foregroundStyle(Color.voltTextMuted)
             .padding(.horizontal, 4)
@@ -307,7 +309,7 @@ struct PersonalInfoView: View {
                             .font(.system(size: 15, weight: .medium))
                             .foregroundStyle(Color.voltTextDark)
                         Spacer()
-                        TextField("Name", text: $profile.name)
+                        TextField("Name", text: $profile.name, prompt: Text("Athlete"))
                             .multilineTextAlignment(.trailing)
                             .foregroundStyle(Color.voltTextDark)
                     }
@@ -338,7 +340,7 @@ struct PersonalInfoView: View {
                             Button {
                                 profile.gender = gender
                             } label: {
-                                Text(gender.rawValue)
+                                Text(LocalizedStringKey(gender.rawValue))
                                     .font(.system(size: 13, weight: .semibold))
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 40)
@@ -351,6 +353,33 @@ struct PersonalInfoView: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 12)
+                }
+                DetailSection(title: "Digital Twin") {
+                    let current = TwinModel.resolve(stored: profile.twinModelRaw, gender: profile.gender)
+                    HStack(spacing: 10) {
+                        ForEach(TwinModel.allCases) { model in
+                            Button {
+                                profile.twinModelRaw = model.rawValue
+                            } label: {
+                                Text(model == .male ? String(localized: "Male model") : String(localized: "Female model"))
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 40)
+                                    .background(current == model ? Color.voltLime : Color.voltSoftGray)
+                                    .foregroundStyle(current == model ? Color.voltOnLime : Color.voltTextDark)
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(current == model ? .isSelected : [])
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                    Text("Changing the model keeps all your workouts and recovery data.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.voltTextMuted)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
                 }
             }
             .padding(.horizontal, 20)
@@ -483,19 +512,67 @@ struct SleepHydrationView: View {
 struct AppPreferencesView: View {
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     @AppStorage("useMetric") private var useMetric = true
+    @Query private var profiles: [UserProfile]
+    @Query private var sessions: [WorkoutSession]
+    @Environment(\.scenePhase) private var scenePhase
+
+    @State private var preferences = NotificationService.preferences
+    @State private var authorization: UNAuthorizationStatus = .notDetermined
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
                 DetailSection(title: "Notifications") {
-                    ToggleRow(label: "Muscle ready reminders", isOn: $notificationsEnabled)
-                        .onChange(of: notificationsEnabled) { _, enabled in
-                            if enabled { NotificationService.requestAuthorization() }
-                            else { NotificationService.cancelAll() }
+                    ToggleRow(label: "Recovery notifications", isOn: $notificationsEnabled)
+                    if notificationsEnabled {
+                        Divider().padding(.leading, 16)
+                        ToggleRow(label: "Muscle groups estimated ready", isOn: $preferences.recoveryReady)
+                        ToggleRow(label: "No recent training (blue)", isOn: $preferences.inactivity)
+                        ToggleRow(label: "Reminder to record a first workout (grey)", isOn: $preferences.dataNudge)
+                        Divider().padding(.leading, 16)
+                        hourRow(title: String(localized: "Quiet hours start"), hour: $preferences.quietStartHour)
+                        hourRow(title: String(localized: "Quiet hours end"), hour: $preferences.quietEndHour)
+                    }
+                    if authorization == .denied {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Notifications are turned off for VOLTFORM in iOS Settings, so nothing can be delivered.")
+                                .font(.system(size: 12))
+                                .foregroundStyle(Color.voltTextMuted)
+                            Button("Open Settings") {
+                                if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                                    UIApplication.shared.open(url)
+                                }
+                            }
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Color.voltLime)
                         }
+                        .padding(16)
+                    }
                 }
+                NoteText(text: "Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when VOLTFORM is closed. Nothing is sent from a server.")
                 DetailSection(title: "Units") {
                     ToggleRow(label: "Use metric (kg/cm)", isOn: $useMetric)
+                }
+                DetailSection(title: "Language") {
+                    NavigationLink {
+                        LanguageSettingsView()
+                    } label: {
+                        HStack {
+                            Text("Language")
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundStyle(Color.voltTextDark)
+                            Spacer()
+                            Text(LocalizationManager.shared.selectionDisplayName)
+                                .font(.system(size: 14))
+                                .foregroundStyle(Color.voltTextMuted)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Color.voltTextMuted)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 20)
@@ -504,6 +581,57 @@ struct AppPreferencesView: View {
         .background(Color.voltOffWhite)
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .top) { DetailHeader(title: "App Preferences").background(Color.voltOffWhite) }
+        .task { await refreshAuthorization() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await refreshAuthorization() } }
+        }
+        .onChange(of: notificationsEnabled) { _, enabled in
+            if enabled {
+                NotificationService.requestAuthorization { _ in
+                    Task { await refreshAuthorization() }
+                    DispatchQueue.main.async { reschedule() }
+                }
+            } else {
+                reschedule()
+            }
+        }
+        .onChange(of: preferences) { _, newValue in
+            NotificationService.preferences = newValue
+            reschedule()
+        }
+    }
+
+    private func reschedule() {
+        guard let profile = profiles.first else { return }
+        NotificationService.reschedule(profile: profile, sessions: sessions)
+    }
+
+    private func refreshAuthorization() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        await MainActor.run { authorization = settings.authorizationStatus }
+    }
+
+    private func hourRow(title: String, hour: Binding<Int>) -> some View {
+        HStack {
+            Text(LocalizedStringKey(title))
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(Color.voltTextDark)
+            Spacer()
+            Picker(title, selection: hour) {
+                ForEach(0..<24, id: \.self) { value in
+                    Text(Self.hourLabel(value)).tag(value)
+                }
+            }
+            .pickerStyle(.menu)
+            .tint(Color.voltLime)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+    }
+
+    private static func hourLabel(_ hour: Int) -> String {
+        let date = Calendar.current.date(bySettingHour: hour, minute: 0, second: 0, of: .now) ?? .now
+        return date.formatted(date: .omitted, time: .shortened)
     }
 }
 
@@ -631,7 +759,7 @@ struct DevGalleryView: View {
                                             .frame(width: 32, height: 32)
                                             .background(Color.voltBlack)
                                             .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                                        Text(item.rawValue)
+                                        Text(LocalizedStringKey(item.rawValue))
                                             .font(.system(size: 15, weight: .medium))
                                             .foregroundStyle(Color.voltTextDark)
                                         Spacer()

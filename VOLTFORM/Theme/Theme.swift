@@ -59,6 +59,16 @@ enum VoltFormat {
         return "\(day), \(time)"
     }
 
+    /// "today", "yesterday", "3 days ago" — localized by the system.
+    static func relativeDay(_ date: Date, now: Date = .now) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return String(localized: "today") }
+        if calendar.isDateInYesterday(date) { return String(localized: "yesterday") }
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .full
+        return formatter.localizedString(for: calendar.startOfDay(for: date), relativeTo: calendar.startOfDay(for: now))
+    }
+
     static func hoursMinutes(_ hours: Double) -> String {
         let h = Int(hours)
         let m = Int(((hours - Double(h)) * 60).rounded())
