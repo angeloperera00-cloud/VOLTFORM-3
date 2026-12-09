@@ -7,10 +7,9 @@ import UIKit
 //
 // Interactive anatomical Twin. The bundled USDZ (TwinMale / TwinFemale) holds
 // one mesh per MuscleID, named by its raw value ("quadriceps_left") plus
-// "neutral" for head, hands, feet and other non-tracked anatomy. Every mesh
-// keeps the body's black-and-white texture; a muscle's recovery colour is the
-// material tint, so it multiplies the grey and keeps the muscle and skin
-// detail. Neutral anatomy stays light grey. Nothing is baked into assets.
+// "neutral" for head, hands, feet and other non-tracked anatomy. Each muscle's
+// material tint is set from `colors`; textures (the male fibre-detail map)
+// stay, so the tint multiplies the detail and nothing is baked into assets.
 //
 // * Drag rotates, pinch zooms, facing presets animate (Reduce Motion aware).
 // * Taps are resolved with an exact ray–triangle test against the meshes,
@@ -22,10 +21,7 @@ struct DigitalTwinView: UIViewRepresentable {
     /// MuscleID raw value → colour. Muscles not listed use `defaultColor`.
     let colors: [String: UIColor]
     var defaultColor: UIColor = UIColor(white: 0.62, alpha: 1)
-    /// Tint for "neutral" anatomy (head, hands, feet, clothing). White keeps the texture as it is.
-    var neutralColor: UIColor = UIColor(white: 0.92, alpha: 1)
-    /// How strongly a recovery colour tints a muscle (0 = plain grey texture, 1 = full colour).
-    var tintStrength: Float = 1.0
+    var neutralColor: UIColor = UIColor(white: 0.80, alpha: 1)
     var facing: TwinFacing = .front
     var selected: MuscleID? = nil
     var background: UIColor = UIColor(red: 0x15 / 255, green: 0x15 / 255, blue: 0x13 / 255, alpha: 1)
@@ -197,26 +193,19 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
 
     // MARK: Colours
 
-    /// Goal colour in rgb and the colour strength in w (0 for neutral anatomy).
-    private func targetTint(for name: String) -> SIMD4<Float> {
-        guard let parent else { return SIMD4<Float>(0.5, 0.5, 0.5, 0) }
-        if name == "neutral" {
-            let c = parent.neutralColor.rgba
-            return SIMD4<Float>(c.x, c.y, c.z, 0)
-        }
+    private func goalColor(for name: String) -> UIColor {
+        guard let parent else { return .gray }
+        if name == "neutral" { return parent.neutralColor }
         var color = parent.colors[name] ?? parent.defaultColor
-        var strength = parent.tintStrength
         if let selected = parent.selected, selected.rawValue == name {
             color = color.blended(with: .white, fraction: 0.28)
-            strength = min(1, strength + 0.15)
         }
-        let c = color.rgba
-        return SIMD4<Float>(c.x, c.y, c.z, strength)
+        return color
     }
 
     func applyColors(animated: Bool) {
         guard !parts.isEmpty else { return }
-        goalTint = Dictionary(uniqueKeysWithValues: parts.keys.map { ($0, targetTint(for: $0)) })
+        goalTint = Dictionary(uniqueKeysWithValues: parts.keys.map { ($0, goalColor(for: $0).rgba) })
         let reduceMotion = UIAccessibility.isReduceMotionEnabled
         if !animated || reduceMotion || currentTint.isEmpty {
             currentTint = goalTint
@@ -249,15 +238,11 @@ final class TwinCoordinator: NSObject, UIGestureRecognizerDelegate {
 
     private func writeMaterials(_ tints: [String: SIMD4<Float>]) {
         for (name, entity) in parts {
-            guard let value = tints[name], var model = entity.components[ModelComponent.self] else { continue }
-            let color = UIColor(red: CGFloat(value.x), green: CGFloat(value.y), blue: CGFloat(value.z), alpha: 1)
-            let strength = CGFloat(max(0, min(1, value.w)))
-            // Neutral anatomy takes its colour directly; a muscle's status colour is
-            // mixed with white by `tintStrength` and multiplies the grey texture.
-            let base = name == "neutral" ? color : UIColor.white.blended(with: color, fraction: strength)
+            guard let rgba = tints[name], var model = entity.components[ModelComponent.self] else { continue }
+            let color = UIColor(red: CGFloat(rgba.x), green: CGFloat(rgba.y), blue: CGFloat(rgba.z), alpha: 1)
             model.materials = model.materials.map { material -> RealityKit.Material in
                 if var pbr = material as? PhysicallyBasedMaterial {
-                    pbr.baseColor.tint = base
+                    pbr.baseColor.tint = color
                     return pbr
                 }
                 return SimpleMaterial(color: color, roughness: 0.6, isMetallic: false)
