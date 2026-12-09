@@ -17,12 +17,18 @@ struct OnboardingView: View {
                 case 1: WelcomeStep(manager: manager)
                 case 2: GoalStep(manager: manager)
                 case 3: LevelStep(manager: manager)
-                case 4: TrainingDaysStep(manager: manager)
-                case 5: AboutYouStep(manager: manager)
-                case 6: DreamBodyStep(manager: manager)
-                case 7: RecoverySetupStep(manager: manager)
-                case 8: OnboardingScanStep(manager: manager)
-                case 9: CreatingPlanStep(manager: manager, context: context)
+                case 4: PlanChoiceStep(manager: manager)
+                case 5:
+                    if manager.planMode == .custom {
+                        CustomPlanStep(manager: manager)
+                    } else {
+                        TrainingDaysStep(manager: manager)
+                    }
+                case 6: AboutYouStep(manager: manager)
+                case 7: DreamBodyStep(manager: manager)
+                case 8: RecoverySetupStep(manager: manager)
+                case 9: OnboardingScanStep(manager: manager)
+                case 10: CreatingPlanStep(manager: manager, context: context)
                 default: AllSetStep(context: context)
                 }
             }
@@ -54,8 +60,8 @@ private struct StepHeader: View {
                     .buttonStyle(.plain)
                 }
                 Spacer()
-                // Steps 2–8 carry this header, so show them as 1–7.
-                Text("\(manager.step - 1) of 7")
+                // Steps 2–9 carry this header, so show them as 1–8.
+                Text("\(manager.step - 1) of 8")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Color.voltTextMuted)
             }
@@ -67,7 +73,7 @@ private struct StepHeader: View {
                     Capsule().fill(Color.voltSoftGray)
                     Capsule()
                         .fill(Color.voltLime)
-                        .frame(width: geo.size.width * CGFloat(manager.step - 1) / 7)
+                        .frame(width: geo.size.width * CGFloat(manager.step - 1) / 8)
                 }
             }
             .frame(height: 6)
@@ -187,7 +193,75 @@ private struct LevelStep: View {
     }
 }
 
-// MARK: - Step 4: Training days
+// MARK: - Step 4: Plan choice
+
+private struct PlanChoiceStep: View {
+    @Bindable var manager: OnboardingStateManager
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            StepHeader(manager: manager, title: "How do you want to train?", subtitle: "Follow a plan built for you, or bring your own")
+
+            VStack(spacing: 12) {
+                OptionCard(
+                    title: "Follow the VOLTFORM plan",
+                    subtitle: "A weekly plan built from your goal, level and recovery",
+                    icon: "sparkles",
+                    isSelected: manager.planMode == .voltform
+                ) {
+                    manager.planMode = .voltform
+                }
+                OptionCard(
+                    title: "I have my own plan",
+                    subtitle: "Enter your routine. VOLTFORM tracks your recovery for it",
+                    icon: "list.bullet.clipboard",
+                    isSelected: manager.planMode == .custom
+                ) {
+                    manager.planMode = .custom
+                }
+            }
+            .padding(.top, 24)
+
+            Spacer()
+            PrimaryButton(title: "Continue", style: .lime, isDisabled: manager.planMode == nil) { manager.next() }
+        }
+        .padding(24)
+    }
+}
+
+// MARK: - Step 5 (own plan): Plan builder
+
+private struct CustomPlanStep: View {
+    @Bindable var manager: OnboardingStateManager
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            StepHeader(manager: manager, title: "Your weekly plan", subtitle: "Add the days you train and the exercises you do. You can change it any time.")
+
+            ScrollView(showsIndicators: false) {
+                CustomPlanEditor(plan: $manager.customPlan)
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
+            }
+            .scrollDismissesKeyboard(.interactively)
+
+            PrimaryButton(title: "Continue", style: .lime, isDisabled: manager.customPlan.isEmpty) { manager.next() }
+            Button {
+                manager.next()
+            } label: {
+                Text("Set up later")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.voltTextMuted)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 12)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(24)
+    }
+}
+
+// MARK: - Step 5: Training days
 
 private struct TrainingDaysStep: View {
     @Bindable var manager: OnboardingStateManager
@@ -217,7 +291,7 @@ private struct TrainingDaysStep: View {
     }
 }
 
-// MARK: - Step 5: About you
+// MARK: - Step 6: About you
 
 private struct AboutYouStep: View {
     @Bindable var manager: OnboardingStateManager
@@ -465,7 +539,7 @@ private struct NumberPickerSheet: View {
     }
 }
 
-// MARK: - Step 6: Dream body
+// MARK: - Step 7: Dream body
 
 private struct DreamBodyStep: View {
     @Bindable var manager: OnboardingStateManager
@@ -551,7 +625,7 @@ private struct DreamBodyCard: View {
     }
 }
 
-// MARK: - Step 7: Recovery setup
+// MARK: - Step 8: Recovery setup
 
 private struct RecoverySetupStep: View {
     @Bindable var manager: OnboardingStateManager
@@ -611,7 +685,7 @@ private struct RecoverySetupStep: View {
     }
 }
 
-// MARK: - Step 8: Body scan (camera or photo library, Vision-verified)
+// MARK: - Step 9: Body scan (camera or photo library, Vision-verified)
 
 private struct OnboardingScanStep: View {
     @Bindable var manager: OnboardingStateManager
@@ -916,19 +990,20 @@ private extension CGImagePropertyOrientation {
     }
 }
 
-// MARK: - Step 9: Creating plan
+// MARK: - Step 10: Creating plan
 
 private struct CreatingPlanStep: View {
     let manager: OnboardingStateManager
     let context: ModelContext
 
     @State private var completedSteps = 0
-    private let steps = [
-        "Analyzing your body data",
-        "Calculating recovery windows",
-        "Selecting your training split",
-        "Building your weekly plan"
-    ]
+    private var steps: [String] {
+        manager.planMode == .custom
+            ? ["Analyzing your body data", "Calculating recovery windows",
+               "Mapping your exercises to muscles", "Saving your weekly plan"]
+            : ["Analyzing your body data", "Calculating recovery windows",
+               "Selecting your training split", "Building your weekly plan"]
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -951,7 +1026,7 @@ private struct CreatingPlanStep: View {
                     HStack(spacing: 10) {
                         Image(systemName: index < completedSteps ? "checkmark.circle.fill" : "circle")
                             .foregroundStyle(index < completedSteps ? Color.voltLimeDeep : Color.voltTextMuted.opacity(0.4))
-                        Text(steps[index])
+                        Text(LocalizedStringKey(steps[index]))
                             .font(.system(size: 15, weight: index < completedSteps ? .semibold : .regular))
                             .foregroundStyle(index < completedSteps ? Color.voltTextDark : Color.voltTextMuted)
                     }
@@ -994,11 +1069,12 @@ private struct CreatingPlanStep: View {
             profile.currentBodyType = scan.bodyType
         }
 
+        let ownPlan = profile.usesCustomPlan
         let plan = WorkoutPlan(
-            name: "\(profile.dreamBody.rawValue) Plan",
+            name: ownPlan ? "My Plan" : "\(profile.dreamBody.rawValue) Plan",
             goal: profile.goal,
             daysPerWeek: profile.trainingDaysPerWeek,
-            splitSummary: AIProgramEngine.splitSummary(for: profile.trainingDaysPerWeek)
+            splitSummary: ownPlan ? "Your own routine" : AIProgramEngine.splitSummary(for: profile.trainingDaysPerWeek)
         )
         context.insert(plan)
 
@@ -1007,7 +1083,7 @@ private struct CreatingPlanStep: View {
     }
 }
 
-// MARK: - Step 10: All set
+// MARK: - Step 11: All set
 
 private struct AllSetStep: View {
     let context: ModelContext

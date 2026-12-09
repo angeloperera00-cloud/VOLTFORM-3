@@ -84,7 +84,7 @@ struct HomeView: View {
         case .cardio(let type, let minutes):
             cardioCard(type: type, minutes: minutes, label: "Today's Plan")
         case .rest:
-            restCard(label: "Today's Plan")
+            restCard(label: "Today's Plan", ownPlan: profile.usesCustomPlan)
         }
     }
 
@@ -193,7 +193,7 @@ struct HomeView: View {
         .shadow(color: .black.opacity(0.05), radius: 14, x: 0, y: 6)
     }
 
-    private func restCard(label: String) -> some View {
+    private func restCard(label: String, ownPlan: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text(LocalizedStringKey(label))
@@ -213,7 +213,9 @@ struct HomeView: View {
                 Text("Recovery Day")
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(Color.voltTextDark)
-                Text("Muscle grows while you rest. Your AI program planned this on purpose.")
+                Text(ownPlan
+                     ? LocalizedStringKey("No workout in your plan today. Rest up, or log training you did elsewhere.")
+                     : LocalizedStringKey("Muscle grows while you rest. Your AI program planned this on purpose."))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Color.voltTextMuted)
             }

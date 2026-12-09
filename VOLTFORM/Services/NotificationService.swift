@@ -33,10 +33,12 @@ enum NotificationService {
     }
 
     /// Replaces every pending VOLTFORM recovery notification with the plan
-    /// for the current recovery report. Call after workouts are added,
-    /// edited or deleted, and whenever the app becomes active. Does nothing
-    /// (and schedules nothing) unless the user has granted permission.
-    static func reschedule(profile: UserProfile, sessions: [WorkoutSession]) {
+    /// for the current recovery report, and the daily workout reminders with
+    /// the current training plan. Call after workouts are added, edited or
+    /// deleted, after the plan changes, and whenever the app becomes active.
+    /// Does nothing (and schedules nothing) unless the user has granted permission.
+    static func reschedule(profile: UserProfile, sessions: [WorkoutSession], scan: BodyScanResult? = nil) {
+        scheduleDailyWorkouts(profile: profile, sessions: sessions, scan: scan)
         let report = TwinRecovery.report(profile: profile, sessions: sessions)
         let plans: [PlannedNotification] = isEnabled
             ? RecoveryNotificationPlanner.plan(
@@ -77,6 +79,59 @@ enum NotificationService {
                 }
             }
         }
+    }
+
+    // MARK: Daily workout reminder
+
+    /// One reminder per training day at the chosen time (default 18:00), a
+    /// week ahead. Rest and cardio days get none; today's is skipped once a
+    /// workout is completed. Controlled by its own toggle in App Preferences.
+    static func scheduleDailyWorkouts(profile: UserProfile, sessions: [WorkoutSession], scan: BodyScanResult?) {
+        let prefs = preferences
+        var reminders: [PlannedWorkoutReminder] = []
+        if prefs.dailyWorkout {
+            let plan = AIProgramEngine.reminderSchedule(profile: profile, scan: scan, sessions: sessions)
+            let trainedToday = sessions.contains { $0.isCompleted && Calendar.current.isDateInToday($0.endDate ?? $0.startDate) }
+            reminders = WorkoutReminderPlanner.plan(
+                schedule: plan.schedule, today: plan.today, now: .now,
+                hour: prefs.dailyWorkoutHour, minute: prefs.dailyWorkoutMinute,
+                trainedToday: trainedToday
+            )
+        }
+        let center = UNUserNotificationCenter.current()
+        center.getNotificationSettings { settings in
+            let allowed = settings.authorizationStatus == .authorized
+                || settings.authorizationStatus == .provisional
+                || settings.authorizationStatus == .ephemeral
+            center.getPendingNotificationRequests { pending in
+                let stale = pending.map(\.identifier).filter { $0.hasPrefix(WorkoutReminderPlanner.identifierPrefix) }
+                center.removePendingNotificationRequests(withIdentifiers: stale)
+                guard allowed else { return }
+                for reminder in reminders {
+                    let request = UNNotificationRequest(
+                        identifier: reminder.id,
+                        content: content(for: reminder),
+                        trigger: UNCalendarNotificationTrigger(
+                            dateMatching: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminder.fireDate),
+                            repeats: false
+                        )
+                    )
+                    center.add(request)
+                }
+            }
+        }
+    }
+
+    static func content(for reminder: PlannedWorkoutReminder) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        let name = String(localized: String.LocalizationValue(reminder.workout.name))
+        content.title = String(localized: "Today: \(name)")
+        content.body = String(localized: "\(reminder.workout.exerciseCount) exercises · about \(reminder.workout.minutes) min")
+        content.userInfo = ["deeplink": "voltform://workout"]
+        content.sound = .default
+        content.threadIdentifier = "voltform.workout"
+        content.categoryIdentifier = "voltform.workout.daily"
+        return content
     }
 
     static func content(for plan: PlannedNotification) -> UNMutableNotificationContent {

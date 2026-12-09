@@ -16,8 +16,29 @@ struct NotificationPreferences: Codable, Hashable {
     /// Quiet hours (local time). Alerts that would land inside are moved to the end.
     var quietStartHour = 22
     var quietEndHour = 8
+    /// Daily "Today: Push Day" reminder on training days.
+    var dailyWorkout = true
+    var dailyWorkoutHour = 18
+    var dailyWorkoutMinute = 0
 
     static let standard = NotificationPreferences()
+
+    init() {}
+
+    // Settings saved by earlier versions lack the newer keys; missing keys
+    // take their defaults instead of discarding the stored preferences.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = NotificationPreferences()
+        recoveryReady = try c.decodeIfPresent(Bool.self, forKey: .recoveryReady) ?? d.recoveryReady
+        inactivity = try c.decodeIfPresent(Bool.self, forKey: .inactivity) ?? d.inactivity
+        dataNudge = try c.decodeIfPresent(Bool.self, forKey: .dataNudge) ?? d.dataNudge
+        quietStartHour = try c.decodeIfPresent(Int.self, forKey: .quietStartHour) ?? d.quietStartHour
+        quietEndHour = try c.decodeIfPresent(Int.self, forKey: .quietEndHour) ?? d.quietEndHour
+        dailyWorkout = try c.decodeIfPresent(Bool.self, forKey: .dailyWorkout) ?? d.dailyWorkout
+        dailyWorkoutHour = try c.decodeIfPresent(Int.self, forKey: .dailyWorkoutHour) ?? d.dailyWorkoutHour
+        dailyWorkoutMinute = try c.decodeIfPresent(Int.self, forKey: .dailyWorkoutMinute) ?? d.dailyWorkoutMinute
+    }
 }
 
 enum PlannedNotificationKind: String, Codable {

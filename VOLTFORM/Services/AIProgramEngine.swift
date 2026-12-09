@@ -662,7 +662,13 @@ enum AIProgramEngine {
     }
 
     /// Today's full plan entry (lift / cardio / rest) for the Home screen.
+    /// With the user's own plan, today is their workout for this weekday or rest.
     static func todaysPlan(profile: UserProfile, scan: BodyScanResult?, recoveries: [MuscleRecovery], sessions: [WorkoutSession] = []) -> DayPlan {
+        if profile.usesCustomPlan {
+            let weekday = CustomPlan.weekdayIndex(of: .now)
+            guard let day = profile.customPlan.day(forWeekday: weekday) else { return .rest }
+            return .lift(easedForReturn(customWorkout(day, goal: profile.goal), sessions: sessions))
+        }
         let prog = program(profile: profile, scan: scan, sessions: sessions, recoveries: recoveries)
         let weekdayIndex = (Calendar.current.component(.weekday, from: .now) + 5) % 7
         guard weekdayIndex < prog.week.count else { return .rest }
@@ -675,6 +681,55 @@ enum AIProgramEngine {
         case .rest:
             return .rest
         }
+    }
+
+    // MARK: The user's own plan
+
+    /// A day of the user's own plan as a workout the session screen can run.
+    static func customWorkout(_ day: CustomPlanDay, goal: FitnessGoal) -> PlannedWorkout {
+        let exercises: [PlannedExercise] = day.exercises.compactMap { item in
+            guard let definition = item.definition else { return nil }
+            return PlannedExercise(name: definition.name, muscle: definition.muscleGroup,
+                                   sets: item.sets, repRange: item.reps)
+        }
+        let typed = day.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let weekdayName = Calendar.current.standaloneWeekdaySymbols[(day.weekday + 1) % 7]
+        return PlannedWorkout(
+            name: typed.isEmpty ? String(localized: "\(weekdayName) workout") : typed,
+            muscles: day.muscleGroups,
+            durationMinutes: day.estimatedMinutes,
+            exercises: exercises,
+            tag: "Your plan",
+            restSeconds: restSeconds(for: goal)
+        )
+    }
+
+    // MARK: Daily workout reminders
+
+    /// Training-day workouts by weekday (Monday = 0) for the daily reminder,
+    /// plus today's workout when VOLTFORM swapped in a better-recovered one.
+    static func reminderSchedule(profile: UserProfile, scan: BodyScanResult?, sessions: [WorkoutSession]) -> (schedule: [Int: WorkoutSummary], today: WorkoutSummary?) {
+        func summary(_ workout: PlannedWorkout) -> WorkoutSummary {
+            WorkoutSummary(name: workout.name, exerciseCount: workout.exercises.count, minutes: workout.durationMinutes)
+        }
+        if profile.usesCustomPlan {
+            var schedule: [Int: WorkoutSummary] = [:]
+            for day in profile.customPlan.trainingDays {
+                schedule[day.weekday] = summary(customWorkout(day, goal: profile.goal))
+            }
+            return (schedule, nil)
+        }
+        let recoveries = RecoveryEngine.allRecoveries(profile: profile, sessions: sessions, scan: scan)
+        let prog = program(profile: profile, scan: scan, sessions: sessions, recoveries: recoveries)
+        var schedule: [Int: WorkoutSummary] = [:]
+        for (index, entry) in prog.week.enumerated() {
+            if case .lift(let workout) = entry.plan { schedule[index] = summary(workout) }
+        }
+        var today: WorkoutSummary? = nil
+        if case .lift(let workout) = todaysPlan(profile: profile, scan: scan, recoveries: recoveries, sessions: sessions) {
+            today = summary(workout)
+        }
+        return (schedule, today)
     }
 
     static func splitSummary(for days: Int) -> String {

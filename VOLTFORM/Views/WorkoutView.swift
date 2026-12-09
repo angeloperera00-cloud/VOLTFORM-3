@@ -10,6 +10,7 @@ struct WorkoutView: View {
     @State private var segment = 0
     @State private var activeSession: WorkoutSession?
     @State private var selectedExercises: Set<String> = []
+    @State private var showPlanEditor = false
 
     private var profile: UserProfile? { profiles.first }
 
@@ -43,6 +44,62 @@ struct WorkoutView: View {
         .fullScreenCover(item: $activeSession) { session in
             WorkoutSessionView(session: session)
         }
+        .sheet(isPresented: $showPlanEditor) {
+            if let profile {
+                CustomPlanEditorSheet(plan: profile.customPlan) { plan in
+                    profile.customPlan = plan
+                    profile.planMode = .custom
+                    planChanged(profile)
+                }
+            }
+        }
+    }
+
+    // MARK: Plan mode
+
+    private func planChanged(_ profile: UserProfile) {
+        try? context.save()
+        NotificationService.reschedule(profile: profile, sessions: sessions, scan: scans.first)
+    }
+
+    private func planMenu(profile: UserProfile) -> some View {
+        Menu {
+            Picker(selection: Binding(
+                get: { profile.planMode },
+                set: { mode in
+                    profile.planMode = mode
+                    planChanged(profile)
+                    if mode == .custom && profile.customPlan.isEmpty { showPlanEditor = true }
+                }
+            )) {
+                Text("VOLTFORM plan").tag(PlanMode.voltform)
+                Text("My own plan").tag(PlanMode.custom)
+            } label: {
+                Text("Plan")
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text("Change plan")
+                Image(systemName: "chevron.down")
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(Color.voltTextMuted)
+        }
+    }
+
+    private var setUpPlanCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Set up your plan")
+                .font(.system(size: 21, weight: .bold))
+                .foregroundStyle(Color.voltTextDark)
+            Text("Add the days you train and the exercises you do. VOLTFORM tracks your recovery for them.")
+                .font(.system(size: 13))
+                .foregroundStyle(Color.voltTextMuted)
+            PrimaryButton(title: "Set up your plan", icon: "list.bullet.clipboard", style: .lime) {
+                showPlanEditor = true
+            }
+        }
+        .voltCard()
     }
 
     // MARK: Today
@@ -58,13 +115,17 @@ struct WorkoutView: View {
 
     @ViewBuilder
     private func todaySection(profile: UserProfile) -> some View {
-        switch todaysDayPlan(profile: profile) {
-        case .lift(let workout):
-            liftTodaySection(workout: workout)
-        case .cardio(let type, let minutes):
-            cardioTodaySection(type: type, minutes: minutes)
-        case .rest:
-            restTodaySection
+        if profile.usesCustomPlan && profile.customPlan.isEmpty {
+            setUpPlanCard
+        } else {
+            switch todaysDayPlan(profile: profile) {
+            case .lift(let workout):
+                liftTodaySection(workout: workout)
+            case .cardio(let type, let minutes):
+                cardioTodaySection(type: type, minutes: minutes)
+            case .rest:
+                restTodaySection(ownPlan: profile.usesCustomPlan)
+            }
         }
     }
 
@@ -91,7 +152,7 @@ struct WorkoutView: View {
         .voltCard()
     }
 
-    private var restTodaySection: some View {
+    private func restTodaySection(ownPlan: Bool) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -104,7 +165,9 @@ struct WorkoutView: View {
                     .font(.system(size: 32))
                     .foregroundStyle(Color.voltLimeDeep)
             }
-            Text("Muscle grows while you rest. Your AI program planned this on purpose.")
+            Text(ownPlan
+                 ? LocalizedStringKey("No workout in your plan today. Rest up, or log training you did elsewhere.")
+                 : LocalizedStringKey("Muscle grows while you rest. Your AI program planned this on purpose."))
                 .font(.system(size: 13))
                 .foregroundStyle(Color.voltTextMuted)
         }
@@ -223,18 +286,68 @@ struct WorkoutView: View {
         return session.exercises.first(where: { $0.name == name })?.isDone ?? false
     }
 
-    // MARK: AI Program
+    // MARK: Program
 
+    @ViewBuilder
     private func programSection(profile: UserProfile) -> some View {
+        if profile.usesCustomPlan {
+            customProgramSection(profile: profile)
+        } else {
+            aiProgramSection(profile: profile)
+        }
+    }
+
+    private func customProgramSection(profile: UserProfile) -> some View {
+        let plan = profile.customPlan
+        return VStack(spacing: 14) {
+            HStack {
+                Text("Your plan")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(Color.voltTextDark)
+                Spacer()
+                planMenu(profile: profile)
+            }
+            .voltCard()
+
+            if plan.isEmpty {
+                setUpPlanCard
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(0..<7, id: \.self) { weekday in
+                        let entry: DayPlan = plan.day(forWeekday: weekday)
+                            .map { DayPlan.lift(AIProgramEngine.customWorkout($0, goal: profile.goal)) } ?? DayPlan.rest
+                        weekRow(day: CustomPlanEditor.shortName(weekday), plan: entry)
+                        if weekday < 6 { Divider().padding(.leading, 56) }
+                    }
+                }
+                .background(Color.voltCard)
+                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .shadow(color: .black.opacity(0.04), radius: 10, x: 0, y: 5)
+
+                PrimaryButton(title: "Edit plan", icon: "pencil", style: .lime) {
+                    showPlanEditor = true
+                }
+
+                Text("Recovery estimates come from the exercises you log, so they follow your own plan too.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.voltTextMuted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+    }
+
+    private func aiProgramSection(profile: UserProfile) -> some View {
         let recoveries = RecoveryEngine.allRecoveries(profile: profile, sessions: sessions, scan: scans.first)
         let program = AIProgramEngine.program(profile: profile, scan: scans.first, sessions: sessions, recoveries: recoveries)
 
         return VStack(spacing: 14) {
             // Split header
-            VStack(alignment: .leading, spacing: 10) {
+            HStack {
                 Text("AI Program · \(program.split.rawValue)")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(Color.voltTextDark)
+                Spacer()
+                planMenu(profile: profile)
             }
             .voltCard()
 

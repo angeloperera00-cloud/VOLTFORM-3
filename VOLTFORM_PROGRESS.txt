@@ -62,8 +62,9 @@ MILESTONE DETAIL
      store.
 
 2. Engines
-   - EngineTests: 41/41 tests pass (Swift 5.10 on Linux; Xcode toolchain on
-     macOS, 9 Dec).
+   - EngineTests: 53/53 tests pass on Linux (9 Dec), including the own-plan
+     model and daily workout reminder. 41/41 were confirmed on macOS before
+     those 12 were added.
    - Covered: recovery, inactivity thresholds (7/14/30/60/90), return to
      training, XP, legacy XP, notification planning, training balance, and
      soreness storage.
@@ -201,6 +202,12 @@ HISTORY
   the athlete, same tonal finish, JPEG: ~90 MB -> 9 MB); missing
   ExercisePlaceholder added; workout card fills its frame. Twin framing
   enlarged. (No change to the milestone percentage.)
+- 9 Dec 2026: new onboarding step "How do you want to train?" (VOLTFORM plan
+  or own plan) with a plan builder (weekdays, day names, library exercises,
+  sets x reps), editable from Workout > Program. Daily workout reminder on
+  training days only, default 18:00, own toggle and time in App Preferences.
+  44 new strings translated into all 28 languages. Not yet run on a device.
+  (No change to the milestone percentage.)
 
 
 VERIFY IT YOURSELF

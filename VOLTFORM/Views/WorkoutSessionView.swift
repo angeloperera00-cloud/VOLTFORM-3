@@ -349,7 +349,7 @@ struct WorkoutSessionView: View {
             // this workout is counted exactly once and stale alerts are replaced.
             let history = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
             TwinRecovery.refreshProgress(profile: profile, sessions: history)
-            NotificationService.reschedule(profile: profile, sessions: history)
+            NotificationService.reschedule(profile: profile, sessions: history, scan: scans.first)
             try? context.save()
         }
 

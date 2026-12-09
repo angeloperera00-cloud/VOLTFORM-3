@@ -514,6 +514,7 @@ struct AppPreferencesView: View {
     @AppStorage("useMetric") private var useMetric = true
     @Query private var profiles: [UserProfile]
     @Query private var sessions: [WorkoutSession]
+    @Query(sort: \BodyScanResult.date, order: .reverse) private var scans: [BodyScanResult]
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var preferences = NotificationService.preferences
@@ -523,6 +524,11 @@ struct AppPreferencesView: View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 20) {
                 DetailSection(title: "Notifications") {
+                    ToggleRow(label: "Daily workout reminder", isOn: $preferences.dailyWorkout)
+                    if preferences.dailyWorkout {
+                        timeRow(title: String(localized: "Reminder time"))
+                    }
+                    Divider().padding(.leading, 16)
                     ToggleRow(label: "Recovery notifications", isOn: $notificationsEnabled)
                     if notificationsEnabled {
                         Divider().padding(.leading, 16)
@@ -549,7 +555,7 @@ struct AppPreferencesView: View {
                         .padding(16)
                     }
                 }
-                NoteText(text: "Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when VOLTFORM is closed. Nothing is sent from a server.")
+                NoteText(text: "The workout reminder arrives on your training days only, with that day's workout. Alerts are scheduled on your iPhone in advance and grouped, so they arrive even when VOLTFORM is closed. Nothing is sent from a server.")
                 DetailSection(title: "Units") {
                     ToggleRow(label: "Use metric (kg/cm)", isOn: $useMetric)
                 }
@@ -595,15 +601,22 @@ struct AppPreferencesView: View {
                 reschedule()
             }
         }
-        .onChange(of: preferences) { _, newValue in
+        .onChange(of: preferences) { oldValue, newValue in
             NotificationService.preferences = newValue
-            reschedule()
+            if newValue.dailyWorkout && !oldValue.dailyWorkout && authorization == .notDetermined {
+                NotificationService.requestAuthorization { _ in
+                    Task { await refreshAuthorization() }
+                    DispatchQueue.main.async { reschedule() }
+                }
+            } else {
+                reschedule()
+            }
         }
     }
 
     private func reschedule() {
         guard let profile = profiles.first else { return }
-        NotificationService.reschedule(profile: profile, sessions: sessions)
+        NotificationService.reschedule(profile: profile, sessions: sessions, scan: scans.first)
     }
 
     private func refreshAuthorization() async {
@@ -624,6 +637,34 @@ struct AppPreferencesView: View {
             }
             .pickerStyle(.menu)
             .tint(Color.voltLime)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 6)
+    }
+
+    private var reminderTime: Binding<Date> {
+        Binding(
+            get: {
+                Calendar.current.date(bySettingHour: preferences.dailyWorkoutHour,
+                                      minute: preferences.dailyWorkoutMinute, second: 0, of: .now) ?? .now
+            },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                preferences.dailyWorkoutHour = parts.hour ?? 18
+                preferences.dailyWorkoutMinute = parts.minute ?? 0
+            }
+        )
+    }
+
+    private func timeRow(title: String) -> some View {
+        HStack {
+            Text(LocalizedStringKey(title))
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(Color.voltTextDark)
+            Spacer()
+            DatePicker(title, selection: reminderTime, displayedComponents: .hourAndMinute)
+                .labelsHidden()
+                .tint(Color.voltLime)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 6)

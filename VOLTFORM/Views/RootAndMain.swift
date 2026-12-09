@@ -6,6 +6,7 @@ struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query private var profiles: [UserProfile]
     @Query private var sessions: [WorkoutSession]
+    @Query(sort: \BodyScanResult.date, order: .reverse) private var scans: [BodyScanResult]
 
     @State private var selected: VoltTab = .home
     @ObservedObject private var router = NotificationRouter.shared
@@ -41,7 +42,7 @@ struct MainTabView: View {
         guard let profile = profiles.first else { return }
         ProfileMigration.runIfNeeded(profile: profile, context: context)
         TwinRecovery.refreshProgress(profile: profile, sessions: sessions)
-        NotificationService.reschedule(profile: profile, sessions: sessions)
+        NotificationService.reschedule(profile: profile, sessions: sessions, scan: scans.first)
         try? context.save()
     }
 }

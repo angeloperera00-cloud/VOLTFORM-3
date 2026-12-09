@@ -27,6 +27,11 @@ final class UserProfile {
     /// "male" / "female" Digital Twin, or "" to follow `gender`. Declared with
     /// a default so existing stores migrate without losing data.
     var twinModelRaw: String = ""
+    /// "voltform" (generated plan) or "custom" (the user's own routine).
+    /// Declared with defaults so existing stores migrate without losing data.
+    var planModeRaw: String = "voltform"
+    /// The user's own weekly routine as JSON (see CustomPlan); empty when unused.
+    var customPlanJSON: String = ""
 
     init(
         name: String = "",
@@ -355,4 +360,27 @@ final class DailyRecoveryCheckIn {
 
     var hydration: HydrationLevel { HydrationLevel(rawValue: hydrationRaw) ?? .good }
     var soreness: SorenessLevel { SorenessLevel(rawValue: sorenessRaw) ?? .low }
+}
+
+// MARK: - Training plan
+
+extension UserProfile {
+    var planMode: PlanMode {
+        get { PlanMode(rawValue: planModeRaw) ?? .voltform }
+        set { planModeRaw = newValue.rawValue }
+    }
+
+    /// The user's own routine. Saving it also keeps `trainingDaysPerWeek` in
+    /// step with the number of training days it contains.
+    var customPlan: CustomPlan {
+        get { CustomPlan(json: customPlanJSON) }
+        set {
+            customPlanJSON = newValue.json
+            if !newValue.trainingDays.isEmpty {
+                trainingDaysPerWeek = newValue.trainingDays.count
+            }
+        }
+    }
+
+    var usesCustomPlan: Bool { planMode == .custom }
 }

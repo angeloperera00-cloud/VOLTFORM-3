@@ -38,6 +38,11 @@ def extra_keys():
     for path in (ROOT / "VOLTFORM").rglob("*.swift"):
         for block in re.findall(r'options: \[([^\]]+)\]', path.read_text()):
             keys.update(re.findall(r'"([^"]+)"', block))
+    # Onboarding's "Creating your plan" checklist (array literals looked up as keys).
+    onboarding = (ROOT / "VOLTFORM/Views/OnboardingView.swift").read_text()
+    for block in re.findall(r'\? \[([^\]]+)\]\s*: \[([^\]]+)\]', onboarding):
+        for part in block:
+            keys.update(re.findall(r'"([^"]+)"', part))
     return {k for k in keys if re.search(r"[A-Za-z]", k) and not k.startswith(("figure.", "dumbbell", "flame", "heart", "bolt", "house", "person"))}
 
 

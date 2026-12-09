@@ -16,11 +16,11 @@ from pathlib import Path
 CALLS = [
     r'Text\(', r'Label\(', r'Button\(', r'Toggle\(', r'TextField\(', r'Picker\(', r'Section\(',
     r'String\(localized:\s*', r'navigationTitle\(', r'accessibilityLabel\(Text\(', r'accessibilityHint\(Text\(',
-    r'prompt:\s*Text\(',
+    r'prompt:\s*Text\(', r'LocalizedStringKey\(', r'confirmationDialog\(\s*',
     # VOLTFORM components that look up their String titles as catalog keys
     r'DetailSection\(title:\s*', r'ToggleRow\(label:\s*', r'MetricCard\([^)]*?title:\s*', r'PrimaryButton\(title:\s*',
     r'DetailHeader\(title:\s*', r'NoteText\(text:\s*', r'StepHeader\([^)]*?title:\s*', r'StepHeader\([^)]*?subtitle:\s*',
-    r'OptionCard\(title:\s*', r'SelectableRow\(title:\s*', r'insightRow\(\s*title:\s*', r'bodyStatRow\(title:\s*',
+    r'OptionCard\(\s*title:\s*', r'OptionCard\([^)]*?subtitle:\s*', r'SelectableRow\(title:\s*', r'insightRow\(\s*title:\s*', r'bodyStatRow\(title:\s*',
     r'overviewRow\([^)]*?label:\s*', r'StepperRow\(\s*label:\s*', r'row\(', r'sectionTitle\(',
 ]
 LITERAL = r'"((?:[^"\\]|\\.)*)"'
@@ -29,7 +29,7 @@ INT_HINTS = ("Int(", "count", "days", "Days", ".level", "xp", "percent", "Count"
 
 def specifier(expr):
     e = expr.strip()
-    if e.startswith("Int(") or re.search(r'\b(count|days|level|xp|score|done|target|workouts|trainedGroups|durationMinutes|completedSets|plannedSets|index|step|delta|value|today|best|lastWeek|hoursAgo|percent)\b', e):
+    if e.startswith("Int(") or re.search(r'\b(count|days|level|xp|score|done|target|workouts|trainedGroups|durationMinutes|completedSets|plannedSets|index|step|delta|value|today|best|lastWeek|hoursAgo|percent|exerciseCount|estimatedMinutes|minutes|totalSets|sets)\b', e):
         if "String" not in e and "localizedName" not in e and "label" not in e and "rawValue" not in e and "formatted" not in e and "VoltFormat" not in e and "oneDecimal" not in e and "map" not in e:
             return "%lld"
     return "%@"

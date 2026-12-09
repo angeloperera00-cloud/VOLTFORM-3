@@ -161,7 +161,7 @@ struct AddWorkoutView: View {
         if let profile = profiles.first {
             let history = (try? context.fetch(FetchDescriptor<WorkoutSession>())) ?? []
             TwinRecovery.refreshProgress(profile: profile, sessions: history)
-            NotificationService.reschedule(profile: profile, sessions: history)
+            NotificationService.reschedule(profile: profile, sessions: history, scan: scans.first)
             try? context.save()
         }
 

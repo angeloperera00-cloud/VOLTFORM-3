@@ -12,6 +12,10 @@ final class OnboardingStateManager {
     var level: FitnessLevel? = nil
     var trainingDays: Int? = nil
 
+    /// VOLTFORM's plan or the user's own routine (chosen in step 4).
+    var planMode: PlanMode? = nil
+    var customPlan = CustomPlan()
+
     var age: String = "25"
     var height: String = "180"
     var weight: String = "75"
@@ -35,7 +39,9 @@ final class OnboardingStateManager {
     }
 
     func buildProfile() -> UserProfile {
-        UserProfile(
+        let ownPlan = planMode == .custom
+        let days = ownPlan && !customPlan.isEmpty ? customPlan.trainingDays.count : (trainingDays ?? 4)
+        let profile = UserProfile(
             name: name.trimmingCharacters(in: .whitespacesAndNewlines),
             age: Int(age) ?? 24,
             heightCm: Double(height) ?? 180,
@@ -43,12 +49,15 @@ final class OnboardingStateManager {
             gender: gender,
             goal: goal ?? .buildMuscle,
             fitnessLevel: level ?? .intermediate,
-            trainingDaysPerWeek: trainingDays ?? 4,
+            trainingDaysPerWeek: days,
             dreamBody: dreamBody ?? .athletic,
             sleepAverage: sleep,
             soreness: soreness,
             hydration: hydration,
             currentBodyType: .athletic
         )
+        profile.planMode = planMode ?? .voltform
+        if ownPlan { profile.customPlanJSON = customPlan.json }
+        return profile
     }
 }
