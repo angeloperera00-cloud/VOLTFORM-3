@@ -164,11 +164,12 @@ struct WorkoutSessionView: View {
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .fill(Color.white.opacity(0.05))
                         .frame(height: 220)
+                    // Exercise photos are all 3:2 and framed on the athlete, so they fill the card.
                     Image(ExerciseImageLookup.assetName(for: exercise.name))
                         .resizable()
-                        .aspectRatio(contentMode: .fit)
+                        .scaledToFill()
                         .frame(maxWidth: .infinity)
-                        .frame(maxHeight: 220)
+                        .frame(height: 220)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
 

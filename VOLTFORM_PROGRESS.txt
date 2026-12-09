@@ -197,6 +197,10 @@ HISTORY
 - 9 Dec 2026, 72 / 100: app launched on the simulator; Twin loads and shows
   recovery colours. Realistic Tripo Twins were tried and set aside at your
   request; the original sculpted male and female models stay.
+- 9 Dec 2026: exercise photos standardised (all 3:2, 1500x1000, framed on
+  the athlete, same tonal finish, JPEG: ~90 MB -> 9 MB); missing
+  ExercisePlaceholder added; workout card fills its frame. Twin framing
+  enlarged. (No change to the milestone percentage.)
 
 
 VERIFY IT YOURSELF
